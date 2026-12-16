@@ -53,7 +53,6 @@
       letter-spacing: -0.01em;
     }
 
-    /* Barra superior sticky */
     .topbar {
       position: sticky;
       top: 0;
@@ -184,7 +183,6 @@
 
     .dot-live.online { background: #4ade80; }
 
-    /* Contenedor de Frames */
     main {
       max-width: 1240px;
       width: 100%;
@@ -207,7 +205,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero */
     .hero-card {
       background:
         linear-gradient(125deg, rgba(9, 26, 50, 0.97) 0%, rgba(19, 49, 92, 0.94) 58%, rgba(72, 17, 26, 0.94) 100%);
@@ -290,7 +287,6 @@
       font-weight: 700;
     }
 
-    /* Botones */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -338,7 +334,6 @@
     .btn-approve { background: #147a46; color: #fff; padding: 0.46rem 0.88rem; font-size: 0.82rem; }
     .btn-approve:hover { background: #0f6137; }
 
-    /* Secciones */
     .section-block {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -381,7 +376,6 @@
       border: 1px solid #ebd184;
     }
 
-    /* Noticias, Agenda y Presentaciones */
     .noticias-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -452,8 +446,6 @@
       margin-bottom: 0.7rem;
     }
 
-    .agenda-item.destacado { border-left-color: var(--crimson); }
-
     .agenda-countdown {
       display: inline-block;
       margin-top: 0.35rem;
@@ -504,7 +496,6 @@
       margin-top: 0.85rem;
     }
 
-    /* Cumpleaños */
     .cumple-layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -542,7 +533,6 @@
       font-size: 0.88rem;
     }
 
-    /* Galería */
     .galeria-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -582,7 +572,6 @@
     .gallery-meta strong { display: block; color: var(--navy); font-size: 0.93rem; margin-bottom: 0.2rem; }
     .gallery-meta span { font-size: 0.82rem; color: var(--muted); }
 
-    /* Carnet Digital */
     .carnet-workspace {
       display: grid;
       grid-template-columns: 1fr;
@@ -704,7 +693,6 @@
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    /* Bot Captador de Aspirantes */
     .bot-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -756,7 +744,6 @@
       cursor: pointer;
     }
 
-    /* Formularios y paneles */
     .acceso-grid { display: grid; grid-template-columns: 1fr; gap: 1.35rem; }
     @media (min-width: 860px) { .acceso-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -826,7 +813,6 @@
 
     .hidden { display: none !important; }
 
-    /* Workspace Autenticado y Checklist de Recursos */
     .member-banner {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
       color: #fff;
@@ -904,7 +890,6 @@
 
     .muted { color: var(--muted); font-size: 0.85rem; }
 
-    /* Lightbox y Modal Privacidad */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -965,7 +950,6 @@
   </style>
 </head>
 <body>
-  <!-- BARRA DE NAVEGACIÓN POR FRAMES -->
   <nav class="topbar" aria-label="Navegación principal">
     <div class="topbar-inner">
       <button type="button" class="topbar-brand" data-view="presentaciones">
@@ -992,9 +976,6 @@
   </nav>
 
   <main>
-    <!-- =========================================================
-         FRAME 1: PRESENTACIONES, AGENDA CON CUENTA REGRESIVA Y COMUNICADOS
-    ========================================================== -->
     <section id="view-presentaciones" class="view-frame active">
       <div class="hero-card">
         <div>
@@ -1025,7 +1006,6 @@
         </div>
       </div>
 
-      <!-- Agenda y Presentaciones -->
       <div class="section-block">
         <div class="section-header">
           <div>
@@ -1073,7 +1053,6 @@
               </div>
             </article>
 
-            <!-- Agenda dinámica (repasos y eventos publicados por directiva) -->
             <div class="subpanel" style="margin-top:1.15rem;">
               <h3>Agenda de repasos y eventos</h3>
               <p class="muted" style="margin-top:0;">Con cuenta regresiva y descarga de evento para tu calendario.</p>
@@ -1098,7 +1077,6 @@
         </div>
       </div>
 
-      <!-- Noticias y Comunicados con fecha -->
       <div class="section-block">
         <div class="section-header">
           <div>
@@ -1111,9 +1089,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         FRAME 2: CUMPLEAÑOS
-    ========================================================== -->
     <section id="view-cumpleanos" class="view-frame">
       <div class="section-block">
         <div class="section-header">
@@ -1145,9 +1120,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         FRAME 3: GALERÍA DE FOTOGRAFÍAS
-    ========================================================== -->
     <section id="view-galeria" class="view-frame">
       <div class="section-block">
         <div class="section-header">
@@ -1212,9 +1184,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         FRAME 4: CARNET DIGITAL CON QR
-    ========================================================== -->
     <section id="view-carnet" class="view-frame">
       <div class="section-block">
         <div class="section-header">
@@ -1328,9 +1297,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         FRAME 5: BOT CAPTADOR DE NUEVOS ASPIRANTES Y COLABORADORES
-    ========================================================== -->
     <section id="view-aspirantes" class="view-frame">
       <div class="section-block">
         <div class="section-header">
@@ -1354,11 +1320,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         FRAME 6: ACCESO / GESTIÓN POR ROL + ADMIN TOTAL + CREAR USUARIOS + CHECKLIST
-    ========================================================== -->
     <section id="view-acceso" class="view-frame">
-      <!-- INVITADO -->
       <div id="bloque-invitado" class="section-block">
         <div class="section-header">
           <div>
@@ -1430,7 +1392,6 @@
         </div>
       </div>
 
-      <!-- AUTENTICADO -->
       <div id="bloque-autenticado" class="section-block hidden">
         <div class="member-banner">
           <div>
@@ -1455,7 +1416,6 @@
           </button>
         </div>
 
-        <!-- Subframe 1: Mi Perfil -->
         <div id="sub-perfil" class="role-subview">
           <div class="subpanel">
             <h3>Mi perfil y privacidad</h3>
@@ -1488,7 +1448,6 @@
           </div>
         </div>
 
-        <!-- Subframe 2: Directorio -->
         <div id="sub-directorio" class="role-subview hidden">
           <div class="subpanel">
             <div class="directory-toolbar">
@@ -1499,7 +1458,6 @@
           </div>
         </div>
 
-        <!-- Subframe 3 (Admin): Publicar Noticias y Agenda sin tocar código -->
         <div id="sub-publicar" class="role-subview hidden">
           <div class="acceso-grid">
             <div class="subpanel">
@@ -1557,7 +1515,6 @@
           </div>
         </div>
 
-        <!-- Subframe 4 (Admin): Crear Usuarios y Checklist de Permisos por Rol -->
         <div id="sub-usuarios" class="role-subview hidden">
           <div class="acceso-grid">
             <div class="subpanel">
@@ -1639,7 +1596,6 @@
           </div>
         </div>
 
-        <!-- Subframe 5 (Admin): Solicitudes -->
         <div id="sub-solicitudes" class="role-subview hidden">
           <div class="subpanel">
             <div class="item-top" style="margin-bottom:0.75rem;">
@@ -1659,7 +1615,6 @@
     <button type="button" class="link-btn" id="btn-abrir-privacidad-footer">Política de Privacidad</button>
   </footer>
 
-  <!-- MODAL POLÍTICA DE PRIVACIDAD -->
   <div id="modal-privacidad" class="modal-overlay" aria-hidden="true">
     <div class="modal-card">
       <div class="item-top">
@@ -1675,7 +1630,6 @@
     </div>
   </div>
 
-  <!-- LIGHTBOX -->
   <div id="lightbox" class="modal-overlay" aria-hidden="true">
     <div class="lightbox-box">
       <img id="lightbox-img" src="" alt="" />
@@ -1702,7 +1656,7 @@
     let fotoDataUrlTemp = null;
 
     function mostrarAlerta(el, tipo, mensaje) {
-      el.className = `alert ${tipo}`;
+      el.className = "alert " + tipo;
       el.textContent = mensaje;
     }
 
@@ -1711,9 +1665,6 @@
       el.textContent = "";
     }
 
-    /* =========================================================
-       CHECKLIST DE RECURSOS POR ROL Y USUARIO (ADMIN TIENE TODO)
-    ========================================================== */
     function cargarConfigPermisos() {
       const defaults = {
         roles: {
@@ -1727,10 +1678,10 @@
         const saved = JSON.parse(localStorage.getItem("alianza_permisos_v1") || "null");
         if (!saved) return defaults;
         return {
-          roles: { ...defaults.roles, ...(saved.roles || {}) },
-          usuarios: { ...(saved.usuarios || {}) }
+          roles: Object.assign({}, defaults.roles, saved.roles || {}),
+          usuarios: Object.assign({}, saved.usuarios || {})
         };
-      } catch {
+      } catch (e) {
         return defaults;
       }
     }
@@ -1741,11 +1692,10 @@
 
     function obtenerRecursosPermitidosUsuario() {
       if (!perfilActual) {
-        // Invitado ve recursos públicos (directorio requiere sesión)
         return ["presentaciones", "cumpleanos", "galeria", "carnet", "aspirantes"];
       }
       if (perfilActual.rol === "admin") {
-        return [...TODOS_RECURSOS];
+        return TODOS_RECURSOS.slice();
       }
       const cfg = cargarConfigPermisos();
       if (perfilActual.id && Array.isArray(cfg.usuarios[perfilActual.id])) {
@@ -1759,60 +1709,60 @@
 
     function aplicarVisibilidadPorRecursos() {
       const permitidos = obtenerRecursosPermitidosUsuario();
-      document.querySelectorAll("[data-resource]").forEach((el) => {
+      document.querySelectorAll("[data-resource]").forEach(function (el) {
         const res = el.dataset.resource;
         el.classList.toggle("hidden", !permitidos.includes(res));
       });
     }
 
-    /* =========================================================
-       NAVEGACIÓN ENTRE FRAMES
-    ========================================================== */
     function activarVista(nombreVista) {
       const permitidos = obtenerRecursosPermitidosUsuario();
       if (TODOS_RECURSOS.includes(nombreVista) && !permitidos.includes(nombreVista)) {
         nombreVista = "presentaciones";
       }
 
-      document.querySelectorAll(".view-frame").forEach((sec) => {
-        sec.classList.toggle("active", sec.id === `view-${nombreVista}`);
+      document.querySelectorAll(".view-frame").forEach(function (sec) {
+        sec.classList.toggle("active", sec.id === "view-" + nombreVista);
       });
 
-      document.querySelectorAll(".nav-tab").forEach((btn) => {
+      document.querySelectorAll(".nav-tab").forEach(function (btn) {
         btn.classList.toggle("active", btn.dataset.view === nombreVista);
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.querySelectorAll("[data-view]").forEach((el) => {
-      el.addEventListener("click", () => activarVista(el.dataset.view));
+    document.querySelectorAll("[data-view]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        activarVista(el.dataset.view);
+      });
     });
 
-    document.querySelectorAll(".role-subtab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".role-subtab").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".role-subtab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".role-subtab").forEach(function (b) {
+          b.classList.remove("active");
+        });
         btn.classList.add("active");
         const target = btn.dataset.subtab;
-        document.querySelectorAll(".role-subview").forEach((v) => {
+        document.querySelectorAll(".role-subview").forEach(function (v) {
           v.classList.toggle("hidden", v.id !== target);
         });
       });
     });
 
-    /* Modales Privacidad y Lightbox */
     const modalPriv = document.getElementById("modal-privacidad");
-    document.getElementById("btn-abrir-privacidad-sol").addEventListener("click", () => modalPriv.classList.add("open"));
-    document.getElementById("btn-abrir-privacidad-footer").addEventListener("click", () => modalPriv.classList.add("open"));
-    document.getElementById("btn-cerrar-privacidad").addEventListener("click", () => modalPriv.classList.remove("open"));
-    modalPriv.addEventListener("click", (e) => { if (e.target === modalPriv) modalPriv.classList.remove("open"); });
+    document.getElementById("btn-abrir-privacidad-sol").addEventListener("click", function () { modalPriv.classList.add("open"); });
+    document.getElementById("btn-abrir-privacidad-footer").addEventListener("click", function () { modalPriv.classList.add("open"); });
+    document.getElementById("btn-cerrar-privacidad").addEventListener("click", function () { modalPriv.classList.remove("open"); });
+    modalPriv.addEventListener("click", function (e) { if (e.target === modalPriv) modalPriv.classList.remove("open"); });
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxCaption = document.getElementById("lightbox-caption");
 
-    document.querySelectorAll("img[data-caption]").forEach((img) => {
-      img.addEventListener("click", () => {
+    document.querySelectorAll("img[data-caption]").forEach(function (img) {
+      img.addEventListener("click", function () {
         lightboxImg.src = img.src;
         lightboxImg.alt = img.alt;
         lightboxCaption.textContent = img.dataset.caption || img.alt;
@@ -1820,39 +1770,36 @@
       });
     });
 
-    document.getElementById("btn-cerrar-lightbox").addEventListener("click", () => lightbox.classList.remove("open"));
-    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+    document.getElementById("btn-cerrar-lightbox").addEventListener("click", function () { lightbox.classList.remove("open"); });
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) lightbox.classList.remove("open"); });
 
-    /* =========================================================
-       CUENTA REGRESIVA Y CALENDARIO (.ICS + GOOGLE CALENDAR)
-    ========================================================== */
     function formatearFechaIcs(dateObj) {
-      const pad = (n) => String(n).padStart(2, "0");
-      return `${dateObj.getFullYear()}${pad(dateObj.getMonth() + 1)}${pad(dateObj.getDate())}T${pad(dateObj.getHours())}${pad(dateObj.getMinutes())}00`;
+      const pad = function (n) { return String(n).padStart(2, "0"); };
+      return String(dateObj.getFullYear()) + pad(dateObj.getMonth() + 1) + pad(dateObj.getDate()) + "T" + pad(dateObj.getHours()) + pad(dateObj.getMinutes()) + "00";
     }
 
     function descargarEventoIcs(titulo, inicioDate, lugar) {
       const finDate = new Date(inicioDate.getTime() + 2 * 60 * 60 * 1000);
+      const crlf = String.fromCharCode(13, 10);
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "PRODID:-//Alianza Procer Juan de Salinas//ES",
         "BEGIN:VEVENT",
-        `DTSTART:${formatearFechaIcs(inicioDate)}`,
-        `DTEND:${formatearFechaIcs(finDate)}`,
-        `SUMMARY:${titulo}`,
-        `LOCATION:${lugar}`,
+        "DTSTART:" + formatearFechaIcs(inicioDate),
+        "DTEND:" + formatearFechaIcs(finDate),
+        "SUMMARY:" + titulo,
+        "LOCATION:" + lugar,
         "DESCRIPTION:Alianza Procer Juan de Salinas - Banda de Guerra y Bastoneras",
         "END:VEVENT",
         "END:VCALENDAR"
-      ].join("
-");
+      ].join(crlf);
 
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${titulo.replace(/[^a-zA-Z0-9_-]+/g, "_")}.ics`;
+      a.download = titulo.replace(/[^a-zA-Z0-9_-]+/g, "_") + ".ics";
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1864,23 +1811,23 @@
       const dias = Math.floor(totalMin / (60 * 24));
       const horas = Math.floor((totalMin % (60 * 24)) / 60);
       const mins = totalMin % 60;
-      return `Faltan ${dias}d · ${horas}h · ${mins}m`;
+      return "Faltan " + dias + "d · " + horas + "h · " + mins + "m";
     }
 
     const fechaDesfilePrincipal = new Date("2026-12-12T16:00:00");
-    const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Desfile Quito, Luz Americana — Alianza Prócer Juan de Salinas")}&dates=20261212T160000/20261212T180000&location=${encodeURIComponent("Plaza Belmonte a Plaza 24 de Mayo, Centro Histórico de Quito")}`;
+    const gcalUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+      encodeURIComponent("Desfile Quito, Luz Americana — Alianza Prócer Juan de Salinas") +
+      "&dates=20261212T160000/20261212T180000&location=" +
+      encodeURIComponent("Plaza Belmonte a Plaza 24 de Mayo, Centro Histórico de Quito");
     document.getElementById("link-gcal-quito-luz").href = gcalUrl;
-    document.getElementById("btn-cal-quito-luz").addEventListener("click", () => {
+    document.getElementById("btn-cal-quito-luz").addEventListener("click", function () {
       descargarEventoIcs("Desfile Quito Luz Americana", fechaDesfilePrincipal, "Plaza Belmonte a Plaza 24 de Mayo, Quito");
     });
 
-    /* =========================================================
-       COMUNICADOS Y AGENDA DINÁMICA (SUPABASE + RESPALDO LOCAL)
-    ========================================================== */
     function cargarAgendaLocal() {
       try {
         return JSON.parse(localStorage.getItem("alianza_agenda_local") || "[]");
-      } catch {
+      } catch (e) {
         return [];
       }
     }
@@ -1892,7 +1839,7 @@
     function cargarComunicadosLocal() {
       try {
         return JSON.parse(localStorage.getItem("alianza_comunicados_local") || "[]");
-      } catch {
+      } catch (e) {
         return [];
       }
     }
@@ -1905,36 +1852,33 @@
       let eventos = cargarAgendaLocal();
       let comunicados = cargarComunicadosLocal();
 
-      const { data: evDb } = await sb.from("agenda_eventos").select("*").order("fecha_evento", { ascending: true });
-      if (Array.isArray(evDb) && evDb.length) eventos = evDb;
+      try {
+        const resEv = await sb.from("agenda_eventos").select("*").order("fecha_evento", { ascending: true });
+        if (Array.isArray(resEv.data) && resEv.data.length) eventos = resEv.data;
+      } catch (e) {}
 
-      const { data: comDb } = await sb.from("comunicados").select("*").order("fecha_publicacion", { ascending: false });
-      if (Array.isArray(comDb) && comDb.length) comunicados = comDb;
+      try {
+        const resCom = await sb.from("comunicados").select("*").order("fecha_publicacion", { ascending: false });
+        if (Array.isArray(resCom.data) && resCom.data.length) comunicados = resCom.data;
+      } catch (e) {}
 
       const listaAgendaEl = document.getElementById("lista-agenda-eventos");
       if (!eventos.length) {
-        listaAgendaEl.innerHTML = `<div class="muted">No hay repasos adicionales programados aún.</div>`;
+        listaAgendaEl.innerHTML = "<div class='muted'>No hay repasos adicionales programados aún.</div>";
       } else {
-        listaAgendaEl.innerHTML = eventos.map((ev, idx) => {
+        listaAgendaEl.innerHTML = eventos.map(function (ev, idx) {
           const dt = new Date(ev.fecha_evento);
           const fechaLegible = Number.isNaN(dt.getTime()) ? ev.fecha_evento : dt.toLocaleString("es-EC");
-          return `
-            <div class="agenda-item">
-              <div class="item-top">
-                <strong>${ev.titulo}</strong>
-                <span class="rol-badge">${ev.lugar || "Por confirmar"}</span>
-              </div>
-              <div class="muted">${fechaLegible}</div>
-              <div class="agenda-countdown" data-target="${ev.fecha_evento}">Calculando...</div>
-              <div class="actions-row" style="margin-top:0.5rem;">
-                <button type="button" class="btn btn-soft btn-sm btn-ics-dyn" data-idx="${idx}">Agregar a mi calendario</button>
-              </div>
-            </div>
-          `;
+          return "<div class='agenda-item'>" +
+            "<div class='item-top'><strong>" + ev.titulo + "</strong><span class='rol-badge'>" + (ev.lugar || "Por confirmar") + "</span></div>" +
+            "<div class='muted'>" + fechaLegible + "</div>" +
+            "<div class='agenda-countdown' data-target='" + ev.fecha_evento + "'>Calculando...</div>" +
+            "<div class='actions-row' style='margin-top:0.5rem;'><button type='button' class='btn btn-soft btn-sm btn-ics-dyn' data-idx='" + idx + "'>Agregar a mi calendario</button></div>" +
+            "</div>";
         }).join("");
 
-        document.querySelectorAll(".btn-ics-dyn").forEach((btn) => {
-          btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-ics-dyn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
             const ev = eventos[Number(btn.dataset.idx)];
             if (ev) descargarEventoIcs(ev.titulo, new Date(ev.fecha_evento), ev.lugar || "Quito");
           });
@@ -1943,25 +1887,22 @@
 
       const listaComEl = document.getElementById("lista-comunicados");
       if (!comunicados.length) {
-        listaComEl.innerHTML = `<div class="muted">Aún no se han publicado comunicados oficiales.</div>`;
+        listaComEl.innerHTML = "<div class='muted'>Aún no se han publicado comunicados oficiales.</div>";
       } else {
-        listaComEl.innerHTML = comunicados.map((c) => `
-          <article class="comunicado-card">
-            <div class="item-top">
-              <strong>${c.titulo}</strong>
-              <span class="rol-badge">${c.tipo || "Comunicado"} · ${c.fecha_publicacion || ""}</span>
-            </div>
-            <p style="margin:0.4rem 0 0;font-size:0.9rem;">${c.contenido}</p>
-          </article>
-        `).join("");
+        listaComEl.innerHTML = comunicados.map(function (c) {
+          return "<article class='comunicado-card'>" +
+            "<div class='item-top'><strong>" + c.titulo + "</strong><span class='rol-badge'>" + (c.tipo || "Comunicado") + " · " + (c.fecha_publicacion || "") + "</span></div>" +
+            "<p style='margin:0.4rem 0 0;font-size:0.9rem;'>" + c.contenido + "</p>" +
+            "</article>";
+        }).join("");
       }
 
       actualizarCuentasRegresivas();
     }
 
     function actualizarCuentasRegresivas() {
-      document.getElementById("hero-countdown").textContent = `Desfile principal: ${calcularCuentaRegresivaTexto(fechaDesfilePrincipal)}`;
-      document.querySelectorAll(".agenda-countdown").forEach((el) => {
+      document.getElementById("hero-countdown").textContent = "Desfile principal: " + calcularCuentaRegresivaTexto(fechaDesfilePrincipal);
+      document.querySelectorAll(".agenda-countdown").forEach(function (el) {
         const dt = new Date(el.dataset.target);
         if (!Number.isNaN(dt.getTime())) {
           el.textContent = calcularCuentaRegresivaTexto(dt);
@@ -1971,7 +1912,7 @@
 
     setInterval(actualizarCuentasRegresivas, 30000);
 
-    document.getElementById("form-nuevo-comunicado").addEventListener("submit", async (e) => {
+    document.getElementById("form-nuevo-comunicado").addEventListener("submit", async function (e) {
       e.preventDefault();
       const alerta = document.getElementById("alerta-comunicado");
       limpiarAlerta(alerta);
@@ -1987,13 +1928,13 @@
       actual.unshift(item);
       guardarComunicadosLocal(actual);
 
-      await sb.from("comunicados").insert([item]);
+      try { await sb.from("comunicados").insert([item]); } catch (err) {}
       e.target.reset();
       mostrarAlerta(alerta, "ok", "Comunicado publicado correctamente.");
       await renderAgendaYComunicados();
     });
 
-    document.getElementById("form-nuevo-evento").addEventListener("submit", async (e) => {
+    document.getElementById("form-nuevo-evento").addEventListener("submit", async function (e) {
       e.preventDefault();
       const alerta = document.getElementById("alerta-evento");
       limpiarAlerta(alerta);
@@ -2008,15 +1949,12 @@
       actual.push(ev);
       guardarAgendaLocal(actual);
 
-      await sb.from("agenda_eventos").insert([ev]);
+      try { await sb.from("agenda_eventos").insert([ev]); } catch (err) {}
       e.target.reset();
       mostrarAlerta(alerta, "ok", "Evento agregado a la agenda.");
       await renderAgendaYComunicados();
     });
 
-    /* =========================================================
-       BOT GUIADO PARA CAPTAR ASPIRANTES Y COLABORADORES
-    ========================================================== */
     const pasosBot = [
       {
         key: "tipo",
@@ -2050,9 +1988,9 @@
     const botMessagesEl = document.getElementById("bot-messages");
     const botChipsEl = document.getElementById("bot-quick-chips");
 
-    function agregarBurbujaBot(texto, autor = "system") {
+    function agregarBurbujaBot(texto, autor) {
       const div = document.createElement("div");
-      div.className = `bot-msg ${autor}`;
+      div.className = "bot-msg " + (autor || "system");
       div.textContent = texto;
       botMessagesEl.appendChild(div);
       botMessagesEl.scrollTop = botMessagesEl.scrollHeight;
@@ -2060,12 +1998,12 @@
 
     function pintarChipsBot(chips) {
       botChipsEl.innerHTML = "";
-      (chips || []).forEach((ch) => {
+      (chips || []).forEach(function (ch) {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "bot-chip";
         b.textContent = ch;
-        b.addEventListener("click", () => procesarRespuestaBot(ch));
+        b.addEventListener("click", function () { procesarRespuestaBot(ch); });
         botChipsEl.appendChild(b);
       });
     }
@@ -2101,26 +2039,26 @@
       agregarBurbujaBot("Registrando tu información en la Alianza...", "system");
 
       const contacto = botRespuestas.contacto || "";
-      const esCorreo = contacto.includes("@");
-      const { error } = await sb.from("solicitudes_ingreso").insert([{
+      const esCorreo = contacto.indexOf("@") !== -1;
+      const res = await sb.from("solicitudes_ingreso").insert([{
         nombre_completo: botRespuestas.nombre_completo,
         promocion: botRespuestas.promocion,
         telefono: esCorreo ? null : contacto,
         correo: esCorreo ? contacto : null,
-        mensaje: `[Bot] Perfil: ${botRespuestas.tipo} | Área/Instrumento: ${botRespuestas.instrumento}`,
+        mensaje: "[Bot] Perfil: " + botRespuestas.tipo + " | Área/Instrumento: " + botRespuestas.instrumento,
         estado: "pendiente"
       }]);
 
-      if (error) {
-        mostrarAlerta(alertaBot, "err", `No se pudo registrar: ${error.message}`);
+      if (res.error) {
+        mostrarAlerta(alertaBot, "err", "No se pudo registrar: " + res.error.message);
         return;
       }
 
-      agregarBurbujaBot(`¡Listo, ${botRespuestas.nombre_completo}! Tu registro quedó guardado para revisión de la directiva.`, "system");
+      agregarBurbujaBot("¡Listo, " + botRespuestas.nombre_completo + "! Tu registro quedó guardado para revisión de la directiva.", "system");
       mostrarAlerta(alertaBot, "ok", "Registro enviado desde el asistente de aspirantes y colaboradores.");
     }
 
-    document.getElementById("form-bot-step").addEventListener("submit", (e) => {
+    document.getElementById("form-bot-step").addEventListener("submit", function (e) {
       e.preventDefault();
       const inp = document.getElementById("bot-input");
       const val = inp.value;
@@ -2131,11 +2069,8 @@
     document.getElementById("btn-bot-reiniciar").addEventListener("click", iniciarBot);
     iniciarBot();
 
-    /* =========================================================
-       CARNET DIGITAL Y QR
-    ========================================================== */
     function construirUrlVerificacionCarnet(datos) {
-      const base = `${window.location.origin}${window.location.pathname}`;
+      const base = window.location.origin + window.location.pathname;
       const params = new URLSearchParams();
       if (datos.id) params.set("carnet", datos.id);
       else params.set("carnet_preview", "1");
@@ -2143,7 +2078,7 @@
       if (datos.promocion) params.set("p", datos.promocion);
       if (datos.instrumento) params.set("i", datos.instrumento);
       if (datos.rol) params.set("r", datos.rol);
-      return `${base}?${params.toString()}`;
+      return base + "?" + params.toString();
     }
 
     function renderizarCarnet(datos) {
@@ -2159,16 +2094,16 @@
       document.getElementById("carnet-rol-badge").textContent = rol;
 
       const imgEl = document.getElementById("carnet-foto-img");
-      imgEl.onerror = () => { imgEl.src = "assets/logo-alianza.jpeg"; };
+      imgEl.onerror = function () { imgEl.src = "assets/logo-alianza.jpeg"; };
       imgEl.src = foto;
 
       const qrContainer = document.getElementById("carnet-qr-box");
       qrContainer.innerHTML = "";
       const urlQr = construirUrlVerificacionCarnet({
         id: datos.id || null,
-        nombre,
+        nombre: nombre,
         promocion: promo,
-        instrumento,
+        instrumento: instrumento,
         rol: datos.rol || "socio"
       });
 
@@ -2185,21 +2120,21 @@
     }
 
     function obtenerDatosLocalesCarnet(keySuffix) {
-      try { return JSON.parse(localStorage.getItem(`alianza_carnet_${keySuffix}`) || "{}"); }
-      catch { return {}; }
+      try { return JSON.parse(localStorage.getItem("alianza_carnet_" + keySuffix) || "{}"); }
+      catch (e) { return {}; }
     }
 
     function guardarDatosLocalesCarnet(keySuffix, obj) {
-      try { localStorage.setItem(`alianza_carnet_${keySuffix}`, JSON.stringify(obj)); } catch {}
+      try { localStorage.setItem("alianza_carnet_" + keySuffix, JSON.stringify(obj)); } catch (e) {}
     }
 
-    document.getElementById("carnet-input-foto-file").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
+    document.getElementById("carnet-input-foto-file").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = function (ev) {
         const tempImg = new Image();
-        tempImg.onload = () => {
+        tempImg.onload = function () {
           const canvas = document.createElement("canvas");
           const maxSide = 360;
           let w = tempImg.width;
@@ -2217,20 +2152,20 @@
       reader.readAsDataURL(file);
     });
 
-    ["carnet-input-nombre", "carnet-input-promo", "carnet-input-instrumento", "carnet-input-foto-url"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", () => {
+    ["carnet-input-nombre", "carnet-input-promo", "carnet-input-instrumento", "carnet-input-foto-url"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", function () {
         renderizarCarnet({
-          id: perfilActual?.id || null,
-          nombre: document.getElementById("carnet-input-nombre").value.trim() || perfilActual?.nombre_completo,
+          id: (perfilActual && perfilActual.id) || null,
+          nombre: document.getElementById("carnet-input-nombre").value.trim() || (perfilActual && perfilActual.nombre_completo),
           promocion: document.getElementById("carnet-input-promo").value.trim(),
           instrumento: document.getElementById("carnet-input-instrumento").value.trim(),
-          rol: perfilActual?.rol || "socio",
-          foto: fotoDataUrlTemp || document.getElementById("carnet-input-foto-url").value.trim() || perfilActual?.foto_url || "assets/logo-alianza.jpeg"
+          rol: (perfilActual && perfilActual.rol) || "socio",
+          foto: fotoDataUrlTemp || document.getElementById("carnet-input-foto-url").value.trim() || (perfilActual && perfilActual.foto_url) || "assets/logo-alianza.jpeg"
         });
       });
     });
 
-    document.getElementById("form-carnet-datos").addEventListener("submit", async (e) => {
+    document.getElementById("form-carnet-datos").addEventListener("submit", async function (e) {
       e.preventDefault();
       const alertaSave = document.getElementById("alerta-carnet-save");
       limpiarAlerta(alertaSave);
@@ -2239,27 +2174,27 @@
       const promocion = document.getElementById("carnet-input-promo").value.trim();
       const instrumento = document.getElementById("carnet-input-instrumento").value.trim();
       const fotoUrlInput = document.getElementById("carnet-input-foto-url").value.trim();
-      const fotoFinal = fotoDataUrlTemp || fotoUrlInput || perfilActual?.foto_url || "assets/logo-alianza.jpeg";
+      const fotoFinal = fotoDataUrlTemp || fotoUrlInput || (perfilActual && perfilActual.foto_url) || "assets/logo-alianza.jpeg";
 
-      const keySuffix = perfilActual?.id || "invitado";
-      guardarDatosLocalesCarnet(keySuffix, { nombre, promocion, instrumento, foto: fotoFinal });
+      const keySuffix = (perfilActual && perfilActual.id) || "invitado";
+      guardarDatosLocalesCarnet(keySuffix, { nombre: nombre, promocion: promocion, instrumento: instrumento, foto: fotoFinal });
 
       renderizarCarnet({
-        id: perfilActual?.id || null,
-        nombre,
-        promocion,
-        instrumento,
-        rol: perfilActual?.rol || "socio",
+        id: (perfilActual && perfilActual.id) || null,
+        nombre: nombre,
+        promocion: promocion,
+        instrumento: instrumento,
+        rol: (perfilActual && perfilActual.rol) || "socio",
         foto: fotoFinal
       });
 
-      if (perfilActual?.id) {
+      if (perfilActual && perfilActual.id) {
         const updatePayload = { promocion: promocion || null, instrumento: instrumento || null };
         if (nombre) updatePayload.nombre_completo = nombre;
-        if (fotoFinal && !fotoFinal.startsWith("assets/")) updatePayload.foto_url = fotoFinal;
+        if (fotoFinal && fotoFinal.indexOf("assets/") !== 0) updatePayload.foto_url = fotoFinal;
 
-        const { error } = await sb.from("socios").update(updatePayload).eq("id", perfilActual.id);
-        if (error) {
+        const res = await sb.from("socios").update(updatePayload).eq("id", perfilActual.id);
+        if (res.error) {
           mostrarAlerta(alertaSave, "ok", "Carnet guardado en el dispositivo.");
           return;
         }
@@ -2269,34 +2204,34 @@
       }
     });
 
-    document.getElementById("btn-descargar-carnet").addEventListener("click", async () => {
+    document.getElementById("btn-descargar-carnet").addEventListener("click", async function () {
       const alertaAcc = document.getElementById("alerta-carnet-accion");
       limpiarAlerta(alertaAcc);
       if (!window.html2canvas) return;
       const canvas = await html2canvas(document.getElementById("tarjeta-carnet-digital"), { scale: 2, useCORS: true, backgroundColor: null });
       const link = document.createElement("a");
       const nombreLimpio = (document.getElementById("carnet-nombre-txt").textContent || "socio").replace(/\s+/g, "_");
-      link.download = `Carnet_Alianza_${nombreLimpio}.png`;
+      link.download = "Carnet_Alianza_" + nombreLimpio + ".png";
       link.href = canvas.toDataURL("image/png");
       link.click();
       mostrarAlerta(alertaAcc, "ok", "Imagen PNG del carnet descargada.");
     });
 
-    document.getElementById("btn-copiar-link-carnet").addEventListener("click", async () => {
+    document.getElementById("btn-copiar-link-carnet").addEventListener("click", async function () {
       const alertaAcc = document.getElementById("alerta-carnet-accion");
       limpiarAlerta(alertaAcc);
       const url = construirUrlVerificacionCarnet({
-        id: perfilActual?.id || null,
+        id: (perfilActual && perfilActual.id) || null,
         nombre: document.getElementById("carnet-nombre-txt").textContent,
         promocion: document.getElementById("carnet-promo-txt").textContent,
         instrumento: document.getElementById("carnet-instrumento-txt").textContent,
-        rol: perfilActual?.rol || "socio"
+        rol: (perfilActual && perfilActual.rol) || "socio"
       });
       try {
         await navigator.clipboard.writeText(url);
         mostrarAlerta(alertaAcc, "ok", "Enlace QR copiado.");
-      } catch {
-        mostrarAlerta(alertaAcc, "ok", `Enlace QR: ${url}`);
+      } catch (e) {
+        mostrarAlerta(alertaAcc, "ok", "Enlace QR: " + url);
       }
     });
 
@@ -2322,15 +2257,15 @@
       };
 
       if (carnetId) {
-        const { data, error } = await sb.from("socios").select("*").eq("id", carnetId).eq("estado", "activo").single();
-        if (!error && data) {
+        const res = await sb.from("socios").select("*").eq("id", carnetId).eq("estado", "activo").single();
+        if (!res.error && res.data) {
           renderizarCarnet({
-            id: data.id,
-            nombre: data.nombre_completo,
-            promocion: data.promocion || fallbackDatos.promocion,
-            instrumento: data.instrumento || fallbackDatos.instrumento,
-            rol: data.rol,
-            foto: data.foto_url || "assets/logo-alianza.jpeg"
+            id: res.data.id,
+            nombre: res.data.nombre_completo,
+            promocion: res.data.promocion || fallbackDatos.promocion,
+            instrumento: res.data.instrumento || fallbackDatos.instrumento,
+            rol: res.data.rol,
+            foto: res.data.foto_url || "assets/logo-alianza.jpeg"
           });
           return true;
         }
@@ -2340,52 +2275,50 @@
       return true;
     }
 
-    /* =========================================================
-       SUPABASE AUTH, DIRECTORIO, CREAR USUARIOS Y CHECKLIST ADMIN
-    ========================================================== */
-    async function enviarSolicitudIngreso({ nombre_completo, promocion, telefono, correo, mensaje }) {
-      const { error } = await sb.from("solicitudes_ingreso").insert([{
-        nombre_completo: nombre_completo.trim(),
-        promocion: promocion?.trim() || null,
-        telefono: telefono?.trim() || null,
-        correo: correo?.trim() || null,
-        mensaje: mensaje?.trim() || null,
+    async function enviarSolicitudIngreso(payload) {
+      const res = await sb.from("solicitudes_ingreso").insert([{
+        nombre_completo: payload.nombre_completo.trim(),
+        promocion: (payload.promocion && payload.promocion.trim()) || null,
+        telefono: (payload.telefono && payload.telefono.trim()) || null,
+        correo: (payload.correo && payload.correo.trim()) || null,
+        mensaje: (payload.mensaje && payload.mensaje.trim()) || null,
         estado: "pendiente"
       }]);
-      return error ? { ok: false, error: error.message } : { ok: true };
+      return res.error ? { ok: false, error: res.error.message } : { ok: true };
     }
 
     async function iniciarSesion(email, password) {
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return { ok: false, error: error.message };
+      const res = await sb.auth.signInWithPassword({ email: email, password: password });
+      if (res.error) return { ok: false, error: res.error.message };
 
-      const { data: perfil, error: perfilError } = await sb.from("socios").select("*").eq("user_id", data.user.id).single();
-      if (perfilError || !perfil) {
+      const resPerfil = await sb.from("socios").select("*").eq("user_id", res.data.user.id).single();
+      if (resPerfil.error || !resPerfil.data) {
         return { ok: false, error: "Usuario autenticado sin perfil activo en socios." };
       }
-      return { ok: true, user: data.user, perfil };
+      return { ok: true, user: res.data.user, perfil: resPerfil.data };
     }
 
     async function cerrarSesion() { await sb.auth.signOut(); }
 
     async function cargarDirectorioSocios() {
-      const { data, error } = await sb.from("socios").select("*").eq("estado", "activo").order("nombre_completo", { ascending: true });
-      if (error) return { ok: false, error: error.message, socios: [] };
-      const sociosFiltrados = (data || []).map((s) => ({
-        ...s,
-        telefono: s.telefono_visible ? s.telefono : null,
-        correo: s.correo_visible ? s.correo : null
-      }));
+      const res = await sb.from("socios").select("*").eq("estado", "activo").order("nombre_completo", { ascending: true });
+      if (res.error) return { ok: false, error: res.error.message, socios: [] };
+      const sociosFiltrados = (res.data || []).map(function (s) {
+        return Object.assign({}, s, {
+          telefono: s.telefono_visible ? s.telefono : null,
+          correo: s.correo_visible ? s.correo : null
+        });
+      });
       return { ok: true, socios: sociosFiltrados };
     }
 
     async function listarSolicitudesPendientes() {
-      const { data, error } = await sb.from("solicitudes_ingreso").select("*").eq("estado", "pendiente").order("creado_en", { ascending: false });
-      return { ok: !error, solicitudes: data || [], error: error?.message || null };
+      const res = await sb.from("solicitudes_ingreso").select("*").eq("estado", "pendiente").order("creado_en", { ascending: false });
+      return { ok: !res.error, solicitudes: res.data || [], error: (res.error && res.error.message) || null };
     }
 
     async function aprobarSolicitudComoSocio(solicitud) {
-      const { error: insertError } = await sb.from("socios").insert([{
+      const ins = await sb.from("socios").insert([{
         nombre_completo: solicitud.nombre_completo,
         promocion: solicitud.promocion,
         telefono: solicitud.telefono,
@@ -2395,9 +2328,9 @@
         telefono_visible: true,
         correo_visible: false
       }]);
-      if (insertError) return { ok: false, error: insertError.message };
-      const { error: updateError } = await sb.from("solicitudes_ingreso").update({ estado: "aprobado" }).eq("id", solicitud.id);
-      if (updateError) return { ok: false, error: updateError.message };
+      if (ins.error) return { ok: false, error: ins.error.message };
+      const upd = await sb.from("solicitudes_ingreso").update({ estado: "aprobado" }).eq("id", solicitud.id);
+      if (upd.error) return { ok: false, error: upd.error.message };
       return { ok: true };
     }
 
@@ -2415,13 +2348,16 @@
     function poblarSelectorChecklist(socios) {
       const sel = document.getElementById("select-usuario-permisos");
       const valorPrevio = sel.value;
-      sel.innerHTML = `
-        <option value="rol:socio">Rol base: Socio</option>
-        <option value="rol:colaborador">Rol base: Colaborador</option>
-        <option value="rol:directiva">Rol base: Directiva</option>
-        ${(socios || []).filter((s) => s.rol !== "admin").map((s) => `<option value="usr:${s.id}">Usuario: ${s.nombre_completo} (${s.rol})</option>`).join("")}
-      `;
-      if ([...sel.options].some((o) => o.value === valorPrevio)) sel.value = valorPrevio;
+      const opcionesUsuarios = (socios || [])
+        .filter(function (s) { return s.rol !== "admin"; })
+        .map(function (s) { return "<option value='usr:" + s.id + "'>Usuario: " + s.nombre_completo + " (" + s.rol + ")</option>"; })
+        .join("");
+      sel.innerHTML =
+        "<option value='rol:socio'>Rol base: Socio</option>" +
+        "<option value='rol:colaborador'>Rol base: Colaborador</option>" +
+        "<option value='rol:directiva'>Rol base: Directiva</option>" +
+        opcionesUsuarios;
+      if (Array.from(sel.options).some(function (o) { return o.value === valorPrevio; })) sel.value = valorPrevio;
       reflejarChecklistSeleccionado();
     }
 
@@ -2429,30 +2365,31 @@
       const val = document.getElementById("select-usuario-permisos").value;
       const cfg = cargarConfigPermisos();
       let activos = [];
-      if (val.startsWith("rol:")) {
+      if (val.indexOf("rol:") === 0) {
         const r = val.replace("rol:", "");
         activos = cfg.roles[r] || [];
-      } else if (val.startsWith("usr:")) {
+      } else if (val.indexOf("usr:") === 0) {
         const uid = val.replace("usr:", "");
         activos = cfg.usuarios[uid] || cfg.roles.socio || [];
       }
-      document.querySelectorAll("#checklist-editor-permisos input[type='checkbox']").forEach((cb) => {
+      document.querySelectorAll("#checklist-editor-permisos input[type='checkbox']").forEach(function (cb) {
         cb.checked = activos.includes(cb.dataset.perm);
       });
     }
 
     document.getElementById("select-usuario-permisos").addEventListener("change", reflejarChecklistSeleccionado);
 
-    document.getElementById("btn-guardar-checklist").addEventListener("click", () => {
+    document.getElementById("btn-guardar-checklist").addEventListener("click", function () {
       const alertaChk = document.getElementById("alerta-checklist");
       limpiarAlerta(alertaChk);
       const val = document.getElementById("select-usuario-permisos").value;
-      const marcados = [...document.querySelectorAll("#checklist-editor-permisos input[type='checkbox']:checked")].map((cb) => cb.dataset.perm);
+      const marcados = Array.from(document.querySelectorAll("#checklist-editor-permisos input[type='checkbox']:checked"))
+        .map(function (cb) { return cb.dataset.perm; });
       const cfg = cargarConfigPermisos();
 
-      if (val.startsWith("rol:")) {
+      if (val.indexOf("rol:") === 0) {
         cfg.roles[val.replace("rol:", "")] = marcados;
-      } else if (val.startsWith("usr:")) {
+      } else if (val.indexOf("usr:") === 0) {
         cfg.usuarios[val.replace("usr:", "")] = marcados;
       }
       guardarConfigPermisos(cfg);
@@ -2460,7 +2397,7 @@
       mostrarAlerta(alertaChk, "ok", "Checklist de acceso guardado y aplicado.");
     });
 
-    document.getElementById("form-crear-usuario").addEventListener("submit", async (e) => {
+    document.getElementById("form-crear-usuario").addEventListener("submit", async function (e) {
       e.preventDefault();
       const alertaNew = document.getElementById("alerta-crear-usuario");
       limpiarAlerta(alertaNew);
@@ -2470,32 +2407,33 @@
       const rol = document.getElementById("new-usr-rol").value;
       const promocion = document.getElementById("new-usr-promo").value.trim() || null;
       const instrumento = document.getElementById("new-usr-instrumento").value.trim() || null;
-      const permisosElegidos = [...document.querySelectorAll("#checklist-nuevo-usuario input[type='checkbox']:checked")].map((cb) => cb.value);
+      const permisosElegidos = Array.from(document.querySelectorAll("#checklist-nuevo-usuario input[type='checkbox']:checked"))
+        .map(function (cb) { return cb.value; });
 
-      const { data: creado, error } = await sb.from("socios").insert([{
+      const res = await sb.from("socios").insert([{
         nombre_completo: nombre,
-        correo,
-        rol,
-        promocion,
-        instrumento,
+        correo: correo,
+        rol: rol,
+        promocion: promocion,
+        instrumento: instrumento,
         estado: "activo",
         telefono_visible: true,
         correo_visible: false
       }]).select().single();
 
-      if (error) {
-        mostrarAlerta(alertaNew, "err", `No se pudo crear la ficha: ${error.message}`);
+      if (res.error) {
+        mostrarAlerta(alertaNew, "err", "No se pudo crear la ficha: " + res.error.message);
         return;
       }
 
-      if (creado?.id && rol !== "admin") {
+      if (res.data && res.data.id && rol !== "admin") {
         const cfg = cargarConfigPermisos();
-        cfg.usuarios[creado.id] = permisosElegidos;
+        cfg.usuarios[res.data.id] = permisosElegidos;
         guardarConfigPermisos(cfg);
       }
 
       e.target.reset();
-      mostrarAlerta(alertaNew, "ok", `Ficha de ${nombre} (${rol}) creada con su checklist asignado.`);
+      mostrarAlerta(alertaNew, "ok", "Ficha de " + nombre + " (" + rol + ") creada con su checklist asignado.");
       await renderDirectorio();
     });
 
@@ -2503,50 +2441,50 @@
       const hoy = new Date();
       const mesActual = hoy.getMonth() + 1;
       const diaActual = hoy.getDate();
-      const cumpleHoy = (socios || []).filter((s) => {
+      const cumpleHoy = (socios || []).filter(function (s) {
         if (!s.fecha_nacimiento) return false;
         const partes = String(s.fecha_nacimiento).split("-");
         return partes.length >= 3 && Number(partes[1]) === mesActual && Number(partes[2]) === diaActual;
       });
       if (cumpleHoy.length) {
-        cumpleSociosHoy.innerHTML = `<strong>¡Hoy cumple años en la Alianza!</strong> ${cumpleHoy.map((s) => `${s.nombre_completo}${s.promocion ? ` (Prom. ${s.promocion})` : ""}`).join(", ")}`;
+        const nombres = cumpleHoy.map(function (s) {
+          return s.nombre_completo + (s.promocion ? " (Prom. " + s.promocion + ")" : "");
+        }).join(", ");
+        cumpleSociosHoy.innerHTML = "<strong>¡Hoy cumple años en la Alianza!</strong> " + nombres;
       } else {
         cumpleSociosHoy.textContent = "Hoy no hay otros cumpleaños registrados en el directorio de socios activos.";
       }
     }
 
-    function pintarListaDirectorio(filtro = "") {
-      const q = filtro.trim().toLowerCase();
+    function pintarListaDirectorio(filtro) {
+      const q = (filtro || "").trim().toLowerCase();
       const filtrados = !q
         ? sociosCache
-        : sociosCache.filter((s) =>
-            (s.nombre_completo || "").toLowerCase().includes(q) ||
-            String(s.promocion || "").toLowerCase().includes(q) ||
-            String(s.instrumento || "").toLowerCase().includes(q)
-          );
+        : sociosCache.filter(function (s) {
+            return (s.nombre_completo || "").toLowerCase().indexOf(q) !== -1 ||
+              String(s.promocion || "").toLowerCase().indexOf(q) !== -1 ||
+              String(s.instrumento || "").toLowerCase().indexOf(q) !== -1;
+          });
       if (!filtrados.length) {
         listaDirectorio.textContent = "No hay socios que coincidan con la búsqueda.";
         return;
       }
-      listaDirectorio.innerHTML = filtrados.map((s) => `
-        <div class="item-card">
-          <div class="item-top">
-            <strong>${s.nombre_completo}</strong>
-            <span class="rol-badge ${s.rol === "admin" ? "admin" : ""}">${s.rol} · Prom. ${s.promocion || "N/D"}</span>
-          </div>
-          <div class="muted">
-            ${s.instrumento ? `Instrumento: <strong>${s.instrumento}</strong> · ` : ""}
-            ${s.telefono ? `Tel: ${s.telefono}` : "Tel: privado"} ·
-            ${s.correo ? `Correo: ${s.correo}` : "Correo: privado"}
-          </div>
-        </div>
-      `).join("");
+      listaDirectorio.innerHTML = filtrados.map(function (s) {
+        return "<div class='item-card'>" +
+          "<div class='item-top'><strong>" + s.nombre_completo + "</strong>" +
+          "<span class='rol-badge " + (s.rol === "admin" ? "admin" : "") + "'>" + s.rol + " · Prom. " + (s.promocion || "N/D") + "</span></div>" +
+          "<div class='muted'>" +
+          (s.instrumento ? "Instrumento: <strong>" + s.instrumento + "</strong> · " : "") +
+          (s.telefono ? "Tel: " + s.telefono : "Tel: privado") + " · " +
+          (s.correo ? "Correo: " + s.correo : "Correo: privado") +
+          "</div></div>";
+      }).join("");
     }
 
     async function renderDirectorio() {
       const res = await cargarDirectorioSocios();
       if (!res.ok) {
-        listaDirectorio.textContent = `No se pudo cargar el directorio: ${res.error}`;
+        listaDirectorio.textContent = "No se pudo cargar el directorio: " + res.error;
         return;
       }
       sociosCache = res.socios;
@@ -2555,35 +2493,32 @@
       poblarSelectorChecklist(sociosCache);
     }
 
-    buscarSocioInput.addEventListener("input", () => pintarListaDirectorio(buscarSocioInput.value));
+    buscarSocioInput.addEventListener("input", function () { pintarListaDirectorio(buscarSocioInput.value); });
 
     async function renderSolicitudesAdmin() {
       const res = await listarSolicitudesPendientes();
       if (!res.ok) {
-        listaSolicitudes.textContent = `No se pudieron cargar solicitudes: ${res.error}`;
+        listaSolicitudes.textContent = "No se pudieron cargar solicitudes: " + res.error;
         return;
       }
       const total = res.solicitudes.length;
-      contadorPendientes.textContent = `${total} pendiente${total === 1 ? "" : "s"}`;
+      contadorPendientes.textContent = total + " pendiente" + (total === 1 ? "" : "s");
       badgeCountSol.textContent = total;
       if (!total) {
         listaSolicitudes.textContent = "No hay solicitudes pendientes por revisar.";
         return;
       }
-      listaSolicitudes.innerHTML = res.solicitudes.map((sol) => `
-        <div class="item-card" data-id="${sol.id}">
-          <div class="item-top">
-            <strong>${sol.nombre_completo}</strong>
-            <span class="rol-badge">Prom. ${sol.promocion || "N/D"}</span>
-          </div>
-          <div class="muted">Tel: ${sol.telefono || "N/D"} · Correo: ${sol.correo || "N/D"}</div>
-          ${sol.mensaje ? `<p style="margin:0.45rem 0 0.65rem;font-size:0.88rem;">${sol.mensaje}</p>` : "<div style='height:0.5rem;'></div>"}
-          <button type="button" class="btn btn-approve btn-aprobar-sol" data-sol='${encodeURIComponent(JSON.stringify(sol))}'>Aprobar como socio</button>
-        </div>
-      `).join("");
+      listaSolicitudes.innerHTML = res.solicitudes.map(function (sol) {
+        return "<div class='item-card' data-id='" + sol.id + "'>" +
+          "<div class='item-top'><strong>" + sol.nombre_completo + "</strong><span class='rol-badge'>Prom. " + (sol.promocion || "N/D") + "</span></div>" +
+          "<div class='muted'>Tel: " + (sol.telefono || "N/D") + " · Correo: " + (sol.correo || "N/D") + "</div>" +
+          (sol.mensaje ? "<p style='margin:0.45rem 0 0.65rem;font-size:0.88rem;'>" + sol.mensaje + "</p>" : "<div style='height:0.5rem;'></div>") +
+          "<button type='button' class='btn btn-approve btn-aprobar-sol' data-sol='" + encodeURIComponent(JSON.stringify(sol)) + "'>Aprobar como socio</button>" +
+          "</div>";
+      }).join("");
 
-      document.querySelectorAll(".btn-aprobar-sol").forEach((btn) => {
-        btn.addEventListener("click", async () => {
+      document.querySelectorAll(".btn-aprobar-sol").forEach(function (btn) {
+        btn.addEventListener("click", async function () {
           const alertaAdmin = document.getElementById("alerta-admin");
           limpiarAlerta(alertaAdmin);
           const sol = JSON.parse(decodeURIComponent(btn.dataset.sol));
@@ -2591,21 +2526,22 @@
           const r = await aprobarSolicitudComoSocio(sol);
           if (!r.ok) {
             btn.disabled = false;
-            mostrarAlerta(alertaAdmin, "err", `Error al aprobar: ${r.error}`);
+            mostrarAlerta(alertaAdmin, "err", "Error al aprobar: " + r.error);
             return;
           }
-          mostrarAlerta(alertaAdmin, "ok", `Solicitud de ${sol.nombre_completo} aprobada.`);
+          mostrarAlerta(alertaAdmin, "ok", "Solicitud de " + sol.nombre_completo + " aprobada.");
           await Promise.all([renderSolicitudesAdmin(), renderDirectorio()]);
         });
       });
     }
 
     async function sincronizarEstadoAuth() {
-      const { data: { session } } = await sb.auth.getSession();
+      const sessRes = await sb.auth.getSession();
+      const session = sessRes.data && sessRes.data.session;
 
-      if (!session?.user) {
+      if (!session || !session.user) {
         perfilActual = null;
-        estadoSesion.innerHTML = `<span class="dot-live"></span><span>Invitado</span>`;
+        estadoSesion.innerHTML = "<span class='dot-live'></span><span>Invitado</span>";
         tabAccesoLabel.textContent = "Acceder / Gestión";
         bloqueInvitado.classList.remove("hidden");
         bloqueAutenticado.classList.add("hidden");
@@ -2627,20 +2563,20 @@
         return;
       }
 
-      const { data: perfil } = await sb.from("socios").select("*").eq("user_id", session.user.id).single();
-      perfilActual = perfil || null;
+      const perfilRes = await sb.from("socios").select("*").eq("user_id", session.user.id).single();
+      perfilActual = perfilRes.data || null;
       bloqueInvitado.classList.add("hidden");
       bloqueAutenticado.classList.remove("hidden");
       document.getElementById("carnet-invitado-aviso").classList.add("hidden");
 
       if (perfilActual) {
         const esAdmin = perfilActual.rol === "admin" && perfilActual.estado === "activo";
-        estadoSesion.innerHTML = `<span class="dot-live online"></span><span>${perfilActual.nombre_completo}</span>`;
+        estadoSesion.innerHTML = "<span class='dot-live online'></span><span>" + perfilActual.nombre_completo + "</span>";
         tabAccesoLabel.textContent = esAdmin ? "Panel Admin" : "Mi Espacio";
 
-        document.getElementById("member-role-kicker").textContent = esAdmin ? "Rol: Administrador (Acceso Total)" : `Rol: ${perfilActual.rol}`;
+        document.getElementById("member-role-kicker").textContent = esAdmin ? "Rol: Administrador (Acceso Total)" : "Rol: " + perfilActual.rol;
         document.getElementById("member-welcome-title").textContent = perfilActual.nombre_completo;
-        document.getElementById("member-welcome-sub").textContent = `${perfilActual.correo || session.user.email} · Promoción ${perfilActual.promocion || "N/D"}`;
+        document.getElementById("member-welcome-sub").textContent = (perfilActual.correo || session.user.email) + " · Promoción " + (perfilActual.promocion || "N/D");
 
         const localSocio = obtenerDatosLocalesCarnet(perfilActual.id);
         const instrumentoFinal = perfilActual.instrumento || localSocio.instrumento || "";
@@ -2681,7 +2617,7 @@
       await renderDirectorio();
     }
 
-    document.getElementById("form-login").addEventListener("submit", async (e) => {
+    document.getElementById("form-login").addEventListener("submit", async function (e) {
       e.preventDefault();
       const alertaLogin = document.getElementById("alerta-login");
       limpiarAlerta(alertaLogin);
@@ -2693,7 +2629,7 @@
       await sincronizarEstadoAuth();
     });
 
-    document.getElementById("btn-recuperar-clave").addEventListener("click", async () => {
+    document.getElementById("btn-recuperar-clave").addEventListener("click", async function () {
       const alertaLogin = document.getElementById("alerta-login");
       limpiarAlerta(alertaLogin);
       const email = document.getElementById("login-email").value.trim();
@@ -2701,21 +2637,21 @@
         mostrarAlerta(alertaLogin, "err", "Escribe primero tu correo electrónico para enviar el enlace de recuperación.");
         return;
       }
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
-      if (error) mostrarAlerta(alertaLogin, "err", error.message);
+      const res = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
+      if (res.error) mostrarAlerta(alertaLogin, "err", res.error.message);
       else mostrarAlerta(alertaLogin, "ok", "Se envió un enlace de recuperación a tu correo.");
     });
 
-    document.getElementById("btn-logout").addEventListener("click", async () => {
+    document.getElementById("btn-logout").addEventListener("click", async function () {
       await cerrarSesion();
       await sincronizarEstadoAuth();
     });
 
-    document.getElementById("btn-refrescar-datos").addEventListener("click", async () => {
+    document.getElementById("btn-refrescar-datos").addEventListener("click", async function () {
       await Promise.all([sincronizarEstadoAuth(), renderAgendaYComunicados()]);
     });
 
-    document.getElementById("form-solicitud").addEventListener("submit", async (e) => {
+    document.getElementById("form-solicitud").addEventListener("submit", async function (e) {
       e.preventDefault();
       const alertaSol = document.getElementById("alerta-solicitud");
       limpiarAlerta(alertaSol);
@@ -2731,19 +2667,19 @@
         mensaje: document.getElementById("sol-mensaje").value
       });
       if (!res.ok) {
-        mostrarAlerta(alertaSol, "err", `No se pudo enviar: ${res.error}`);
+        mostrarAlerta(alertaSol, "err", "No se pudo enviar: " + res.error);
         return;
       }
       e.target.reset();
       mostrarAlerta(alertaSol, "ok", "Solicitud enviada correctamente.");
-      if (perfilActual?.rol === "admin") await renderSolicitudesAdmin();
+      if (perfilActual && perfilActual.rol === "admin") await renderSolicitudesAdmin();
     });
 
-    document.getElementById("form-privacidad").addEventListener("submit", async (e) => {
+    document.getElementById("form-privacidad").addEventListener("submit", async function (e) {
       e.preventDefault();
       const alertaPriv = document.getElementById("alerta-privacidad");
       limpiarAlerta(alertaPriv);
-      if (!perfilActual?.id) return;
+      if (!perfilActual || !perfilActual.id) return;
 
       const promocion = document.getElementById("perfil-promocion").value.trim() || null;
       const instrumento = document.getElementById("perfil-instrumento").value.trim() || null;
@@ -2751,24 +2687,28 @@
       const telefono_visible = document.getElementById("perfil-tel-visible").checked;
       const correo_visible = document.getElementById("perfil-correo-visible").checked;
 
-      guardarDatosLocalesCarnet(perfilActual.id, { ...obtenerDatosLocalesCarnet(perfilActual.id), promocion, instrumento });
+      guardarDatosLocalesCarnet(perfilActual.id, Object.assign({}, obtenerDatosLocalesCarnet(perfilActual.id), { promocion: promocion, instrumento: instrumento }));
 
-      const { data, error } = await sb.from("socios").update({
-        promocion, instrumento, fecha_nacimiento, telefono_visible, correo_visible
+      const res = await sb.from("socios").update({
+        promocion: promocion,
+        instrumento: instrumento,
+        fecha_nacimiento: fecha_nacimiento,
+        telefono_visible: telefono_visible,
+        correo_visible: correo_visible
       }).eq("id", perfilActual.id).select().single();
 
-      if (error) {
-        mostrarAlerta(alertaPriv, "err", `Error al guardar: ${error.message}`);
+      if (res.error) {
+        mostrarAlerta(alertaPriv, "err", "Error al guardar: " + res.error.message);
         return;
       }
-      perfilActual = data;
+      perfilActual = res.data;
       mostrarAlerta(alertaPriv, "ok", "Perfil actualizado.");
       await sincronizarEstadoAuth();
     });
 
-    sb.auth.onAuthStateChange(() => sincronizarEstadoAuth());
+    sb.auth.onAuthStateChange(function () { sincronizarEstadoAuth(); });
 
-    (async () => {
+    (async function () {
       await renderAgendaYComunicados();
       const esQr = await verificarModoEscaneoQR();
       if (!esQr) await sincronizarEstadoAuth();
