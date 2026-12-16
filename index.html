@@ -17,7 +17,6 @@
       --navy-mid: #13315c;
       --crimson: #8f1d24;
       --gold: #c89b24;
-      --gold-light: #f4d576;
       --gold-soft: #fdf5de;
       --text: #162030;
       --muted: #5a677a;
@@ -60,13 +59,13 @@
       top: 0;
       z-index: 60;
       backdrop-filter: blur(14px);
-      background: rgba(9, 26, 50, 0.95);
+      background: rgba(9, 26, 50, 0.96);
       border-bottom: 2px solid var(--gold);
       color: #fff;
     }
 
     .topbar-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0.65rem 1rem;
       display: flex;
@@ -103,14 +102,14 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.28rem;
       order: 3;
       width: 100%;
       padding-top: 0.35rem;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    @media (min-width: 920px) {
+    @media (min-width: 980px) {
       .nav-tabs {
         order: 2;
         width: auto;
@@ -120,11 +119,11 @@
     }
 
     .nav-tab {
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
       font-family: inherit;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 0.45rem 0.85rem;
+      padding: 0.44rem 0.78rem;
       border-radius: 999px;
       background: transparent;
       border: 1px solid transparent;
@@ -132,7 +131,7 @@
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 0.38rem;
+      gap: 0.35rem;
     }
 
     .nav-tab:hover {
@@ -154,7 +153,7 @@
       order: 2;
     }
 
-    @media (min-width: 920px) {
+    @media (min-width: 980px) {
       .session-area { order: 3; }
     }
 
@@ -169,7 +168,7 @@
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #ffe7a3;
-      max-width: 210px;
+      max-width: 220px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -185,9 +184,9 @@
 
     .dot-live.online { background: #4ade80; }
 
-    /* Contenedor de Frames (Vistas independientes) */
+    /* Contenedor de Frames */
     main {
-      max-width: 1200px;
+      max-width: 1240px;
       width: 100%;
       margin: 0 auto;
       padding: 1.5rem 1rem 3.5rem;
@@ -196,7 +195,7 @@
 
     .view-frame {
       display: none;
-      animation: fadeSlide 0.28s ease;
+      animation: fadeSlide 0.26s ease;
     }
 
     .view-frame.active {
@@ -208,7 +207,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero dentro de Presentaciones */
+    /* Hero */
     .hero-card {
       background:
         linear-gradient(125deg, rgba(9, 26, 50, 0.97) 0%, rgba(19, 49, 92, 0.94) 58%, rgba(72, 17, 26, 0.94) 100%);
@@ -226,7 +225,7 @@
 
     @media (min-width: 860px) {
       .hero-card {
-        padding: 2.3rem 2rem;
+        padding: 2.2rem 2rem;
         grid-template-columns: 1.45fr 0.85fr;
       }
     }
@@ -239,8 +238,8 @@
     }
 
     .hero-logo {
-      width: 72px;
-      height: 72px;
+      width: 70px;
+      height: 70px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--gold);
@@ -250,7 +249,7 @@
 
     .kicker {
       display: inline-block;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -262,14 +261,14 @@
 
     .hero-card h1 {
       margin: 0;
-      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
       line-height: 1.15;
     }
 
     .hero-card p.lead {
       margin: 0.7rem 0 1.2rem;
       color: rgba(240, 246, 255, 0.88);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       max-width: 58ch;
     }
 
@@ -280,25 +279,15 @@
       padding: 1.1rem;
     }
 
-    .hero-highlight-tag {
-      font-size: 0.72rem;
+    .countdown-box {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      background: rgba(200, 155, 36, 0.18);
+      border: 1px solid rgba(200, 155, 36, 0.45);
+      color: #ffe9a8;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: #ffd978;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .hero-highlight h2 {
-      margin: 0.3rem 0 0.5rem;
-      font-size: 1.18rem;
-      color: #fff;
-    }
-
-    .hero-highlight ul {
-      margin: 0;
-      padding-left: 1.1rem;
-      font-size: 0.86rem;
-      color: rgba(240, 246, 255, 0.9);
     }
 
     /* Botones */
@@ -306,11 +295,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
+      gap: 0.4rem;
       font-family: inherit;
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 0.65rem 1.15rem;
+      font-size: 0.86rem;
+      padding: 0.62rem 1.08rem;
       border-radius: var(--radius-sm);
       border: none;
       cursor: pointer;
@@ -319,6 +308,7 @@
     }
 
     .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 0.44rem 0.82rem; font-size: 0.8rem; }
 
     .btn-gold {
       background: linear-gradient(135deg, #dfb338 0%, #c2931b 100%);
@@ -336,47 +326,30 @@
 
     .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); }
 
-    .btn-primary {
-      background: var(--navy);
-      color: #fff;
-    }
-
+    .btn-primary { background: var(--navy); color: #fff; }
     .btn-primary:hover { background: var(--navy-mid); }
 
-    .btn-soft {
-      background: #e9eff8;
-      color: var(--navy);
-    }
-
+    .btn-soft { background: #e9eff8; color: var(--navy); }
     .btn-soft:hover { background: #dbe5f3; }
 
-    .btn-danger-soft {
-      background: #fdebec;
-      color: var(--crimson);
-    }
-
+    .btn-danger-soft { background: #fdebec; color: var(--crimson); }
     .btn-danger-soft:hover { background: #fad9dc; }
 
-    .btn-approve {
-      background: #147a46;
-      color: #fff;
-      padding: 0.48rem 0.9rem;
-      font-size: 0.83rem;
-    }
-
+    .btn-approve { background: #147a46; color: #fff; padding: 0.46rem 0.88rem; font-size: 0.82rem; }
     .btn-approve:hover { background: #0f6137; }
 
-    /* Secciones y Tarjetas */
+    /* Secciones */
     .section-block {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 1.4rem;
       box-shadow: var(--shadow);
+      margin-bottom: 1.4rem;
     }
 
     @media (min-width: 768px) {
-      .section-block { padding: 1.85rem; }
+      .section-block { padding: 1.8rem; }
     }
 
     .section-header {
@@ -385,111 +358,119 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.35rem;
       padding-bottom: 0.85rem;
       border-bottom: 1px solid var(--border);
     }
 
     .section-header h2 {
       margin: 0;
-      font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+      font-size: clamp(1.28rem, 2.2vw, 1.65rem);
       color: var(--navy);
     }
 
-    .section-header p {
-      margin: 0.2rem 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .section-header p { margin: 0.2rem 0 0; font-size: 0.89rem; color: var(--muted); }
 
     .badge-tag {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.32rem 0.78rem;
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
       background: var(--gold-soft);
       color: #7c5806;
       border: 1px solid #ebd184;
     }
 
-    /* Noticias y Presentaciones */
+    /* Noticias, Agenda y Presentaciones */
     .noticias-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.3rem;
     }
 
-    @media (min-width: 880px) {
+    @media (min-width: 900px) {
       .noticias-grid {
         grid-template-columns: 1.15fr 0.85fr;
         align-items: start;
       }
     }
 
-    .noticia-principal {
+    .noticia-principal, .ruta-panel {
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      overflow: hidden;
       background: var(--surface-soft);
+      overflow: hidden;
     }
 
     .noticia-principal img.afiche-main {
       width: 100%;
-      max-height: 460px;
+      max-height: 430px;
       object-fit: cover;
       display: block;
       cursor: zoom-in;
     }
 
-    .noticia-body { padding: 1.15rem 1.25rem; }
+    .noticia-body, .ruta-panel { padding: 1.15rem 1.25rem; }
 
-    .chips-evento {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.65rem;
-    }
+    .chips-evento { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.65rem; }
 
     .chip-info {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
-      padding: 0.25rem 0.65rem;
+      padding: 0.24rem 0.65rem;
       border-radius: 999px;
       background: #eef3fa;
       color: var(--navy);
     }
 
-    .chip-destacado {
-      background: #fcebec;
-      color: var(--crimson);
-    }
+    .chip-destacado { background: #fcebec; color: var(--crimson); }
 
     .afiche-secundario-box {
       margin-top: 1rem;
       padding-top: 0.9rem;
       border-top: 1px dashed var(--border);
       display: grid;
-      grid-template-columns: 110px 1fr;
+      grid-template-columns: 105px 1fr;
       gap: 0.85rem;
       align-items: center;
     }
 
     .afiche-secundario-box img {
-      width: 110px;
-      height: 110px;
+      width: 105px;
+      height: 105px;
       object-fit: cover;
       border-radius: var(--radius-sm);
       cursor: zoom-in;
     }
 
-    .ruta-panel {
+    .agenda-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.9rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .agenda-item.destacado { border-left-color: var(--crimson); }
+
+    .agenda-countdown {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #7c5806;
+      background: var(--gold-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .comunicado-card {
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.15rem 1.25rem;
-      background: var(--surface-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.8rem;
     }
 
     .steps-ruta {
@@ -498,7 +479,7 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
 
     .steps-ruta li {
@@ -506,20 +487,21 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--navy);
       border-radius: var(--radius-sm);
-      padding: 0.65rem 0.8rem;
-      font-size: 0.86rem;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.85rem;
     }
 
     .steps-ruta li.llegada { border-left-color: var(--crimson); }
 
     .ruta-panel img.mapa-img {
       width: 100%;
-      max-height: 270px;
+      max-height: 250px;
       object-fit: contain;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       cursor: zoom-in;
+      margin-top: 0.85rem;
     }
 
     /* Cumpleaños */
@@ -586,10 +568,7 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .gallery-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-    }
+    .gallery-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 
     .gallery-card img {
       width: 100%;
@@ -603,7 +582,7 @@
     .gallery-meta strong { display: block; color: var(--navy); font-size: 0.93rem; margin-bottom: 0.2rem; }
     .gallery-meta span { font-size: 0.82rem; color: var(--muted); }
 
-    /* CARNET DIGITAL */
+    /* Carnet Digital */
     .carnet-workspace {
       display: grid;
       grid-template-columns: 1fr;
@@ -612,9 +591,7 @@
     }
 
     @media (min-width: 900px) {
-      .carnet-workspace {
-        grid-template-columns: 420px 1fr;
-      }
+      .carnet-workspace { grid-template-columns: 420px 1fr; }
     }
 
     .carnet-wrapper {
@@ -636,14 +613,6 @@
       position: relative;
     }
 
-    .digital-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 85% 15%, rgba(200, 155, 36, 0.22), transparent 45%);
-      pointer-events: none;
-    }
-
     .dc-header {
       padding: 1rem 1.15rem 0.85rem;
       display: flex;
@@ -662,29 +631,10 @@
       flex-shrink: 0;
     }
 
-    .dc-org-title {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 0.96rem;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #fff;
-    }
+    .dc-org-title { font-family: "Fraunces", Georgia, serif; font-size: 0.96rem; font-weight: 700; line-height: 1.2; color: #fff; }
+    .dc-org-sub { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: #ffd978; margin-top: 0.15rem; }
 
-    .dc-org-sub {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: #ffd978;
-      margin-top: 0.15rem;
-    }
-
-    .dc-body {
-      padding: 1.25rem 1.15rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
+    .dc-body { padding: 1.25rem 1.15rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
 
     .dc-photo-ring {
       width: 118px;
@@ -696,14 +646,7 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
-    .dc-photo-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #13315c;
-      display: block;
-    }
+    .dc-photo-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #13315c; display: block; }
 
     .dc-role-pill {
       font-size: 0.7rem;
@@ -718,22 +661,9 @@
       margin-bottom: 0.45rem;
     }
 
-    .dc-name {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.32rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin: 0 0 0.75rem;
-      color: #fff;
-    }
+    .dc-name { font-family: "Fraunces", Georgia, serif; font-size: 1.32rem; font-weight: 700; line-height: 1.2; margin: 0 0 0.75rem; color: #fff; }
 
-    .dc-meta-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-    }
+    .dc-meta-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem; }
 
     .dc-meta-box {
       background: rgba(255, 255, 255, 0.08);
@@ -742,20 +672,8 @@
       padding: 0.55rem 0.65rem;
     }
 
-    .dc-meta-label {
-      display: block;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #ffd978;
-      margin-bottom: 0.15rem;
-    }
-
-    .dc-meta-val {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #fff;
-    }
+    .dc-meta-label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: #ffd978; margin-bottom: 0.15rem; }
+    .dc-meta-val { font-size: 0.88rem; font-weight: 700; color: #fff; }
 
     .dc-qr-section {
       width: 100%;
@@ -769,34 +687,11 @@
       text-align: left;
     }
 
-    #carnet-qr-box {
-      width: 84px;
-      height: 84px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    #carnet-qr-box { width: 84px; height: 84px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    #carnet-qr-box img, #carnet-qr-box canvas { width: 84px !important; height: 84px !important; display: block; }
 
-    #carnet-qr-box img, #carnet-qr-box canvas {
-      width: 84px !important;
-      height: 84px !important;
-      display: block;
-    }
-
-    .dc-qr-text strong {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--navy);
-      margin-bottom: 0.15rem;
-    }
-
-    .dc-qr-text span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .dc-qr-text strong { display: block; font-size: 0.8rem; color: var(--navy); margin-bottom: 0.15rem; }
+    .dc-qr-text span { display: block; font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
 
     .dc-footer {
       padding: 0.55rem 1rem;
@@ -809,49 +704,78 @@
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    /* Formularios e interfaz de Acceso / Rol */
-    .acceso-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.35rem;
+    /* Bot Captador de Aspirantes */
+    .bot-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
     }
 
-    @media (min-width: 860px) {
-      .acceso-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bot-messages {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+      padding-right: 0.25rem;
     }
+
+    .bot-msg {
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      max-width: 88%;
+    }
+
+    .bot-msg.system {
+      background: #eaf0f8;
+      color: var(--navy);
+      align-self: flex-start;
+      border-bottom-left-radius: 3px;
+    }
+
+    .bot-msg.user {
+      background: var(--navy);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 3px;
+    }
+
+    .bot-quick-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+
+    .bot-chip {
+      background: var(--gold-soft);
+      color: #7c5806;
+      border: 1px solid #ebd184;
+      border-radius: 999px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Formularios y paneles */
+    .acceso-grid { display: grid; grid-template-columns: 1fr; gap: 1.35rem; }
+    @media (min-width: 860px) { .acceso-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .subpanel {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 1.3rem;
+      margin-bottom: 1rem;
     }
 
-    .subpanel h3 {
-      margin: 0 0 0.35rem;
-      font-size: 1.08rem;
-      color: var(--navy);
-    }
+    .subpanel h3 { margin: 0 0 0.35rem; font-size: 1.06rem; color: var(--navy); }
 
     .field { margin-bottom: 0.85rem; }
 
-    .field-row-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
+    .field-row-2 { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    @media (min-width: 560px) { .field-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    @media (min-width: 560px) {
-      .field-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-    }
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
 
     input, textarea, select {
       width: 100%;
@@ -862,7 +786,6 @@
       font-size: 0.92rem;
       background: #fff;
       color: var(--text);
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus, textarea:focus, select:focus {
@@ -871,14 +794,23 @@
       box-shadow: 0 0 0 3px rgba(19, 49, 92, 0.12);
     }
 
-    textarea { min-height: 82px; resize: vertical; }
+    textarea { min-height: 78px; resize: vertical; }
 
-    .actions-row {
+    .consent-box {
       display: flex;
-      flex-wrap: wrap;
+      align-items: flex-start;
       gap: 0.55rem;
-      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.8rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
     }
+
+    .consent-box input[type="checkbox"] { width: auto; margin-top: 0.18rem; }
+
+    .actions-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
 
     .alert {
       margin-top: 0.8rem;
@@ -889,23 +821,12 @@
       display: none;
     }
 
-    .alert.ok {
-      display: block;
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border: 1px solid #b8e4c9;
-    }
-
-    .alert.err {
-      display: block;
-      background: var(--err-bg);
-      color: var(--err-text);
-      border: 1px solid #f6c2c6;
-    }
+    .alert.ok { display: block; background: var(--ok-bg); color: var(--ok-text); border: 1px solid #b8e4c9; }
+    .alert.err { display: block; background: var(--err-bg); color: var(--err-text); border: 1px solid #f6c2c6; }
 
     .hidden { display: none !important; }
 
-    /* Subpestañas del Workspace Autenticado */
+    /* Workspace Autenticado y Checklist de Recursos */
     .member-banner {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
       color: #fff;
@@ -933,91 +854,61 @@
       color: var(--navy);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.48rem 0.95rem;
+      padding: 0.46rem 0.9rem;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .role-subtab.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
+    .role-subtab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin: 0.65rem 0 1rem;
     }
 
-    .check-group {
+    @media (min-width: 560px) {
+      .checklist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .check-pill {
       display: flex;
-      flex-wrap: wrap;
-      gap: 1.1rem;
-      margin: 0.4rem 0 1rem;
-    }
-
-    .check-group label {
-      display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      margin: 0;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .check-group input[type="checkbox"] { width: auto; }
-
-    .directory-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .search-input {
-      max-width: 260px;
-      padding: 0.5rem 0.75rem !important;
-      font-size: 0.85rem !important;
-    }
-
-    .item-card {
+      gap: 0.5rem;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 0.85rem 0.95rem;
-      margin-bottom: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .item-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      margin-bottom: 0.25rem;
-    }
+    .check-pill input[type="checkbox"] { width: auto; }
 
-    .rol-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.16rem 0.55rem;
-      border-radius: 999px;
-      background: #e9eff8;
-      color: var(--navy);
-    }
+    .check-group { display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0.4rem 0 1rem; }
+    .check-group label { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; font-weight: 500; cursor: pointer; }
+    .check-group input[type="checkbox"] { width: auto; }
 
-    .rol-badge.admin {
-      background: var(--gold-soft);
-      color: #7c5806;
-    }
+    .directory-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.85rem; }
+    .search-input { max-width: 270px; padding: 0.5rem 0.75rem !important; font-size: 0.85rem !important; }
+
+    .item-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 0.95rem; margin-bottom: 0.65rem; }
+    .item-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.25rem; }
+
+    .rol-badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.16rem 0.55rem; border-radius: 999px; background: #e9eff8; color: var(--navy); }
+    .rol-badge.admin { background: var(--gold-soft); color: #7c5806; }
 
     .muted { color: var(--muted); font-size: 0.85rem; }
 
-    /* Lightbox */
-    .lightbox {
+    /* Lightbox y Modal Privacidad */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(6, 12, 22, 0.88);
+      background: rgba(6, 12, 22, 0.86);
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
@@ -1026,7 +917,18 @@
       z-index: 1000;
     }
 
-    .lightbox.open { display: flex; }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fff;
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
 
     .lightbox-box {
       max-width: 940px;
@@ -1038,31 +940,27 @@
       color: #fff;
     }
 
-    .lightbox-box img {
-      width: 100%;
-      max-height: 76vh;
-      object-fit: contain;
-      border-radius: var(--radius-sm);
-      display: block;
-      margin: 0 auto;
-    }
-
-    .lightbox-bar {
-      margin-top: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.88rem;
-    }
+    .lightbox-box img { width: 100%; max-height: 76vh; object-fit: contain; border-radius: var(--radius-sm); display: block; margin: 0 auto; }
+    .lightbox-bar { margin-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
 
     footer {
       text-align: center;
-      padding: 1.4rem 1rem 2.2rem;
+      padding: 1.35rem 1rem 2rem;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    footer button.link-btn {
+      background: none;
+      border: none;
+      color: var(--navy-mid);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
     }
   </style>
 </head>
@@ -1076,11 +974,12 @@
       </button>
 
       <div class="nav-tabs" role="tablist">
-        <button type="button" class="nav-tab active" data-view="presentaciones">Presentaciones</button>
-        <button type="button" class="nav-tab" data-view="cumpleanos">Cumpleaños</button>
-        <button type="button" class="nav-tab" data-view="galeria">Galería</button>
-        <button type="button" class="nav-tab" data-view="carnet">Carnet Digital</button>
-        <button type="button" class="nav-tab" id="tab-acceso-label" data-view="acceso">Acceder / Solicitar</button>
+        <button type="button" class="nav-tab active" data-view="presentaciones" data-resource="presentaciones">Presentaciones</button>
+        <button type="button" class="nav-tab" data-view="cumpleanos" data-resource="cumpleanos">Cumpleaños</button>
+        <button type="button" class="nav-tab" data-view="galeria" data-resource="galeria">Galería</button>
+        <button type="button" class="nav-tab" data-view="carnet" data-resource="carnet">Carnet Digital</button>
+        <button type="button" class="nav-tab" data-view="aspirantes" data-resource="aspirantes">Bot Aspirantes</button>
+        <button type="button" class="nav-tab" id="tab-acceso-label" data-view="acceso">Acceder / Gestión</button>
       </div>
 
       <div class="session-area">
@@ -1094,7 +993,7 @@
 
   <main>
     <!-- =========================================================
-         FRAME 1: PRESENTACIONES Y NOTICIAS
+         FRAME 1: PRESENTACIONES, AGENDA CON CUENTA REGRESIVA Y COMUNICADOS
     ========================================================== -->
     <section id="view-presentaciones" class="view-frame active">
       <div class="hero-card">
@@ -1105,76 +1004,90 @@
           </div>
           <h1>Orgullo, hermandad y tradición salinense</h1>
           <p class="lead">
-            Bienvenido al portal oficial de la <strong>Alianza Prócer Juan de Salinas</strong>. Explora nuestras próximas presentaciones, galería fotográfica, felicitaciones y tu carnet digital de socio.
+            Portal oficial de la <strong>Alianza Prócer Juan de Salinas</strong>. Consulta comunicados, agenda de eventos con cuenta regresiva, galería, carnet digital QR y gestión institucional.
           </p>
           <div class="actions-row">
-            <button type="button" class="btn btn-gold" data-view="carnet">Ver mi Carnet Digital</button>
+            <button type="button" class="btn btn-gold" data-view="carnet">Mi Carnet Digital</button>
+            <button type="button" class="btn btn-ghost-light" data-view="aspirantes">Bot Aspirantes</button>
             <button type="button" class="btn btn-ghost-light" data-view="acceso">Ingresar al Portal</button>
           </div>
         </div>
 
         <div class="hero-highlight">
           <span class="hero-highlight-tag">Próxima presentación</span>
-          <h2>Desfile Quito, Luz Americana</h2>
-          <ul>
+          <h2 style="margin:0.3rem 0 0.45rem;font-size:1.15rem;color:#fff;">Desfile Quito, Luz Americana</h2>
+          <ul style="margin:0;padding-left:1.1rem;font-size:0.85rem;color:rgba(240,246,255,0.9);">
             <li><strong>Lugar:</strong> Centro Histórico de Quito</li>
             <li><strong>Fecha y hora:</strong> 12/12/2026 · 16h00</li>
             <li><strong>Salida:</strong> Plaza Belmonte → Plaza 24 de Mayo</li>
           </ul>
+          <div id="hero-countdown" class="countdown-box">Calculando cuenta regresiva...</div>
         </div>
       </div>
 
+      <!-- Agenda y Presentaciones -->
       <div class="section-block">
         <div class="section-header">
           <div>
-            <h2>Agenda y recorrido oficial</h2>
-            <p>Avisos institucionales, afiches y mapa de ruta.</p>
+            <h2>Presentaciones y agenda de actividades</h2>
+            <p>Afiches oficiales, ruta del desfile, cuenta regresiva y opción para agregar a tu calendario.</p>
           </div>
-          <span class="badge-tag">Presentaciones</span>
+          <span class="badge-tag">Agenda &amp; Ruta</span>
         </div>
 
         <div class="noticias-grid">
-          <article class="noticia-principal">
-            <img
-              src="assets/afiche-quito-luz.jpeg"
-              alt="Afiche Desfile Quito, Luz Americana"
-              class="afiche-main"
-              data-caption="Desfile Quito, Luz Americana — Centro Histórico · 12/12/2026 · 16h00"
-            />
-            <div class="noticia-body">
-              <div class="chips-evento">
-                <span class="chip-info chip-destacado">12/12/2026 · 16h00</span>
-                <span class="chip-info">Centro Histórico</span>
-                <span class="chip-info">Frente Cultural Quito Libertario</span>
-              </div>
-              <h3 style="margin:0 0 0.4rem;color:var(--navy);">Desfile Quito, Luz Americana</h3>
-              <p class="muted" style="margin:0;">
-                Presentación oficial llevando el orgullo y la disciplina de la Alianza Prócer Juan de Salinas por las calles históricas de Quito.
-              </p>
+          <div>
+            <article class="noticia-principal">
+              <img
+                src="assets/afiche-quito-luz.jpeg"
+                alt="Afiche Desfile Quito, Luz Americana"
+                class="afiche-main"
+                data-caption="Desfile Quito, Luz Americana — Centro Histórico · 12/12/2026 · 16h00"
+              />
+              <div class="noticia-body">
+                <div class="chips-evento">
+                  <span class="chip-info chip-destacado">12/12/2026 · 16h00</span>
+                  <span class="chip-info">Centro Histórico</span>
+                  <span class="chip-info">Frente Cultural Quito Libertario</span>
+                </div>
+                <h3 style="margin:0 0 0.35rem;color:var(--navy);">Desfile Quito, Luz Americana</h3>
+                <p class="muted" style="margin:0 0 0.75rem;">
+                  Jornada de desfile y presentación institucional llevando la disciplina y tradición de la Alianza Prócer Juan de Salinas.
+                </p>
+                <div class="actions-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-cal-quito-luz">Agregar a mi calendario (.ics)</button>
+                  <a class="btn btn-soft btn-sm" target="_blank" rel="noopener" id="link-gcal-quito-luz" href="#">Google Calendar</a>
+                </div>
 
-              <div class="afiche-secundario-box">
-                <img
-                  src="assets/afiche-ruminal.jpeg"
-                  alt="Desde Rumiñahui a Quito"
-                  data-caption="Alianza Prócer Juan de Salinas — ¿Están listos para llevar el orgullo salinense desde Rumiñahui a Quito?"
-                />
-                <div>
-                  <strong style="display:block;color:var(--navy);font-size:0.93rem;">Desde Rumiñahui a Quito</strong>
-                  <span class="muted">Convocatoria de ex integrantes de banda de guerra y bastoneras.</span>
+                <div class="afiche-secundario-box">
+                  <img
+                    src="assets/afiche-ruminal.jpeg"
+                    alt="Desde Rumiñahui a Quito"
+                    data-caption="Alianza Prócer Juan de Salinas — ¿Están listos para llevar el orgullo salinense desde Rumiñahui a Quito?"
+                  />
+                  <div>
+                    <strong style="display:block;color:var(--navy);font-size:0.92rem;">Desde Rumiñahui a Quito</strong>
+                    <span class="muted">Convocatoria de ex integrantes de banda de guerra y bastoneras.</span>
+                  </div>
                 </div>
               </div>
+            </article>
+
+            <!-- Agenda dinámica (repasos y eventos publicados por directiva) -->
+            <div class="subpanel" style="margin-top:1.15rem;">
+              <h3>Agenda de repasos y eventos</h3>
+              <p class="muted" style="margin-top:0;">Con cuenta regresiva y descarga de evento para tu calendario.</p>
+              <div id="lista-agenda-eventos"></div>
             </div>
-          </article>
+          </div>
 
           <aside class="ruta-panel">
-            <div>
-              <h3 style="margin:0 0 0.6rem;color:var(--navy);">Ruta del desfile</h3>
-              <ul class="steps-ruta">
-                <li><strong>1. Concentración y salida:</strong> Exteriores de la Plaza Belmonte.</li>
-                <li><strong>2. Recorrido:</strong> Calles Vicente León, Oriente, Vargas, Manabí, Venezuela, Sucre y García Moreno (Morales).</li>
-                <li class="llegada"><strong>3. Llegada:</strong> Plaza 24 de Mayo.</li>
-              </ul>
-            </div>
+            <h3 style="margin:0 0 0.55rem;color:var(--navy);">Ruta del desfile</h3>
+            <ul class="steps-ruta">
+              <li><strong>1. Concentración y salida:</strong> Exteriores de la Plaza Belmonte.</li>
+              <li><strong>2. Recorrido:</strong> Calles Vicente León, Oriente, Vargas, Manabí, Venezuela, Sucre y García Moreno (Morales).</li>
+              <li class="llegada"><strong>3. Llegada:</strong> Plaza 24 de Mayo.</li>
+            </ul>
             <img
               src="assets/ruta-desfile.jpeg"
               alt="Mapa de ruta del desfile"
@@ -1183,6 +1096,18 @@
             />
           </aside>
         </div>
+      </div>
+
+      <!-- Noticias y Comunicados con fecha -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Noticias, oficios y comunicados</h2>
+            <p>Publicaciones oficiales con fecha para convocatorias, resoluciones y agradecimientos.</p>
+          </div>
+          <span class="badge-tag">Comunicados</span>
+        </div>
+        <div id="lista-comunicados"></div>
       </div>
     </section>
 
@@ -1194,7 +1119,7 @@
         <div class="section-header">
           <div>
             <h2>Felicitaciones de cumpleaños</h2>
-            <p>Celebramos la vida y hermandad de los integrantes de nuestra Alianza.</p>
+            <p>Celebramos la vida y hermandad de los integrantes de la Alianza.</p>
           </div>
           <span class="badge-tag">Familia Alianza</span>
         </div>
@@ -1210,10 +1135,10 @@
             <span class="kicker" style="background:var(--gold-soft);color:#7c5806;border:1px solid #ebd184;">Saludo destacado</span>
             <h3 style="margin:0.45rem 0;font-size:1.3rem;color:var(--navy);">¡Feliz Cumpleaños, Andy Muñoz!</h3>
             <p style="margin:0;">
-              De parte de toda la familia de <strong>Alianza Prócer Juan de Salinas</strong>, te enviamos un abrazo fraterno y nuestros mejores deseos en tu día.
+              De parte de toda la familia de <strong>Alianza Prócer Juan de Salinas</strong>, te deseamos salud, alegría y muchos años más compartiendo esta hermandad.
             </p>
             <div id="cumpleanos-socios-hoy" class="cumple-socios-box muted">
-              Inicia sesión en el portal para verificar automáticamente los cumpleaños del día en el directorio de socios activos.
+              Inicia sesión en el portal para consultar automáticamente los cumpleaños del día en el directorio de socios activos.
             </div>
           </div>
         </div>
@@ -1228,7 +1153,7 @@
         <div class="section-header">
           <div>
             <h2>Galería de presentaciones</h2>
-            <p>Haz clic en cualquier fotografía para abrirla en pantalla completa.</p>
+            <p>Haz clic en cualquier fotografía para abrirla en tamaño completo.</p>
           </div>
           <span class="badge-tag">7 fotografías</span>
         </div>
@@ -1241,7 +1166,6 @@
               <span>Recorrido en calles del Centro Histórico</span>
             </figcaption>
           </figure>
-
           <figure class="gallery-card">
             <img src="assets/desfile-2.jpeg" alt="Pancarta institucional" data-caption="Pancarta institucional — Ex integrantes · Disciplina, lealtad, unión y tradición" />
             <figcaption class="gallery-meta">
@@ -1249,7 +1173,6 @@
               <span>Disciplina, lealtad, unión y tradición</span>
             </figcaption>
           </figure>
-
           <figure class="gallery-card">
             <img src="assets/desfile-3.jpeg" alt="Coordinación y gala" data-caption="Coordinación y gala — Presentación de bastoneras" />
             <figcaption class="gallery-meta">
@@ -1257,7 +1180,6 @@
               <span>Presentación de bastoneras</span>
             </figcaption>
           </figure>
-
           <figure class="gallery-card">
             <img src="assets/desfile-4.jpeg" alt="Banda de Guerra" data-caption="Banda de Guerra — Integrantes en desfile" />
             <figcaption class="gallery-meta">
@@ -1265,7 +1187,6 @@
               <span>Compromiso y presencia institucional</span>
             </figcaption>
           </figure>
-
           <figure class="gallery-card">
             <img src="assets/desfile-5.jpeg" alt="Formación nocturna" data-caption="Formación nocturna — Retrato grupal de integrantes" />
             <figcaption class="gallery-meta">
@@ -1273,7 +1194,6 @@
               <span>Retrato grupal de integrantes</span>
             </figcaption>
           </figure>
-
           <figure class="gallery-card">
             <img src="assets/desfile-6.jpeg" alt="Avance en desfile" data-caption="Avance en desfile — Bastón mayor y percusión" />
             <figcaption class="gallery-meta">
@@ -1281,7 +1201,6 @@
               <span>Bastón mayor y percusión</span>
             </figcaption>
           </figure>
-
           <figure class="gallery-card">
             <img src="assets/desfile-7.jpeg" alt="Centro Histórico" data-caption="Centro Histórico — Desfile con acompañamiento del público" />
             <figcaption class="gallery-meta">
@@ -1294,25 +1213,23 @@
     </section>
 
     <!-- =========================================================
-         FRAME 4: CARNET DIGITAL DEL SOCIO + VERIFICADOR QR
+         FRAME 4: CARNET DIGITAL CON QR
     ========================================================== -->
     <section id="view-carnet" class="view-frame">
       <div class="section-block">
         <div class="section-header">
           <div>
             <h2 id="titulo-vista-carnet">Carnet Digital Institucional</h2>
-            <p id="subtitulo-vista-carnet">Credencial oficial con código QR verificable en línea.</p>
+            <p id="subtitulo-vista-carnet">Credencial oficial con código QR verificable al escanear.</p>
           </div>
           <span id="badge-estado-carnet" class="badge-tag">Credencial Oficial</span>
         </div>
 
-        <!-- Aviso si se abrió mediante escaneo de QR -->
         <div id="aviso-qr-escaneado" class="alert ok hidden" style="margin-top:0;margin-bottom:1.25rem;">
           Verificación por código QR: Credencial oficial de miembro activo de Alianza Prócer Juan de Salinas.
         </div>
 
         <div class="carnet-workspace">
-          <!-- Credencial Visual -->
           <div class="carnet-wrapper">
             <div id="tarjeta-carnet-digital" class="digital-card">
               <div class="dc-header">
@@ -1346,14 +1263,12 @@
                   <div id="carnet-qr-box"></div>
                   <div class="dc-qr-text">
                     <strong>Escanea para verificar</strong>
-                    <span>Muestra la credencial digital oficial en el portal de la Alianza.</span>
+                    <span>Muestra este carnet digital oficial en el portal de la Alianza.</span>
                   </div>
                 </div>
               </div>
 
-              <div class="dc-footer">
-                Disciplina · Lealtad · Unión · Tradición
-              </div>
+              <div class="dc-footer">Disciplina · Lealtad · Unión · Tradición</div>
             </div>
 
             <div class="actions-row" style="justify-content:center;">
@@ -1363,25 +1278,21 @@
             <div id="alerta-carnet-accion" class="alert"></div>
           </div>
 
-          <!-- Panel lateral de configuración del carnet o vista previa -->
           <div id="carnet-panel-edicion" class="subpanel">
             <div id="carnet-invitado-aviso">
-              <h3>¿Cómo obtener tu Carnet Digital?</h3>
-              <p class="muted">
-                Inicia sesión con tu cuenta de socio para cargar automáticamente tu nombre, promoción, instrumento y foto oficial, o completa los datos abajo para previsualizar cómo luce tu credencial.
-              </p>
-              <div class="actions-row" style="margin-bottom:1.1rem;">
-                <button type="button" class="btn btn-gold" data-view="acceso">Iniciar sesión ahora</button>
+              <h3>Vista previa o ingreso de socio</h3>
+              <p class="muted">Inicia sesión con tu cuenta para cargar tus datos oficiales, o prueba una vista previa aquí.</p>
+              <div class="actions-row" style="margin-bottom:1rem;">
+                <button type="button" class="btn btn-gold" data-view="acceso">Iniciar sesión</button>
               </div>
             </div>
 
             <form id="form-carnet-datos">
-              <h3 id="titulo-form-carnet">Personalizar datos del carnet</h3>
+              <h3>Datos del Carnet Digital</h3>
               <div class="field">
                 <label for="carnet-input-nombre">Nombre y Apellido</label>
                 <input type="text" id="carnet-input-nombre" placeholder="Ej. Andy Muñoz" />
               </div>
-
               <div class="field-row-2">
                 <div class="field">
                   <label for="carnet-input-promo">Promoción</label>
@@ -1398,22 +1309,18 @@
                     <option value="Trompeta / Clarín"></option>
                     <option value="Platillos"></option>
                     <option value="Bombo"></option>
-                    <option value="Granadero / Estandarte"></option>
                   </datalist>
                 </div>
               </div>
-
               <div class="field">
-                <label for="carnet-input-foto-file">Fotografía del socio (subir imagen)</label>
+                <label for="carnet-input-foto-file">Fotografía del socio</label>
                 <input type="file" id="carnet-input-foto-file" accept="image/*" />
               </div>
-
               <div class="field">
-                <label for="carnet-input-foto-url">O enlace directo de fotografía (opcional)</label>
+                <label for="carnet-input-foto-url">O enlace de fotografía (opcional)</label>
                 <input type="url" id="carnet-input-foto-url" placeholder="https://..." />
               </div>
-
-              <button type="submit" id="btn-guardar-carnet" class="btn btn-primary">Actualizar y guardar carnet</button>
+              <button type="submit" class="btn btn-primary">Guardar carnet</button>
             </form>
             <div id="alerta-carnet-save" class="alert"></div>
           </div>
@@ -1422,15 +1329,41 @@
     </section>
 
     <!-- =========================================================
-         FRAME 5: ACCESO / GESTIÓN SEGÚN ROL (INVITADO / SOCIO / ADMIN)
+         FRAME 5: BOT CAPTADOR DE NUEVOS ASPIRANTES Y COLABORADORES
+    ========================================================== -->
+    <section id="view-aspirantes" class="view-frame">
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Asistente de captación de aspirantes y colaboradores</h2>
+            <p>Responde paso a paso para registrar tu perfil como ex integrante, aspirante o colaborador.</p>
+          </div>
+          <span class="badge-tag">Bot Guiado</span>
+        </div>
+
+        <div class="bot-box">
+          <div id="bot-messages" class="bot-messages"></div>
+          <div id="bot-quick-chips" class="bot-quick-chips"></div>
+          <form id="form-bot-step" class="actions-row">
+            <input type="text" id="bot-input" placeholder="Escribe tu respuesta aquí..." style="flex:1;min-width:200px;" required />
+            <button type="submit" class="btn btn-primary">Responder</button>
+            <button type="button" id="btn-bot-reiniciar" class="btn btn-soft">Reiniciar</button>
+          </form>
+          <div id="alerta-bot" class="alert"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FRAME 6: ACCESO / GESTIÓN POR ROL + ADMIN TOTAL + CREAR USUARIOS + CHECKLIST
     ========================================================== -->
     <section id="view-acceso" class="view-frame">
-      <!-- VISTA INVITADO: Solo formularios de Login y Solicitud -->
+      <!-- INVITADO -->
       <div id="bloque-invitado" class="section-block">
         <div class="section-header">
           <div>
             <h2>Acceso al portal y solicitudes</h2>
-            <p>Inicia sesión con tu correo registrado o solicita tu ingreso a la Alianza.</p>
+            <p>Inicia sesión con tu cuenta o envía tu solicitud de ingreso.</p>
           </div>
           <span class="badge-tag">Portal Seguro</span>
         </div>
@@ -1438,8 +1371,7 @@
         <div class="acceso-grid">
           <div class="subpanel">
             <h3>Iniciar sesión</h3>
-            <p class="muted" style="margin-top:0;">Ingresa para ver el directorio, editar tu carnet o gestionar solicitudes.</p>
-
+            <p class="muted" style="margin-top:0;">Acceso para socios y administración.</p>
             <form id="form-login">
               <div class="field">
                 <label for="login-email">Correo electrónico</label>
@@ -1449,15 +1381,17 @@
                 <label for="login-password">Contraseña</label>
                 <input type="password" id="login-password" required placeholder="••••••••" />
               </div>
-              <button type="submit" class="btn btn-primary">Ingresar al portal</button>
+              <div class="actions-row">
+                <button type="submit" class="btn btn-primary">Ingresar al portal</button>
+                <button type="button" id="btn-recuperar-clave" class="btn btn-soft btn-sm">Recuperar contraseña</button>
+              </div>
             </form>
-
             <div id="alerta-login" class="alert"></div>
           </div>
 
           <div class="subpanel">
             <h3>Solicitar ingreso / contacto</h3>
-            <p class="muted" style="margin-top:0;">¿Fuiste integrante y aún no tienes usuario? Envía tus datos.</p>
+            <p class="muted" style="margin-top:0;">¿Deseas unirte o colaborar con la Alianza?</p>
             <form id="form-solicitud">
               <div class="field">
                 <label for="sol-nombre">Nombre completo *</label>
@@ -1479,8 +1413,16 @@
               </div>
               <div class="field">
                 <label for="sol-mensaje">Mensaje</label>
-                <textarea id="sol-mensaje" placeholder="Cuéntanos tu promoción, instrumento o participación"></textarea>
+                <textarea id="sol-mensaje" placeholder="Promoción, instrumento o tipo de colaboración"></textarea>
               </div>
+              <label class="consent-box">
+                <input type="checkbox" id="sol-consentimiento" required />
+                <span>
+                  Acepto el tratamiento de mis datos y fotografías conforme a la
+                  <button type="button" class="link-btn" id="btn-abrir-privacidad-sol">Política de Privacidad</button>
+                  de la Alianza Prócer Juan de Salinas.
+                </span>
+              </label>
               <button type="submit" class="btn btn-primary">Enviar solicitud</button>
             </form>
             <div id="alerta-solicitud" class="alert"></div>
@@ -1488,7 +1430,7 @@
         </div>
       </div>
 
-      <!-- VISTA AUTENTICADA: Exclusiva según el rol del usuario -->
+      <!-- AUTENTICADO -->
       <div id="bloque-autenticado" class="section-block hidden">
         <div class="member-banner">
           <div>
@@ -1497,26 +1439,26 @@
             <p id="member-welcome-sub" style="margin:0.15rem 0 0;font-size:0.86rem;color:rgba(255,255,255,0.85);"></p>
           </div>
           <div class="actions-row">
-            <button type="button" class="btn btn-gold" data-view="carnet">Abrir mi Carnet QR</button>
+            <button type="button" class="btn btn-gold" data-view="carnet">Mi Carnet QR</button>
             <button type="button" id="btn-refrescar-datos" class="btn btn-ghost-light">Actualizar</button>
             <button type="button" id="btn-logout" class="btn btn-danger-soft">Cerrar sesión</button>
           </div>
         </div>
 
-        <!-- Navegación interna por rol -->
         <div class="role-subtabs">
-          <button type="button" class="role-subtab active" data-subtab="sub-perfil">Mi Perfil y Privacidad</button>
-          <button type="button" class="role-subtab" data-subtab="sub-directorio">Directorio de Socios</button>
-          <button type="button" id="btn-subtab-admin" class="role-subtab hidden" data-subtab="sub-admin">
-            Administración · Solicitudes (<span id="badge-count-sol">0</span>)
+          <button type="button" class="role-subtab active" data-subtab="sub-perfil">Mi Perfil</button>
+          <button type="button" class="role-subtab" data-subtab="sub-directorio" data-resource="directorio">Directorio</button>
+          <button type="button" id="btn-subtab-publicar" class="role-subtab hidden" data-subtab="sub-publicar">Publicar Noticias y Agenda</button>
+          <button type="button" id="btn-subtab-usuarios" class="role-subtab hidden" data-subtab="sub-usuarios">Crear Usuarios y Roles</button>
+          <button type="button" id="btn-subtab-solicitudes" class="role-subtab hidden" data-subtab="sub-solicitudes">
+            Solicitudes (<span id="badge-count-sol">0</span>)
           </button>
         </div>
 
-        <!-- Subframe A: Mi Perfil -->
+        <!-- Subframe 1: Mi Perfil -->
         <div id="sub-perfil" class="role-subview">
           <div class="subpanel">
-            <h3>Actualizar mis datos institucionales</h3>
-            <p class="muted" style="margin-top:0;">Estos datos también alimentan tu Carnet Digital y el directorio de socios.</p>
+            <h3>Mi perfil y privacidad</h3>
             <form id="form-privacidad">
               <div class="field-row-2">
                 <div class="field">
@@ -1525,7 +1467,7 @@
                 </div>
                 <div class="field">
                   <label for="perfil-instrumento">Instrumento / Sección</label>
-                  <input type="text" id="perfil-instrumento" placeholder="Ej. Lira, Tambor, Bastonera..." />
+                  <input type="text" id="perfil-instrumento" />
                 </div>
               </div>
               <div class="field">
@@ -1533,22 +1475,20 @@
                 <input type="date" id="perfil-nacimiento" />
               </div>
               <div class="check-group">
-                <label>
-                  <input type="checkbox" id="perfil-tel-visible" />
-                  Mostrar mi teléfono en el directorio
-                </label>
-                <label>
-                  <input type="checkbox" id="perfil-correo-visible" />
-                  Mostrar mi correo en el directorio
-                </label>
+                <label><input type="checkbox" id="perfil-tel-visible" /> Mostrar teléfono en directorio</label>
+                <label><input type="checkbox" id="perfil-correo-visible" /> Mostrar correo en directorio</label>
               </div>
-              <button type="submit" class="btn btn-primary">Guardar cambios</button>
+              <label class="consent-box">
+                <input type="checkbox" id="perfil-consentimiento" />
+                <span>Confirmo consentimiento para uso institucional de mis datos y fotografía en el portal.</span>
+              </label>
+              <button type="submit" class="btn btn-primary">Guardar perfil</button>
             </form>
             <div id="alerta-privacidad" class="alert"></div>
           </div>
         </div>
 
-        <!-- Subframe B: Directorio de Socios -->
+        <!-- Subframe 2: Directorio -->
         <div id="sub-directorio" class="role-subview hidden">
           <div class="subpanel">
             <div class="directory-toolbar">
@@ -1559,8 +1499,148 @@
           </div>
         </div>
 
-        <!-- Subframe C: Solo Administrador -->
-        <div id="sub-admin" class="role-subview hidden">
+        <!-- Subframe 3 (Admin): Publicar Noticias y Agenda sin tocar código -->
+        <div id="sub-publicar" class="role-subview hidden">
+          <div class="acceso-grid">
+            <div class="subpanel">
+              <h3>Publicar comunicado / noticia</h3>
+              <form id="form-nuevo-comunicado">
+                <div class="field">
+                  <label for="com-titulo">Título *</label>
+                  <input type="text" id="com-titulo" required placeholder="Ej. Convocatoria ensayo general" />
+                </div>
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="com-tipo">Tipo</label>
+                    <select id="com-tipo">
+                      <option value="Comunicado">Comunicado</option>
+                      <option value="Convocatoria">Convocatoria</option>
+                      <option value="Oficio">Oficio</option>
+                      <option value="Agradecimiento">Agradecimiento</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="com-fecha">Fecha *</label>
+                    <input type="date" id="com-fecha" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="com-contenido">Detalle *</label>
+                  <textarea id="com-contenido" required placeholder="Escribe el mensaje oficial para la comunidad..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publicar comunicado</button>
+              </form>
+              <div id="alerta-comunicado" class="alert"></div>
+            </div>
+
+            <div class="subpanel">
+              <h3>Agregar repaso o evento a la agenda</h3>
+              <form id="form-nuevo-evento">
+                <div class="field">
+                  <label for="ev-titulo">Nombre del repaso o presentación *</label>
+                  <input type="text" id="ev-titulo" required placeholder="Ej. Repaso general Banda y Bastoneras" />
+                </div>
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="ev-fecha">Fecha y hora *</label>
+                    <input type="datetime-local" id="ev-fecha" required />
+                  </div>
+                  <div class="field">
+                    <label for="ev-lugar">Lugar *</label>
+                    <input type="text" id="ev-lugar" required placeholder="Ej. Plaza Belmonte" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar a agenda</button>
+              </form>
+              <div id="alerta-evento" class="alert"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subframe 4 (Admin): Crear Usuarios y Checklist de Permisos por Rol -->
+        <div id="sub-usuarios" class="role-subview hidden">
+          <div class="acceso-grid">
+            <div class="subpanel">
+              <h3>Crear usuario / ficha de integrante</h3>
+              <p class="muted" style="margin-top:0;">Registra al integrante con su rol, asigna recursos con el checklist y guarda.</p>
+              <form id="form-crear-usuario">
+                <div class="field">
+                  <label for="new-usr-nombre">Nombre y Apellido *</label>
+                  <input type="text" id="new-usr-nombre" required placeholder="Nombre completo" />
+                </div>
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="new-usr-correo">Correo electrónico *</label>
+                    <input type="email" id="new-usr-correo" required placeholder="socio@correo.com" />
+                  </div>
+                  <div class="field">
+                    <label for="new-usr-rol">Rol asignado *</label>
+                    <select id="new-usr-rol">
+                      <option value="socio">Socio</option>
+                      <option value="colaborador">Colaborador</option>
+                      <option value="directiva">Directiva</option>
+                      <option value="admin">Admin (acceso total)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="new-usr-promo">Promoción</label>
+                    <input type="text" id="new-usr-promo" placeholder="Ej. 2015" />
+                  </div>
+                  <div class="field">
+                    <label for="new-usr-instrumento">Instrumento / Sección</label>
+                    <input type="text" id="new-usr-instrumento" placeholder="Ej. Tambor, Lira, Bastonera" />
+                  </div>
+                </div>
+
+                <label style="margin-top:0.4rem;">Checklist de recursos permitidos para este usuario/rol:</label>
+                <div class="checklist-grid" id="checklist-nuevo-usuario">
+                  <label class="check-pill"><input type="checkbox" value="presentaciones" checked /> Presentaciones y Agenda</label>
+                  <label class="check-pill"><input type="checkbox" value="cumpleanos" checked /> Cumpleaños</label>
+                  <label class="check-pill"><input type="checkbox" value="galeria" checked /> Galería de Fotos</label>
+                  <label class="check-pill"><input type="checkbox" value="carnet" checked /> Carnet Digital QR</label>
+                  <label class="check-pill"><input type="checkbox" value="aspirantes" checked /> Bot Aspirantes</label>
+                  <label class="check-pill"><input type="checkbox" value="directorio" checked /> Directorio de Socios</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Crear ficha y asignar permisos</button>
+              </form>
+              <div id="alerta-crear-usuario" class="alert"></div>
+            </div>
+
+            <div class="subpanel">
+              <h3>Checklist de recursos por rol y usuario</h3>
+              <p class="muted" style="margin-top:0;">
+                El rol <strong>admin</strong> siempre mantiene acceso total a todos los recursos. Aquí puedes marcar/desmarcar recursos por rol base o por usuario registrado.
+              </p>
+
+              <div class="field">
+                <label for="select-usuario-permisos">Seleccionar usuario o rol</label>
+                <select id="select-usuario-permisos">
+                  <option value="rol:socio">Rol base: Socio</option>
+                  <option value="rol:colaborador">Rol base: Colaborador</option>
+                  <option value="rol:directiva">Rol base: Directiva</option>
+                </select>
+              </div>
+
+              <div class="checklist-grid" id="checklist-editor-permisos">
+                <label class="check-pill"><input type="checkbox" data-perm="presentaciones" /> Presentaciones y Agenda</label>
+                <label class="check-pill"><input type="checkbox" data-perm="cumpleanos" /> Cumpleaños</label>
+                <label class="check-pill"><input type="checkbox" data-perm="galeria" /> Galería de Fotos</label>
+                <label class="check-pill"><input type="checkbox" data-perm="carnet" /> Carnet Digital QR</label>
+                <label class="check-pill"><input type="checkbox" data-perm="aspirantes" /> Bot Aspirantes</label>
+                <label class="check-pill"><input type="checkbox" data-perm="directorio" /> Directorio de Socios</label>
+              </div>
+
+              <button type="button" id="btn-guardar-checklist" class="btn btn-approve">Guardar checklist de acceso</button>
+              <div id="alerta-checklist" class="alert"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subframe 5 (Admin): Solicitudes -->
+        <div id="sub-solicitudes" class="role-subview hidden">
           <div class="subpanel">
             <div class="item-top" style="margin-bottom:0.75rem;">
               <h3 style="margin:0;">Solicitudes nuevas de ingreso</h3>
@@ -1575,11 +1655,28 @@
   </main>
 
   <footer>
-    Alianza Prócer Juan de Salinas · Banda de Guerra y Bastoneras · Disciplina, Lealtad, Unión y Tradición
+    Alianza Prócer Juan de Salinas · Banda de Guerra y Bastoneras ·
+    <button type="button" class="link-btn" id="btn-abrir-privacidad-footer">Política de Privacidad</button>
   </footer>
 
+  <!-- MODAL POLÍTICA DE PRIVACIDAD -->
+  <div id="modal-privacidad" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card">
+      <div class="item-top">
+        <h3 style="margin:0;color:var(--navy);">Política de Privacidad y Protección de Datos</h3>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-cerrar-privacidad">Cerrar</button>
+      </div>
+      <p class="muted">
+        La <strong>Alianza Prócer Juan de Salinas</strong> recaba datos de contacto, promoción, instrumento y fotografías únicamente para fines organizativos, culturales, de credencialización y comunicación institucional.
+      </p>
+      <p class="muted">
+        La visibilidad de teléfono y correo en el directorio de socios se controla desde el perfil de cada miembro. En caso de participar menores de edad, se requiere autorización expresa de sus padres o representantes legales y revisión previa con asesoría en protección de datos.
+      </p>
+    </div>
+  </div>
+
   <!-- LIGHTBOX -->
-  <div id="lightbox" class="lightbox" aria-hidden="true">
+  <div id="lightbox" class="modal-overlay" aria-hidden="true">
     <div class="lightbox-box">
       <img id="lightbox-img" src="" alt="" />
       <div class="lightbox-bar">
@@ -1589,7 +1686,6 @@
     </div>
   </div>
 
-  <!-- Librerías: Supabase + Generador QR + Exportador de Carnet -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -1597,8 +1693,9 @@
   <script>
     const SUPABASE_URL = "https://dgbymvlaaqvjnlzgiosk.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EFwdL_Je9yrQWgsgI7OVtQ_s8Xj9oD5";
-
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const TODOS_RECURSOS = ["presentaciones", "cumpleanos", "galeria", "carnet", "aspirantes", "directorio"];
 
     let perfilActual = null;
     let sociosCache = [];
@@ -1615,9 +1712,68 @@
     }
 
     /* =========================================================
-       NAVEGACIÓN ENTRE FRAMES PRINCIPALES
+       CHECKLIST DE RECURSOS POR ROL Y USUARIO (ADMIN TIENE TODO)
+    ========================================================== */
+    function cargarConfigPermisos() {
+      const defaults = {
+        roles: {
+          socio: ["presentaciones", "cumpleanos", "galeria", "carnet", "directorio"],
+          colaborador: ["presentaciones", "cumpleanos", "galeria", "aspirantes"],
+          directiva: ["presentaciones", "cumpleanos", "galeria", "carnet", "aspirantes", "directorio"]
+        },
+        usuarios: {}
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem("alianza_permisos_v1") || "null");
+        if (!saved) return defaults;
+        return {
+          roles: { ...defaults.roles, ...(saved.roles || {}) },
+          usuarios: { ...(saved.usuarios || {}) }
+        };
+      } catch {
+        return defaults;
+      }
+    }
+
+    function guardarConfigPermisos(cfg) {
+      localStorage.setItem("alianza_permisos_v1", JSON.stringify(cfg));
+    }
+
+    function obtenerRecursosPermitidosUsuario() {
+      if (!perfilActual) {
+        // Invitado ve recursos públicos (directorio requiere sesión)
+        return ["presentaciones", "cumpleanos", "galeria", "carnet", "aspirantes"];
+      }
+      if (perfilActual.rol === "admin") {
+        return [...TODOS_RECURSOS];
+      }
+      const cfg = cargarConfigPermisos();
+      if (perfilActual.id && Array.isArray(cfg.usuarios[perfilActual.id])) {
+        return cfg.usuarios[perfilActual.id];
+      }
+      if (perfilActual.rol && Array.isArray(cfg.roles[perfilActual.rol])) {
+        return cfg.roles[perfilActual.rol];
+      }
+      return ["presentaciones", "cumpleanos", "galeria", "carnet", "directorio"];
+    }
+
+    function aplicarVisibilidadPorRecursos() {
+      const permitidos = obtenerRecursosPermitidosUsuario();
+      document.querySelectorAll("[data-resource]").forEach((el) => {
+        const res = el.dataset.resource;
+        el.classList.toggle("hidden", !permitidos.includes(res));
+      });
+    }
+
+    /* =========================================================
+       NAVEGACIÓN ENTRE FRAMES
     ========================================================== */
     function activarVista(nombreVista) {
+      const permitidos = obtenerRecursosPermitidosUsuario();
+      if (TODOS_RECURSOS.includes(nombreVista) && !permitidos.includes(nombreVista)) {
+        nombreVista = "presentaciones";
+      }
+
       document.querySelectorAll(".view-frame").forEach((sec) => {
         sec.classList.toggle("active", sec.id === `view-${nombreVista}`);
       });
@@ -1630,12 +1786,9 @@
     }
 
     document.querySelectorAll("[data-view]").forEach((el) => {
-      el.addEventListener("click", () => {
-        activarVista(el.dataset.view);
-      });
+      el.addEventListener("click", () => activarVista(el.dataset.view));
     });
 
-    /* Subpestañas dentro de Espacio Autenticado */
     document.querySelectorAll(".role-subtab").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".role-subtab").forEach((b) => b.classList.remove("active"));
@@ -1647,9 +1800,13 @@
       });
     });
 
-    /* =========================================================
-       LIGHTBOX PARA IMÁGENES
-    ========================================================== */
+    /* Modales Privacidad y Lightbox */
+    const modalPriv = document.getElementById("modal-privacidad");
+    document.getElementById("btn-abrir-privacidad-sol").addEventListener("click", () => modalPriv.classList.add("open"));
+    document.getElementById("btn-abrir-privacidad-footer").addEventListener("click", () => modalPriv.classList.add("open"));
+    document.getElementById("btn-cerrar-privacidad").addEventListener("click", () => modalPriv.classList.remove("open"));
+    modalPriv.addEventListener("click", (e) => { if (e.target === modalPriv) modalPriv.classList.remove("open"); });
+
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxCaption = document.getElementById("lightbox-caption");
@@ -1663,25 +1820,325 @@
       });
     });
 
-    document.getElementById("btn-cerrar-lightbox").addEventListener("click", () => {
-      lightbox.classList.remove("open");
-    });
+    document.getElementById("btn-cerrar-lightbox").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
 
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.classList.remove("open");
+    /* =========================================================
+       CUENTA REGRESIVA Y CALENDARIO (.ICS + GOOGLE CALENDAR)
+    ========================================================== */
+    function formatearFechaIcs(dateObj) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${dateObj.getFullYear()}${pad(dateObj.getMonth() + 1)}${pad(dateObj.getDate())}T${pad(dateObj.getHours())}${pad(dateObj.getMinutes())}00`;
+    }
+
+    function descargarEventoIcs(titulo, inicioDate, lugar) {
+      const finDate = new Date(inicioDate.getTime() + 2 * 60 * 60 * 1000);
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Alianza Procer Juan de Salinas//ES",
+        "BEGIN:VEVENT",
+        `DTSTART:${formatearFechaIcs(inicioDate)}`,
+        `DTEND:${formatearFechaIcs(finDate)}`,
+        `SUMMARY:${titulo}`,
+        `LOCATION:${lugar}`,
+        "DESCRIPTION:Alianza Procer Juan de Salinas - Banda de Guerra y Bastoneras",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("
+");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${titulo.replace(/[^a-zA-Z0-9_-]+/g, "_")}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function calcularCuentaRegresivaTexto(targetDate) {
+      const diffMs = targetDate.getTime() - Date.now();
+      if (diffMs <= 0) return "Evento en curso o ya realizado";
+      const totalMin = Math.floor(diffMs / 60000);
+      const dias = Math.floor(totalMin / (60 * 24));
+      const horas = Math.floor((totalMin % (60 * 24)) / 60);
+      const mins = totalMin % 60;
+      return `Faltan ${dias}d · ${horas}h · ${mins}m`;
+    }
+
+    const fechaDesfilePrincipal = new Date("2026-12-12T16:00:00");
+    const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Desfile Quito, Luz Americana — Alianza Prócer Juan de Salinas")}&dates=20261212T160000/20261212T180000&location=${encodeURIComponent("Plaza Belmonte a Plaza 24 de Mayo, Centro Histórico de Quito")}`;
+    document.getElementById("link-gcal-quito-luz").href = gcalUrl;
+    document.getElementById("btn-cal-quito-luz").addEventListener("click", () => {
+      descargarEventoIcs("Desfile Quito Luz Americana", fechaDesfilePrincipal, "Plaza Belmonte a Plaza 24 de Mayo, Quito");
     });
 
     /* =========================================================
-       CARNET DIGITAL Y CÓDIGO QR DINÁMICO
+       COMUNICADOS Y AGENDA DINÁMICA (SUPABASE + RESPALDO LOCAL)
+    ========================================================== */
+    function cargarAgendaLocal() {
+      try {
+        return JSON.parse(localStorage.getItem("alianza_agenda_local") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function guardarAgendaLocal(lista) {
+      localStorage.setItem("alianza_agenda_local", JSON.stringify(lista));
+    }
+
+    function cargarComunicadosLocal() {
+      try {
+        return JSON.parse(localStorage.getItem("alianza_comunicados_local") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function guardarComunicadosLocal(lista) {
+      localStorage.setItem("alianza_comunicados_local", JSON.stringify(lista));
+    }
+
+    async function renderAgendaYComunicados() {
+      let eventos = cargarAgendaLocal();
+      let comunicados = cargarComunicadosLocal();
+
+      const { data: evDb } = await sb.from("agenda_eventos").select("*").order("fecha_evento", { ascending: true });
+      if (Array.isArray(evDb) && evDb.length) eventos = evDb;
+
+      const { data: comDb } = await sb.from("comunicados").select("*").order("fecha_publicacion", { ascending: false });
+      if (Array.isArray(comDb) && comDb.length) comunicados = comDb;
+
+      const listaAgendaEl = document.getElementById("lista-agenda-eventos");
+      if (!eventos.length) {
+        listaAgendaEl.innerHTML = `<div class="muted">No hay repasos adicionales programados aún.</div>`;
+      } else {
+        listaAgendaEl.innerHTML = eventos.map((ev, idx) => {
+          const dt = new Date(ev.fecha_evento);
+          const fechaLegible = Number.isNaN(dt.getTime()) ? ev.fecha_evento : dt.toLocaleString("es-EC");
+          return `
+            <div class="agenda-item">
+              <div class="item-top">
+                <strong>${ev.titulo}</strong>
+                <span class="rol-badge">${ev.lugar || "Por confirmar"}</span>
+              </div>
+              <div class="muted">${fechaLegible}</div>
+              <div class="agenda-countdown" data-target="${ev.fecha_evento}">Calculando...</div>
+              <div class="actions-row" style="margin-top:0.5rem;">
+                <button type="button" class="btn btn-soft btn-sm btn-ics-dyn" data-idx="${idx}">Agregar a mi calendario</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".btn-ics-dyn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ev = eventos[Number(btn.dataset.idx)];
+            if (ev) descargarEventoIcs(ev.titulo, new Date(ev.fecha_evento), ev.lugar || "Quito");
+          });
+        });
+      }
+
+      const listaComEl = document.getElementById("lista-comunicados");
+      if (!comunicados.length) {
+        listaComEl.innerHTML = `<div class="muted">Aún no se han publicado comunicados oficiales.</div>`;
+      } else {
+        listaComEl.innerHTML = comunicados.map((c) => `
+          <article class="comunicado-card">
+            <div class="item-top">
+              <strong>${c.titulo}</strong>
+              <span class="rol-badge">${c.tipo || "Comunicado"} · ${c.fecha_publicacion || ""}</span>
+            </div>
+            <p style="margin:0.4rem 0 0;font-size:0.9rem;">${c.contenido}</p>
+          </article>
+        `).join("");
+      }
+
+      actualizarCuentasRegresivas();
+    }
+
+    function actualizarCuentasRegresivas() {
+      document.getElementById("hero-countdown").textContent = `Desfile principal: ${calcularCuentaRegresivaTexto(fechaDesfilePrincipal)}`;
+      document.querySelectorAll(".agenda-countdown").forEach((el) => {
+        const dt = new Date(el.dataset.target);
+        if (!Number.isNaN(dt.getTime())) {
+          el.textContent = calcularCuentaRegresivaTexto(dt);
+        }
+      });
+    }
+
+    setInterval(actualizarCuentasRegresivas, 30000);
+
+    document.getElementById("form-nuevo-comunicado").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alerta = document.getElementById("alerta-comunicado");
+      limpiarAlerta(alerta);
+
+      const item = {
+        titulo: document.getElementById("com-titulo").value.trim(),
+        tipo: document.getElementById("com-tipo").value,
+        fecha_publicacion: document.getElementById("com-fecha").value,
+        contenido: document.getElementById("com-contenido").value.trim()
+      };
+
+      const actual = cargarComunicadosLocal();
+      actual.unshift(item);
+      guardarComunicadosLocal(actual);
+
+      await sb.from("comunicados").insert([item]);
+      e.target.reset();
+      mostrarAlerta(alerta, "ok", "Comunicado publicado correctamente.");
+      await renderAgendaYComunicados();
+    });
+
+    document.getElementById("form-nuevo-evento").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alerta = document.getElementById("alerta-evento");
+      limpiarAlerta(alerta);
+
+      const ev = {
+        titulo: document.getElementById("ev-titulo").value.trim(),
+        fecha_evento: document.getElementById("ev-fecha").value,
+        lugar: document.getElementById("ev-lugar").value.trim()
+      };
+
+      const actual = cargarAgendaLocal();
+      actual.push(ev);
+      guardarAgendaLocal(actual);
+
+      await sb.from("agenda_eventos").insert([ev]);
+      e.target.reset();
+      mostrarAlerta(alerta, "ok", "Evento agregado a la agenda.");
+      await renderAgendaYComunicados();
+    });
+
+    /* =========================================================
+       BOT GUIADO PARA CAPTAR ASPIRANTES Y COLABORADORES
+    ========================================================== */
+    const pasosBot = [
+      {
+        key: "tipo",
+        pregunta: "¡Hola! Soy el asistente de la Alianza Prócer Juan de Salinas. ¿Cómo deseas participar?",
+        chips: ["Ex integrante", "Nuevo aspirante", "Colaborador / Auspiciante"]
+      },
+      {
+        key: "nombre_completo",
+        pregunta: "¿Cuál es tu nombre y apellido?",
+        chips: []
+      },
+      {
+        key: "promocion",
+        pregunta: "¿Cuál es tu promoción o año de referencia? (Puedes responder 'No aplica')",
+        chips: ["No aplica", "2010–2015", "2016–2020", "2021 en adelante"]
+      },
+      {
+        key: "instrumento",
+        pregunta: "¿En qué instrumento, sección o tipo de colaboración deseas aportar?",
+        chips: ["Banda de Guerra", "Bastonera", "Apoyo logístico", "Auspicio / Colaboración"]
+      },
+      {
+        key: "contacto",
+        pregunta: "Déjanos tu teléfono o correo electrónico para contactarte:",
+        chips: []
+      }
+    ];
+
+    let botStepIdx = 0;
+    let botRespuestas = {};
+    const botMessagesEl = document.getElementById("bot-messages");
+    const botChipsEl = document.getElementById("bot-quick-chips");
+
+    function agregarBurbujaBot(texto, autor = "system") {
+      const div = document.createElement("div");
+      div.className = `bot-msg ${autor}`;
+      div.textContent = texto;
+      botMessagesEl.appendChild(div);
+      botMessagesEl.scrollTop = botMessagesEl.scrollHeight;
+    }
+
+    function pintarChipsBot(chips) {
+      botChipsEl.innerHTML = "";
+      (chips || []).forEach((ch) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "bot-chip";
+        b.textContent = ch;
+        b.addEventListener("click", () => procesarRespuestaBot(ch));
+        botChipsEl.appendChild(b);
+      });
+    }
+
+    function iniciarBot() {
+      botStepIdx = 0;
+      botRespuestas = {};
+      botMessagesEl.innerHTML = "";
+      limpiarAlerta(document.getElementById("alerta-bot"));
+      agregarBurbujaBot(pasosBot[0].pregunta, "system");
+      pintarChipsBot(pasosBot[0].chips);
+    }
+
+    async function procesarRespuestaBot(texto) {
+      const limpio = texto.trim();
+      if (!limpio) return;
+      const alertaBot = document.getElementById("alerta-bot");
+      limpiarAlerta(alertaBot);
+
+      agregarBurbujaBot(limpio, "user");
+      const actualStep = pasosBot[botStepIdx];
+      botRespuestas[actualStep.key] = limpio;
+      botStepIdx += 1;
+
+      if (botStepIdx < pasosBot.length) {
+        const next = pasosBot[botStepIdx];
+        agregarBurbujaBot(next.pregunta, "system");
+        pintarChipsBot(next.chips);
+        return;
+      }
+
+      pintarChipsBot([]);
+      agregarBurbujaBot("Registrando tu información en la Alianza...", "system");
+
+      const contacto = botRespuestas.contacto || "";
+      const esCorreo = contacto.includes("@");
+      const { error } = await sb.from("solicitudes_ingreso").insert([{
+        nombre_completo: botRespuestas.nombre_completo,
+        promocion: botRespuestas.promocion,
+        telefono: esCorreo ? null : contacto,
+        correo: esCorreo ? contacto : null,
+        mensaje: `[Bot] Perfil: ${botRespuestas.tipo} | Área/Instrumento: ${botRespuestas.instrumento}`,
+        estado: "pendiente"
+      }]);
+
+      if (error) {
+        mostrarAlerta(alertaBot, "err", `No se pudo registrar: ${error.message}`);
+        return;
+      }
+
+      agregarBurbujaBot(`¡Listo, ${botRespuestas.nombre_completo}! Tu registro quedó guardado para revisión de la directiva.`, "system");
+      mostrarAlerta(alertaBot, "ok", "Registro enviado desde el asistente de aspirantes y colaboradores.");
+    }
+
+    document.getElementById("form-bot-step").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("bot-input");
+      const val = inp.value;
+      inp.value = "";
+      procesarRespuestaBot(val);
+    });
+
+    document.getElementById("btn-bot-reiniciar").addEventListener("click", iniciarBot);
+    iniciarBot();
+
+    /* =========================================================
+       CARNET DIGITAL Y QR
     ========================================================== */
     function construirUrlVerificacionCarnet(datos) {
       const base = `${window.location.origin}${window.location.pathname}`;
       const params = new URLSearchParams();
-      if (datos.id) {
-        params.set("carnet", datos.id);
-      } else {
-        params.set("carnet_preview", "1");
-      }
+      if (datos.id) params.set("carnet", datos.id);
+      else params.set("carnet_preview", "1");
       if (datos.nombre) params.set("n", datos.nombre);
       if (datos.promocion) params.set("p", datos.promocion);
       if (datos.instrumento) params.set("i", datos.instrumento);
@@ -1728,41 +2185,27 @@
     }
 
     function obtenerDatosLocalesCarnet(keySuffix) {
-      try {
-        return JSON.parse(localStorage.getItem(`alianza_carnet_${keySuffix}`) || "{}");
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(`alianza_carnet_${keySuffix}`) || "{}"); }
+      catch { return {}; }
     }
 
     function guardarDatosLocalesCarnet(keySuffix, obj) {
-      try {
-        localStorage.setItem(`alianza_carnet_${keySuffix}`, JSON.stringify(obj));
-      } catch (e) {
-        console.warn("No se pudo guardar en localStorage:", e);
-      }
+      try { localStorage.setItem(`alianza_carnet_${keySuffix}`, JSON.stringify(obj)); } catch {}
     }
 
-    // Subida de fotografía local para previsualizar y guardar
     document.getElementById("carnet-input-foto-file").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        // Redimensionar suavemente en canvas para mantener peso ligero
         const tempImg = new Image();
         tempImg.onload = () => {
           const canvas = document.createElement("canvas");
           const maxSide = 360;
           let w = tempImg.width;
           let h = tempImg.height;
-          if (w > h && w > maxSide) {
-            h = Math.round((h * maxSide) / w);
-            w = maxSide;
-          } else if (h >= w && h > maxSide) {
-            w = Math.round((w * maxSide) / h);
-            h = maxSide;
-          }
+          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
+          else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
           canvas.width = w;
           canvas.height = h;
           canvas.getContext("2d").drawImage(tempImg, 0, 0, w, h);
@@ -1774,7 +2217,6 @@
       reader.readAsDataURL(file);
     });
 
-    // Vista previa en tiempo real al escribir
     ["carnet-input-nombre", "carnet-input-promo", "carnet-input-instrumento", "carnet-input-foto-url"].forEach((id) => {
       document.getElementById(id).addEventListener("input", () => {
         renderizarCarnet({
@@ -1788,7 +2230,6 @@
       });
     });
 
-    // Guardar datos del carnet
     document.getElementById("form-carnet-datos").addEventListener("submit", async (e) => {
       e.preventDefault();
       const alertaSave = document.getElementById("alerta-carnet-save");
@@ -1813,43 +2254,26 @@
       });
 
       if (perfilActual?.id) {
-        // Intentar guardar en Supabase (funciona en cuanto existan las columnas instrumento y foto_url)
-        const updatePayload = { promocion: promocion || null };
+        const updatePayload = { promocion: promocion || null, instrumento: instrumento || null };
         if (nombre) updatePayload.nombre_completo = nombre;
-        updatePayload.instrumento = instrumento || null;
-        if (fotoFinal && !fotoFinal.startsWith("assets/")) {
-          updatePayload.foto_url = fotoFinal;
-        }
+        if (fotoFinal && !fotoFinal.startsWith("assets/")) updatePayload.foto_url = fotoFinal;
 
-        const { error } = await sb
-          .from("socios")
-          .update(updatePayload)
-          .eq("id", perfilActual.id);
-
+        const { error } = await sb.from("socios").update(updatePayload).eq("id", perfilActual.id);
         if (error) {
-          mostrarAlerta(
-            alertaSave,
-            "ok",
-            "Carnet actualizado en este dispositivo. Nota: si aún no creaste las columnas 'instrumento' y 'foto_url' en Supabase, agrégalas para sincronizarlo en todos los dispositivos."
-          );
+          mostrarAlerta(alertaSave, "ok", "Carnet guardado en el dispositivo.");
           return;
         }
-        mostrarAlerta(alertaSave, "ok", "Carnet Digital actualizado y sincronizado con tu perfil.");
+        mostrarAlerta(alertaSave, "ok", "Carnet Digital guardado y sincronizado.");
       } else {
         mostrarAlerta(alertaSave, "ok", "Vista previa del Carnet Digital actualizada.");
       }
     });
 
-    // Descargar carnet como imagen PNG
     document.getElementById("btn-descargar-carnet").addEventListener("click", async () => {
       const alertaAcc = document.getElementById("alerta-carnet-accion");
       limpiarAlerta(alertaAcc);
-      if (!window.html2canvas) {
-        mostrarAlerta(alertaAcc, "err", "No se pudo cargar el generador de imagen.");
-        return;
-      }
-      const cardEl = document.getElementById("tarjeta-carnet-digital");
-      const canvas = await html2canvas(cardEl, { scale: 2, useCORS: true, backgroundColor: null });
+      if (!window.html2canvas) return;
+      const canvas = await html2canvas(document.getElementById("tarjeta-carnet-digital"), { scale: 2, useCORS: true, backgroundColor: null });
       const link = document.createElement("a");
       const nombreLimpio = (document.getElementById("carnet-nombre-txt").textContent || "socio").replace(/\s+/g, "_");
       link.download = `Carnet_Alianza_${nombreLimpio}.png`;
@@ -1858,7 +2282,6 @@
       mostrarAlerta(alertaAcc, "ok", "Imagen PNG del carnet descargada.");
     });
 
-    // Copiar enlace de verificación QR
     document.getElementById("btn-copiar-link-carnet").addEventListener("click", async () => {
       const alertaAcc = document.getElementById("alerta-carnet-accion");
       limpiarAlerta(alertaAcc);
@@ -1871,18 +2294,16 @@
       });
       try {
         await navigator.clipboard.writeText(url);
-        mostrarAlerta(alertaAcc, "ok", "Enlace de verificación del QR copiado al portapapeles.");
+        mostrarAlerta(alertaAcc, "ok", "Enlace QR copiado.");
       } catch {
         mostrarAlerta(alertaAcc, "ok", `Enlace QR: ${url}`);
       }
     });
 
-    // Verificar si la página se abrió desde el escaneo de un QR (?carnet=... o ?carnet_preview=1)
     async function verificarModoEscaneoQR() {
       const params = new URLSearchParams(window.location.search);
       const carnetId = params.get("carnet");
       const isPreview = params.get("carnet_preview");
-
       if (!carnetId && !isPreview) return false;
 
       activarVista("carnet");
@@ -1901,13 +2322,7 @@
       };
 
       if (carnetId) {
-        const { data, error } = await sb
-          .from("socios")
-          .select("*")
-          .eq("id", carnetId)
-          .eq("estado", "activo")
-          .single();
-
+        const { data, error } = await sb.from("socios").select("*").eq("id", carnetId).eq("estado", "activo").single();
         if (!error && data) {
           renderizarCarnet({
             id: data.id,
@@ -1926,106 +2341,62 @@
     }
 
     /* =========================================================
-       FUNCIONES DE SUPABASE (SOLICITUDES, AUTH, DIRECTORIO, ADMIN)
+       SUPABASE AUTH, DIRECTORIO, CREAR USUARIOS Y CHECKLIST ADMIN
     ========================================================== */
     async function enviarSolicitudIngreso({ nombre_completo, promocion, telefono, correo, mensaje }) {
-      const { error } = await sb
-        .from("solicitudes_ingreso")
-        .insert([{
-          nombre_completo: nombre_completo.trim(),
-          promocion: promocion?.trim() || null,
-          telefono: telefono?.trim() || null,
-          correo: correo?.trim() || null,
-          mensaje: mensaje?.trim() || null,
-          estado: "pendiente"
-        }]);
-
-      if (error) return { ok: false, error: error.message };
-      return { ok: true };
+      const { error } = await sb.from("solicitudes_ingreso").insert([{
+        nombre_completo: nombre_completo.trim(),
+        promocion: promocion?.trim() || null,
+        telefono: telefono?.trim() || null,
+        correo: correo?.trim() || null,
+        mensaje: mensaje?.trim() || null,
+        estado: "pendiente"
+      }]);
+      return error ? { ok: false, error: error.message } : { ok: true };
     }
 
     async function iniciarSesion(email, password) {
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) return { ok: false, error: error.message };
 
-      const { data: perfil, error: perfilError } = await sb
-        .from("socios")
-        .select("*")
-        .eq("user_id", data.user.id)
-        .single();
-
+      const { data: perfil, error: perfilError } = await sb.from("socios").select("*").eq("user_id", data.user.id).single();
       if (perfilError || !perfil) {
         return { ok: false, error: "Usuario autenticado sin perfil activo en socios." };
       }
-
       return { ok: true, user: data.user, perfil };
     }
 
-    async function cerrarSesion() {
-      await sb.auth.signOut();
-    }
+    async function cerrarSesion() { await sb.auth.signOut(); }
 
     async function cargarDirectorioSocios() {
-      const { data, error } = await sb
-        .from("socios")
-        .select("*")
-        .eq("estado", "activo")
-        .order("nombre_completo", { ascending: true });
-
+      const { data, error } = await sb.from("socios").select("*").eq("estado", "activo").order("nombre_completo", { ascending: true });
       if (error) return { ok: false, error: error.message, socios: [] };
-
       const sociosFiltrados = (data || []).map((s) => ({
         ...s,
         telefono: s.telefono_visible ? s.telefono : null,
         correo: s.correo_visible ? s.correo : null
       }));
-
       return { ok: true, socios: sociosFiltrados };
     }
 
-    async function actualizarPrivacidadSocio(socioId, payload) {
-      const { data, error } = await sb
-        .from("socios")
-        .update(payload)
-        .eq("id", socioId)
-        .select()
-        .single();
-
-      if (error) return { ok: false, error: error.message };
-      return { ok: true, data };
-    }
-
     async function listarSolicitudesPendientes() {
-      const { data, error } = await sb
-        .from("solicitudes_ingreso")
-        .select("*")
-        .eq("estado", "pendiente")
-        .order("creado_en", { ascending: false });
-
+      const { data, error } = await sb.from("solicitudes_ingreso").select("*").eq("estado", "pendiente").order("creado_en", { ascending: false });
       return { ok: !error, solicitudes: data || [], error: error?.message || null };
     }
 
     async function aprobarSolicitudComoSocio(solicitud) {
-      const { error: insertError } = await sb
-        .from("socios")
-        .insert([{
-          nombre_completo: solicitud.nombre_completo,
-          promocion: solicitud.promocion,
-          telefono: solicitud.telefono,
-          correo: solicitud.correo,
-          rol: "socio",
-          estado: "activo",
-          telefono_visible: true,
-          correo_visible: false
-        }]);
-
+      const { error: insertError } = await sb.from("socios").insert([{
+        nombre_completo: solicitud.nombre_completo,
+        promocion: solicitud.promocion,
+        telefono: solicitud.telefono,
+        correo: solicitud.correo,
+        rol: "socio",
+        estado: "activo",
+        telefono_visible: true,
+        correo_visible: false
+      }]);
       if (insertError) return { ok: false, error: insertError.message };
-
-      const { error: updateError } = await sb
-        .from("solicitudes_ingreso")
-        .update({ estado: "aprobado" })
-        .eq("id", solicitud.id);
-
+      const { error: updateError } = await sb.from("solicitudes_ingreso").update({ estado: "aprobado" }).eq("id", solicitud.id);
       if (updateError) return { ok: false, error: updateError.message };
       return { ok: true };
     }
@@ -2034,7 +2405,6 @@
     const tabAccesoLabel = document.getElementById("tab-acceso-label");
     const bloqueInvitado = document.getElementById("bloque-invitado");
     const bloqueAutenticado = document.getElementById("bloque-autenticado");
-    const btnSubtabAdmin = document.getElementById("btn-subtab-admin");
     const listaDirectorio = document.getElementById("lista-directorio");
     const listaSolicitudes = document.getElementById("lista-solicitudes");
     const contadorPendientes = document.getElementById("contador-pendientes");
@@ -2042,21 +2412,104 @@
     const cumpleSociosHoy = document.getElementById("cumpleanos-socios-hoy");
     const buscarSocioInput = document.getElementById("buscar-socio");
 
+    function poblarSelectorChecklist(socios) {
+      const sel = document.getElementById("select-usuario-permisos");
+      const valorPrevio = sel.value;
+      sel.innerHTML = `
+        <option value="rol:socio">Rol base: Socio</option>
+        <option value="rol:colaborador">Rol base: Colaborador</option>
+        <option value="rol:directiva">Rol base: Directiva</option>
+        ${(socios || []).filter((s) => s.rol !== "admin").map((s) => `<option value="usr:${s.id}">Usuario: ${s.nombre_completo} (${s.rol})</option>`).join("")}
+      `;
+      if ([...sel.options].some((o) => o.value === valorPrevio)) sel.value = valorPrevio;
+      reflejarChecklistSeleccionado();
+    }
+
+    function reflejarChecklistSeleccionado() {
+      const val = document.getElementById("select-usuario-permisos").value;
+      const cfg = cargarConfigPermisos();
+      let activos = [];
+      if (val.startsWith("rol:")) {
+        const r = val.replace("rol:", "");
+        activos = cfg.roles[r] || [];
+      } else if (val.startsWith("usr:")) {
+        const uid = val.replace("usr:", "");
+        activos = cfg.usuarios[uid] || cfg.roles.socio || [];
+      }
+      document.querySelectorAll("#checklist-editor-permisos input[type='checkbox']").forEach((cb) => {
+        cb.checked = activos.includes(cb.dataset.perm);
+      });
+    }
+
+    document.getElementById("select-usuario-permisos").addEventListener("change", reflejarChecklistSeleccionado);
+
+    document.getElementById("btn-guardar-checklist").addEventListener("click", () => {
+      const alertaChk = document.getElementById("alerta-checklist");
+      limpiarAlerta(alertaChk);
+      const val = document.getElementById("select-usuario-permisos").value;
+      const marcados = [...document.querySelectorAll("#checklist-editor-permisos input[type='checkbox']:checked")].map((cb) => cb.dataset.perm);
+      const cfg = cargarConfigPermisos();
+
+      if (val.startsWith("rol:")) {
+        cfg.roles[val.replace("rol:", "")] = marcados;
+      } else if (val.startsWith("usr:")) {
+        cfg.usuarios[val.replace("usr:", "")] = marcados;
+      }
+      guardarConfigPermisos(cfg);
+      aplicarVisibilidadPorRecursos();
+      mostrarAlerta(alertaChk, "ok", "Checklist de acceso guardado y aplicado.");
+    });
+
+    document.getElementById("form-crear-usuario").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertaNew = document.getElementById("alerta-crear-usuario");
+      limpiarAlerta(alertaNew);
+
+      const nombre = document.getElementById("new-usr-nombre").value.trim();
+      const correo = document.getElementById("new-usr-correo").value.trim();
+      const rol = document.getElementById("new-usr-rol").value;
+      const promocion = document.getElementById("new-usr-promo").value.trim() || null;
+      const instrumento = document.getElementById("new-usr-instrumento").value.trim() || null;
+      const permisosElegidos = [...document.querySelectorAll("#checklist-nuevo-usuario input[type='checkbox']:checked")].map((cb) => cb.value);
+
+      const { data: creado, error } = await sb.from("socios").insert([{
+        nombre_completo: nombre,
+        correo,
+        rol,
+        promocion,
+        instrumento,
+        estado: "activo",
+        telefono_visible: true,
+        correo_visible: false
+      }]).select().single();
+
+      if (error) {
+        mostrarAlerta(alertaNew, "err", `No se pudo crear la ficha: ${error.message}`);
+        return;
+      }
+
+      if (creado?.id && rol !== "admin") {
+        const cfg = cargarConfigPermisos();
+        cfg.usuarios[creado.id] = permisosElegidos;
+        guardarConfigPermisos(cfg);
+      }
+
+      e.target.reset();
+      mostrarAlerta(alertaNew, "ok", `Ficha de ${nombre} (${rol}) creada con su checklist asignado.`);
+      await renderDirectorio();
+    });
+
     function renderCumpleanosSocios(socios) {
       const hoy = new Date();
       const mesActual = hoy.getMonth() + 1;
       const diaActual = hoy.getDate();
-
       const cumpleHoy = (socios || []).filter((s) => {
         if (!s.fecha_nacimiento) return false;
         const partes = String(s.fecha_nacimiento).split("-");
-        if (partes.length < 3) return false;
-        return Number(partes[1]) === mesActual && Number(partes[2]) === diaActual;
+        return partes.length >= 3 && Number(partes[1]) === mesActual && Number(partes[2]) === diaActual;
       });
-
       if (cumpleHoy.length) {
-        const nombres = cumpleHoy.map((s) => `${s.nombre_completo}${s.promocion ? ` (Prom. ${s.promocion})` : ""}`).join(", ");
-        cumpleSociosHoy.innerHTML = `<strong>¡Hoy cumple años en la Alianza!</strong> ${nombres}`;
+        cumpleSociosHoy.innerHTML = `<strong>¡Hoy cumple años en la Alianza!</strong> ${cumpleHoy.map((s) => `${s.nombre_completo}${s.promocion ? ` (Prom. ${s.promocion})` : ""}`).join(", ")}`;
       } else {
         cumpleSociosHoy.textContent = "Hoy no hay otros cumpleaños registrados en el directorio de socios activos.";
       }
@@ -2071,12 +2524,10 @@
             String(s.promocion || "").toLowerCase().includes(q) ||
             String(s.instrumento || "").toLowerCase().includes(q)
           );
-
       if (!filtrados.length) {
         listaDirectorio.textContent = "No hay socios que coincidan con la búsqueda.";
         return;
       }
-
       listaDirectorio.innerHTML = filtrados.map((s) => `
         <div class="item-card">
           <div class="item-top">
@@ -2101,11 +2552,10 @@
       sociosCache = res.socios;
       renderCumpleanosSocios(sociosCache);
       pintarListaDirectorio(buscarSocioInput.value);
+      poblarSelectorChecklist(sociosCache);
     }
 
-    buscarSocioInput.addEventListener("input", () => {
-      pintarListaDirectorio(buscarSocioInput.value);
-    });
+    buscarSocioInput.addEventListener("input", () => pintarListaDirectorio(buscarSocioInput.value));
 
     async function renderSolicitudesAdmin() {
       const res = await listarSolicitudesPendientes();
@@ -2116,7 +2566,6 @@
       const total = res.solicitudes.length;
       contadorPendientes.textContent = `${total} pendiente${total === 1 ? "" : "s"}`;
       badgeCountSol.textContent = total;
-
       if (!total) {
         listaSolicitudes.textContent = "No hay solicitudes pendientes por revisar.";
         return;
@@ -2129,9 +2578,7 @@
           </div>
           <div class="muted">Tel: ${sol.telefono || "N/D"} · Correo: ${sol.correo || "N/D"}</div>
           ${sol.mensaje ? `<p style="margin:0.45rem 0 0.65rem;font-size:0.88rem;">${sol.mensaje}</p>` : "<div style='height:0.5rem;'></div>"}
-          <button type="button" class="btn btn-approve btn-aprobar-sol" data-sol='${encodeURIComponent(JSON.stringify(sol))}'>
-            Aprobar como socio
-          </button>
+          <button type="button" class="btn btn-approve btn-aprobar-sol" data-sol='${encodeURIComponent(JSON.stringify(sol))}'>Aprobar como socio</button>
         </div>
       `).join("");
 
@@ -2159,12 +2606,14 @@
       if (!session?.user) {
         perfilActual = null;
         estadoSesion.innerHTML = `<span class="dot-live"></span><span>Invitado</span>`;
-        tabAccesoLabel.textContent = "Acceder / Solicitar";
+        tabAccesoLabel.textContent = "Acceder / Gestión";
         bloqueInvitado.classList.remove("hidden");
         bloqueAutenticado.classList.add("hidden");
-        btnSubtabAdmin.classList.add("hidden");
+        document.getElementById("btn-subtab-publicar").classList.add("hidden");
+        document.getElementById("btn-subtab-usuarios").classList.add("hidden");
+        document.getElementById("btn-subtab-solicitudes").classList.add("hidden");
         document.getElementById("carnet-invitado-aviso").classList.remove("hidden");
-        cumpleSociosHoy.textContent = "Inicia sesión en el portal para verificar automáticamente los cumpleaños del día en el directorio de socios activos.";
+        cumpleSociosHoy.textContent = "Inicia sesión en el portal para consultar automáticamente los cumpleaños del día en el directorio de socios activos.";
 
         const localInv = obtenerDatosLocalesCarnet("invitado");
         renderizarCarnet({
@@ -2174,15 +2623,11 @@
           rol: "socio",
           foto: localInv.foto || "assets/logo-alianza.jpeg"
         });
+        aplicarVisibilidadPorRecursos();
         return;
       }
 
-      const { data: perfil } = await sb
-        .from("socios")
-        .select("*")
-        .eq("user_id", session.user.id)
-        .single();
-
+      const { data: perfil } = await sb.from("socios").select("*").eq("user_id", session.user.id).single();
       perfilActual = perfil || null;
       bloqueInvitado.classList.add("hidden");
       bloqueAutenticado.classList.remove("hidden");
@@ -2191,9 +2636,9 @@
       if (perfilActual) {
         const esAdmin = perfilActual.rol === "admin" && perfilActual.estado === "activo";
         estadoSesion.innerHTML = `<span class="dot-live online"></span><span>${perfilActual.nombre_completo}</span>`;
-        tabAccesoLabel.textContent = esAdmin ? "Panel Admin y Socio" : "Mi Espacio Socio";
+        tabAccesoLabel.textContent = esAdmin ? "Panel Admin" : "Mi Espacio";
 
-        document.getElementById("member-role-kicker").textContent = esAdmin ? "Rol: Administrador" : "Rol: Socio Activo";
+        document.getElementById("member-role-kicker").textContent = esAdmin ? "Rol: Administrador (Acceso Total)" : `Rol: ${perfilActual.rol}`;
         document.getElementById("member-welcome-title").textContent = perfilActual.nombre_completo;
         document.getElementById("member-welcome-sub").textContent = `${perfilActual.correo || session.user.email} · Promoción ${perfilActual.promocion || "N/D"}`;
 
@@ -2207,10 +2652,10 @@
         document.getElementById("perfil-tel-visible").checked = Boolean(perfilActual.telefono_visible);
         document.getElementById("perfil-correo-visible").checked = Boolean(perfilActual.correo_visible);
 
-        // Rellenar también formulario y tarjeta de carnet digital
         document.getElementById("carnet-input-nombre").value = perfilActual.nombre_completo || "";
         document.getElementById("carnet-input-promo").value = perfilActual.promocion || "";
         document.getElementById("carnet-input-instrumento").value = instrumentoFinal;
+
         renderizarCarnet({
           id: perfilActual.id,
           nombre: perfilActual.nombre_completo,
@@ -2221,19 +2666,18 @@
         });
 
         if (esAdmin) {
-          btnSubtabAdmin.classList.remove("hidden");
+          document.getElementById("btn-subtab-publicar").classList.remove("hidden");
+          document.getElementById("btn-subtab-usuarios").classList.remove("hidden");
+          document.getElementById("btn-subtab-solicitudes").classList.remove("hidden");
           await renderSolicitudesAdmin();
         } else {
-          btnSubtabAdmin.classList.add("hidden");
+          document.getElementById("btn-subtab-publicar").classList.add("hidden");
+          document.getElementById("btn-subtab-usuarios").classList.add("hidden");
+          document.getElementById("btn-subtab-solicitudes").classList.add("hidden");
         }
-      } else {
-        estadoSesion.innerHTML = `<span class="dot-live online"></span><span>${session.user.email}</span>`;
-        tabAccesoLabel.textContent = "Mi Cuenta";
-        document.getElementById("member-welcome-title").textContent = session.user.email;
-        document.getElementById("member-welcome-sub").textContent = "Usuario autenticado sin registro vinculado en la tabla socios.";
-        btnSubtabAdmin.classList.add("hidden");
       }
 
+      aplicarVisibilidadPorRecursos();
       await renderDirectorio();
     }
 
@@ -2241,64 +2685,65 @@
       e.preventDefault();
       const alertaLogin = document.getElementById("alerta-login");
       limpiarAlerta(alertaLogin);
-
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
-
-      const res = await iniciarSesion(email, password);
+      const res = await iniciarSesion(document.getElementById("login-email").value.trim(), document.getElementById("login-password").value);
       if (!res.ok) {
         mostrarAlerta(alertaLogin, "err", res.error);
         return;
       }
-
       await sincronizarEstadoAuth();
+    });
+
+    document.getElementById("btn-recuperar-clave").addEventListener("click", async () => {
+      const alertaLogin = document.getElementById("alerta-login");
+      limpiarAlerta(alertaLogin);
+      const email = document.getElementById("login-email").value.trim();
+      if (!email) {
+        mostrarAlerta(alertaLogin, "err", "Escribe primero tu correo electrónico para enviar el enlace de recuperación.");
+        return;
+      }
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
+      if (error) mostrarAlerta(alertaLogin, "err", error.message);
+      else mostrarAlerta(alertaLogin, "ok", "Se envió un enlace de recuperación a tu correo.");
     });
 
     document.getElementById("btn-logout").addEventListener("click", async () => {
       await cerrarSesion();
-      limpiarAlerta(document.getElementById("alerta-login"));
       await sincronizarEstadoAuth();
     });
 
     document.getElementById("btn-refrescar-datos").addEventListener("click", async () => {
-      await sincronizarEstadoAuth();
+      await Promise.all([sincronizarEstadoAuth(), renderAgendaYComunicados()]);
     });
 
     document.getElementById("form-solicitud").addEventListener("submit", async (e) => {
       e.preventDefault();
       const alertaSol = document.getElementById("alerta-solicitud");
       limpiarAlerta(alertaSol);
-
-      const payload = {
+      if (!document.getElementById("sol-consentimiento").checked) {
+        mostrarAlerta(alertaSol, "err", "Debes aceptar la política de privacidad para enviar la solicitud.");
+        return;
+      }
+      const res = await enviarSolicitudIngreso({
         nombre_completo: document.getElementById("sol-nombre").value,
         promocion: document.getElementById("sol-promocion").value,
         telefono: document.getElementById("sol-telefono").value,
         correo: document.getElementById("sol-correo").value,
         mensaje: document.getElementById("sol-mensaje").value
-      };
-
-      const res = await enviarSolicitudIngreso(payload);
+      });
       if (!res.ok) {
         mostrarAlerta(alertaSol, "err", `No se pudo enviar: ${res.error}`);
         return;
       }
-
       e.target.reset();
       mostrarAlerta(alertaSol, "ok", "Solicitud enviada correctamente.");
-      if (perfilActual?.rol === "admin") {
-        await renderSolicitudesAdmin();
-      }
+      if (perfilActual?.rol === "admin") await renderSolicitudesAdmin();
     });
 
     document.getElementById("form-privacidad").addEventListener("submit", async (e) => {
       e.preventDefault();
       const alertaPriv = document.getElementById("alerta-privacidad");
       limpiarAlerta(alertaPriv);
-
-      if (!perfilActual?.id) {
-        mostrarAlerta(alertaPriv, "err", "No hay perfil de socio vinculado para actualizar.");
-        return;
-      }
+      if (!perfilActual?.id) return;
 
       const promocion = document.getElementById("perfil-promocion").value.trim() || null;
       const instrumento = document.getElementById("perfil-instrumento").value.trim() || null;
@@ -2306,47 +2751,27 @@
       const telefono_visible = document.getElementById("perfil-tel-visible").checked;
       const correo_visible = document.getElementById("perfil-correo-visible").checked;
 
-      const localSocio = obtenerDatosLocalesCarnet(perfilActual.id);
-      guardarDatosLocalesCarnet(perfilActual.id, { ...localSocio, promocion, instrumento });
+      guardarDatosLocalesCarnet(perfilActual.id, { ...obtenerDatosLocalesCarnet(perfilActual.id), promocion, instrumento });
 
-      const res = await actualizarPrivacidadSocio(perfilActual.id, {
-        promocion,
-        instrumento,
-        fecha_nacimiento,
-        telefono_visible,
-        correo_visible
-      });
+      const { data, error } = await sb.from("socios").update({
+        promocion, instrumento, fecha_nacimiento, telefono_visible, correo_visible
+      }).eq("id", perfilActual.id).select().single();
 
-      if (!res.ok) {
-        // Reintentar sin instrumento por si aún no se creó la columna en Supabase
-        const resFallback = await actualizarPrivacidadSocio(perfilActual.id, {
-          promocion,
-          fecha_nacimiento,
-          telefono_visible,
-          correo_visible
-        });
-        if (!resFallback.ok) {
-          mostrarAlerta(alertaPriv, "err", `Error al guardar: ${resFallback.error}`);
-          return;
-        }
-        perfilActual = { ...resFallback.data, instrumento };
-      } else {
-        perfilActual = res.data;
+      if (error) {
+        mostrarAlerta(alertaPriv, "err", `Error al guardar: ${error.message}`);
+        return;
       }
-
-      mostrarAlerta(alertaPriv, "ok", "Perfil y datos del carnet actualizados.");
+      perfilActual = data;
+      mostrarAlerta(alertaPriv, "ok", "Perfil actualizado.");
       await sincronizarEstadoAuth();
     });
 
-    sb.auth.onAuthStateChange(() => {
-      sincronizarEstadoAuth();
-    });
+    sb.auth.onAuthStateChange(() => sincronizarEstadoAuth());
 
     (async () => {
+      await renderAgendaYComunicados();
       const esQr = await verificarModoEscaneoQR();
-      if (!esQr) {
-        await sincronizarEstadoAuth();
-      }
+      if (!esQr) await sincronizarEstadoAuth();
     })();
   </script>
 </body>
