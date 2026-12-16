@@ -167,7 +167,7 @@
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #ffe7a3;
-      max-width: 220px;
+      max-width: 240px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -330,6 +330,9 @@
 
     .btn-danger-soft { background: #fdebec; color: var(--crimson); }
     .btn-danger-soft:hover { background: #fad9dc; }
+
+    .btn-danger { background: var(--crimson); color: #fff; }
+    .btn-danger:hover { background: #73151b; }
 
     .btn-approve { background: #147a46; color: #fff; padding: 0.46rem 0.88rem; font-size: 0.82rem; }
     .btn-approve:hover { background: #0f6137; }
@@ -1419,7 +1422,18 @@
         <div id="sub-perfil" class="role-subview">
           <div class="subpanel">
             <h3>Mi perfil y privacidad</h3>
+            <p class="muted" style="margin-top:0;">Actualiza tu nombre, datos personales y preferencias de visibilidad.</p>
             <form id="form-privacidad">
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="perfil-nombre">Nombre completo</label>
+                  <input type="text" id="perfil-nombre" required />
+                </div>
+                <div class="field">
+                  <label for="perfil-telefono">Teléfono</label>
+                  <input type="tel" id="perfil-telefono" placeholder="099..." />
+                </div>
+              </div>
               <div class="field-row-2">
                 <div class="field">
                   <label for="perfil-promocion">Promoción</label>
@@ -1442,7 +1456,7 @@
                 <input type="checkbox" id="perfil-consentimiento" />
                 <span>Confirmo consentimiento para uso institucional de mis datos y fotografía en el portal.</span>
               </label>
-              <button type="submit" class="btn btn-primary">Guardar perfil</button>
+              <button type="submit" class="btn btn-primary">Guardar mis datos</button>
             </form>
             <div id="alerta-privacidad" class="alert"></div>
           </div>
@@ -1451,9 +1465,58 @@
         <div id="sub-directorio" class="role-subview hidden">
           <div class="subpanel">
             <div class="directory-toolbar">
-              <h3 style="margin:0;">Directorio de socios activos</h3>
+              <h3 style="margin:0;">Directorio de socios y usuarios</h3>
               <input type="search" id="buscar-socio" class="search-input" placeholder="Buscar por nombre, promo o instrumento..." />
             </div>
+
+            <div id="panel-editar-usuario-admin" class="subpanel hidden" style="background:#fffdf6;border-color:#ebd184;">
+              <h4 style="margin:0 0 0.5rem;color:var(--navy);">Editar información del usuario seleccionado (Admin)</h4>
+              <form id="form-editar-usuario-admin">
+                <input type="hidden" id="edit-usr-id" />
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="edit-usr-nombre">Nombre completo *</label>
+                    <input type="text" id="edit-usr-nombre" required />
+                  </div>
+                  <div class="field">
+                    <label for="edit-usr-correo">Correo electrónico</label>
+                    <input type="email" id="edit-usr-correo" />
+                  </div>
+                </div>
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="edit-usr-telefono">Teléfono</label>
+                    <input type="tel" id="edit-usr-telefono" />
+                  </div>
+                  <div class="field">
+                    <label for="edit-usr-rol">Rol / Tipo de usuario</label>
+                    <select id="edit-usr-rol">
+                      <option value="socio">Socio</option>
+                      <option value="colaborador">Colaborador</option>
+                      <option value="directiva">Directiva</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="edit-usr-promo">Promoción</label>
+                    <input type="text" id="edit-usr-promo" />
+                  </div>
+                  <div class="field">
+                    <label for="edit-usr-instrumento">Instrumento / Sección</label>
+                    <input type="text" id="edit-usr-instrumento" />
+                  </div>
+                </div>
+                <div class="actions-row">
+                  <button type="submit" class="btn btn-approve btn-sm">Guardar cambios del usuario</button>
+                  <button type="button" id="btn-cancelar-edicion-usr" class="btn btn-soft btn-sm">Cancelar</button>
+                </div>
+              </form>
+              <div id="alerta-editar-usuario" class="alert"></div>
+            </div>
+
+            <div id="alerta-directorio-admin" class="alert"></div>
             <div id="lista-directorio" class="muted">Cargando directorio...</div>
           </div>
         </div>
@@ -1663,6 +1726,10 @@
     function limpiarAlerta(el) {
       el.className = "alert";
       el.textContent = "";
+    }
+
+    function esUsuarioAdmin() {
+      return Boolean(perfilActual && perfilActual.rol === "admin");
     }
 
     function cargarConfigPermisos() {
@@ -2303,10 +2370,11 @@
     async function cargarDirectorioSocios() {
       const res = await sb.from("socios").select("*").eq("estado", "activo").order("nombre_completo", { ascending: true });
       if (res.error) return { ok: false, error: res.error.message, socios: [] };
+      const adminView = esUsuarioAdmin();
       const sociosFiltrados = (res.data || []).map(function (s) {
         return Object.assign({}, s, {
-          telefono: s.telefono_visible ? s.telefono : null,
-          correo: s.correo_visible ? s.correo : null
+          telefono: (adminView || s.telefono_visible) ? s.telefono : null,
+          correo: (adminView || s.correo_visible) ? s.correo : null
         });
       });
       return { ok: true, socios: sociosFiltrados };
@@ -2344,6 +2412,7 @@
     const badgeCountSol = document.getElementById("badge-count-sol");
     const cumpleSociosHoy = document.getElementById("cumpleanos-socios-hoy");
     const buscarSocioInput = document.getElementById("buscar-socio");
+    const panelEditarUsrAdmin = document.getElementById("panel-editar-usuario-admin");
 
     function poblarSelectorChecklist(socios) {
       const sel = document.getElementById("select-usuario-permisos");
@@ -2437,6 +2506,56 @@
       await renderDirectorio();
     });
 
+    function abrirFormularioEdicionAdmin(socio) {
+      panelEditarUsrAdmin.classList.remove("hidden");
+      limpiarAlerta(document.getElementById("alerta-editar-usuario"));
+      document.getElementById("edit-usr-id").value = socio.id;
+      document.getElementById("edit-usr-nombre").value = socio.nombre_completo || "";
+      document.getElementById("edit-usr-correo").value = socio.correo || "";
+      document.getElementById("edit-usr-telefono").value = socio.telefono || "";
+      document.getElementById("edit-usr-rol").value = socio.rol || "socio";
+      document.getElementById("edit-usr-promo").value = socio.promocion || "";
+      document.getElementById("edit-usr-instrumento").value = socio.instrumento || "";
+      panelEditarUsrAdmin.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.getElementById("btn-cancelar-edicion-usr").addEventListener("click", function () {
+      panelEditarUsrAdmin.classList.add("hidden");
+      document.getElementById("form-editar-usuario-admin").reset();
+    });
+
+    document.getElementById("form-editar-usuario-admin").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!esUsuarioAdmin()) return;
+
+      const alertaEdit = document.getElementById("alerta-editar-usuario");
+      limpiarAlerta(alertaEdit);
+
+      const idUsr = document.getElementById("edit-usr-id").value;
+      const payload = {
+        nombre_completo: document.getElementById("edit-usr-nombre").value.trim(),
+        correo: document.getElementById("edit-usr-correo").value.trim() || null,
+        telefono: document.getElementById("edit-usr-telefono").value.trim() || null,
+        rol: document.getElementById("edit-usr-rol").value,
+        promocion: document.getElementById("edit-usr-promo").value.trim() || null,
+        instrumento: document.getElementById("edit-usr-instrumento").value.trim() || null
+      };
+
+      const res = await sb.from("socios").update(payload).eq("id", idUsr).select().single();
+      if (res.error) {
+        mostrarAlerta(alertaEdit, "err", "No se pudo actualizar el usuario: " + res.error.message);
+        return;
+      }
+
+      if (perfilActual && perfilActual.id === idUsr) {
+        perfilActual = res.data;
+        await sincronizarEstadoAuth();
+      }
+
+      mostrarAlerta(alertaEdit, "ok", "Información de " + payload.nombre_completo + " actualizada.");
+      await renderDirectorio();
+    });
+
     function renderCumpleanosSocios(socios) {
       const hoy = new Date();
       const mesActual = hoy.getMonth() + 1;
@@ -2458,27 +2577,72 @@
 
     function pintarListaDirectorio(filtro) {
       const q = (filtro || "").trim().toLowerCase();
+      const adminView = esUsuarioAdmin();
       const filtrados = !q
         ? sociosCache
         : sociosCache.filter(function (s) {
             return (s.nombre_completo || "").toLowerCase().indexOf(q) !== -1 ||
               String(s.promocion || "").toLowerCase().indexOf(q) !== -1 ||
-              String(s.instrumento || "").toLowerCase().indexOf(q) !== -1;
+              String(s.instrumento || "").toLowerCase().indexOf(q) !== -1 ||
+              String(s.rol || "").toLowerCase().indexOf(q) !== -1;
           });
       if (!filtrados.length) {
         listaDirectorio.textContent = "No hay socios que coincidan con la búsqueda.";
         return;
       }
       listaDirectorio.innerHTML = filtrados.map(function (s) {
-        return "<div class='item-card'>" +
+        const accionesAdmin = adminView
+          ? "<div class='actions-row' style='margin-top:0.55rem;'>" +
+            "<button type='button' class='btn btn-soft btn-sm btn-editar-socio' data-id='" + s.id + "'>Editar usuario</button>" +
+            "<button type='button' class='btn btn-danger-soft btn-sm btn-eliminar-socio' data-id='" + s.id + "' data-nombre='" + encodeURIComponent(s.nombre_completo || "") + "'>Eliminar</button>" +
+            "</div>"
+          : "";
+
+        return "<div class='item-card' data-socio-id='" + s.id + "'>" +
           "<div class='item-top'><strong>" + s.nombre_completo + "</strong>" +
           "<span class='rol-badge " + (s.rol === "admin" ? "admin" : "") + "'>" + s.rol + " · Prom. " + (s.promocion || "N/D") + "</span></div>" +
           "<div class='muted'>" +
           (s.instrumento ? "Instrumento: <strong>" + s.instrumento + "</strong> · " : "") +
           (s.telefono ? "Tel: " + s.telefono : "Tel: privado") + " · " +
           (s.correo ? "Correo: " + s.correo : "Correo: privado") +
-          "</div></div>";
+          "</div>" +
+          accionesAdmin +
+          "</div>";
       }).join("");
+
+      if (adminView) {
+        document.querySelectorAll(".btn-editar-socio").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const target = sociosCache.find(function (item) { return String(item.id) === String(btn.dataset.id); });
+            if (target) abrirFormularioEdicionAdmin(target);
+          });
+        });
+
+        document.querySelectorAll(".btn-eliminar-socio").forEach(function (btn) {
+          btn.addEventListener("click", async function () {
+            const alertaDir = document.getElementById("alerta-directorio-admin");
+            limpiarAlerta(alertaDir);
+            const idTarget = btn.dataset.id;
+            const nombreTarget = decodeURIComponent(btn.dataset.nombre || "este usuario");
+            const confirmar = window.confirm("¿Seguro que deseas eliminar a " + nombreTarget + " del directorio?");
+            if (!confirmar) return;
+
+            btn.disabled = true;
+            const res = await sb.from("socios").delete().eq("id", idTarget);
+            if (res.error) {
+              btn.disabled = false;
+              mostrarAlerta(alertaDir, "err", "No se pudo eliminar el usuario: " + res.error.message);
+              return;
+            }
+
+            if (document.getElementById("edit-usr-id").value === String(idTarget)) {
+              panelEditarUsrAdmin.classList.add("hidden");
+            }
+            mostrarAlerta(alertaDir, "ok", "Usuario " + nombreTarget + " eliminado.");
+            await renderDirectorio();
+          });
+        });
+      }
     }
 
     async function renderDirectorio() {
@@ -2548,6 +2712,7 @@
         document.getElementById("btn-subtab-publicar").classList.add("hidden");
         document.getElementById("btn-subtab-usuarios").classList.add("hidden");
         document.getElementById("btn-subtab-solicitudes").classList.add("hidden");
+        panelEditarUsrAdmin.classList.add("hidden");
         document.getElementById("carnet-invitado-aviso").classList.remove("hidden");
         cumpleSociosHoy.textContent = "Inicia sesión en el portal para consultar automáticamente los cumpleaños del día en el directorio de socios activos.";
 
@@ -2582,6 +2747,8 @@
         const instrumentoFinal = perfilActual.instrumento || localSocio.instrumento || "";
         const fotoFinal = perfilActual.foto_url || localSocio.foto || "assets/logo-alianza.jpeg";
 
+        document.getElementById("perfil-nombre").value = perfilActual.nombre_completo || "";
+        document.getElementById("perfil-telefono").value = perfilActual.telefono || "";
         document.getElementById("perfil-promocion").value = perfilActual.promocion || "";
         document.getElementById("perfil-instrumento").value = instrumentoFinal;
         document.getElementById("perfil-nacimiento").value = perfilActual.fecha_nacimiento || "";
@@ -2610,6 +2777,7 @@
           document.getElementById("btn-subtab-publicar").classList.add("hidden");
           document.getElementById("btn-subtab-usuarios").classList.add("hidden");
           document.getElementById("btn-subtab-solicitudes").classList.add("hidden");
+          panelEditarUsrAdmin.classList.add("hidden");
         }
       }
 
@@ -2681,15 +2849,19 @@
       limpiarAlerta(alertaPriv);
       if (!perfilActual || !perfilActual.id) return;
 
+      const nombre_completo = document.getElementById("perfil-nombre").value.trim() || perfilActual.nombre_completo;
+      const telefono = document.getElementById("perfil-telefono").value.trim() || null;
       const promocion = document.getElementById("perfil-promocion").value.trim() || null;
       const instrumento = document.getElementById("perfil-instrumento").value.trim() || null;
       const fecha_nacimiento = document.getElementById("perfil-nacimiento").value || null;
       const telefono_visible = document.getElementById("perfil-tel-visible").checked;
       const correo_visible = document.getElementById("perfil-correo-visible").checked;
 
-      guardarDatosLocalesCarnet(perfilActual.id, Object.assign({}, obtenerDatosLocalesCarnet(perfilActual.id), { promocion: promocion, instrumento: instrumento }));
+      guardarDatosLocalesCarnet(perfilActual.id, Object.assign({}, obtenerDatosLocalesCarnet(perfilActual.id), { nombre: nombre_completo, promocion: promocion, instrumento: instrumento }));
 
       const res = await sb.from("socios").update({
+        nombre_completo: nombre_completo,
+        telefono: telefono,
         promocion: promocion,
         instrumento: instrumento,
         fecha_nacimiento: fecha_nacimiento,
@@ -2702,7 +2874,7 @@
         return;
       }
       perfilActual = res.data;
-      mostrarAlerta(alertaPriv, "ok", "Perfil actualizado.");
+      mostrarAlerta(alertaPriv, "ok", "Tus datos de perfil fueron actualizados.");
       await sincronizarEstadoAuth();
     });
 
