@@ -1194,7 +1194,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const SUPABASE_URL = "https://dgbymvlaaqvjnlzgiosk.supabase.co";
-	const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EFwdL_Je9yrQWgsgI7OVtQ_s8Xj9oD5";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EFwdL_Je9yrQWgsgI7OVtQ_s8Xj9oD5";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
@@ -1394,4 +1394,235 @@
       const filtrados = !q
         ? sociosCache
         : sociosCache.filter((s) =>
-            (s.nombre_completo || "").toLowerCase().
+            (s.nombre_completo || "").toLowerCase().includes(q) ||
+            String(s.promocion || "").toLowerCase().includes(q)
+          );
+
+      if (!filtrados.length) {
+        listaDirectorio.textContent = "No hay socios que coincidan con la búsqueda.";
+        return;
+      }
+
+      listaDirectorio.innerHTML = filtrados.map((s) => `
+        <div class="item-card">
+          <div class="item-top">
+            <strong>${s.nombre_completo}</strong>
+            <span class="rol-badge ${s.rol === "admin" ? "admin" : ""}">${s.rol} · Prom. ${s.promocion || "N/D"}</span>
+          </div>
+          <div class="muted">
+            ${s.telefono ? `Tel: ${s.telefono}` : "Tel: privado"} ·
+            ${s.correo ? `Correo: ${s.correo}` : "Correo: privado"}
+            ${s.fecha_nacimiento ? ` · Cumpleaños: ${s.fecha_nacimiento}` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function renderDirectorio() {
+      const res = await cargarDirectorioSocios();
+      if (!res.ok) {
+        listaDirectorio.textContent = `No se pudo cargar el directorio: ${res.error}`;
+        return;
+      }
+      sociosCache = res.socios;
+      renderCumpleanosSocios(sociosCache);
+      pintarListaDirectorio(buscarSocioInput.value);
+    }
+
+    buscarSocioInput.addEventListener("input", () => {
+      pintarListaDirectorio(buscarSocioInput.value);
+    });
+
+    async function renderSolicitudesAdmin() {
+      const res = await listarSolicitudesPendientes();
+      if (!res.ok) {
+        listaSolicitudes.textContent = `No se pudieron cargar solicitudes: ${res.error}`;
+        return;
+      }
+      contadorPendientes.textContent = `${res.solicitudes.length} pendiente${res.solicitudes.length === 1 ? "" : "s"}`;
+      if (!res.solicitudes.length) {
+        listaSolicitudes.textContent = "No hay solicitudes pendientes por revisar.";
+        return;
+      }
+      listaSolicitudes.innerHTML = res.solicitudes.map((sol) => `
+        <div class="item-card" data-id="${sol.id}">
+          <div class="item-top">
+            <strong>${sol.nombre_completo}</strong>
+            <span class="rol-badge">Prom. ${sol.promocion || "N/D"}</span>
+          </div>
+          <div class="muted">Tel: ${sol.telefono || "N/D"} · Correo: ${sol.correo || "N/D"}</div>
+          ${sol.mensaje ? `<p style="margin:0.45rem 0 0.65rem;font-size:0.88rem;">${sol.mensaje}</p>` : "<div style='height:0.5rem;'></div>"}
+          <button type="button" class="btn btn-approve btn-aprobar-sol" data-sol='${encodeURIComponent(JSON.stringify(sol))}'>
+            Aprobar como socio
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".btn-aprobar-sol").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const alertaAdmin = document.getElementById("alerta-admin");
+          limpiarAlerta(alertaAdmin);
+          const sol = JSON.parse(decodeURIComponent(btn.dataset.sol));
+          btn.disabled = true;
+          const r = await aprobarSolicitudComoSocio(sol);
+          if (!r.ok) {
+            btn.disabled = false;
+            mostrarAlerta(alertaAdmin, "err", `Error al aprobar: ${r.error}`);
+            return;
+          }
+          mostrarAlerta(alertaAdmin, "ok", `Solicitud de ${sol.nombre_completo} aprobada.`);
+          await Promise.all([renderSolicitudesAdmin(), renderDirectorio()]);
+        });
+      });
+    }
+
+    async function sincronizarEstadoAuth() {
+      const { data: { session } } = await sb.auth.getSession();
+
+      if (!session?.user) {
+        perfilActual = null;
+        estadoSesion.innerHTML = `<span class="dot-live"></span><span>Invitado</span>`;
+        loginFormBox.classList.remove("hidden");
+        sesionActivaBox.classList.add("hidden");
+        espacioPrivado.classList.add("hidden");
+        panelAdmin.classList.add("hidden");
+        workspaceGrid.classList.remove("has-admin");
+        navBtnPrivado.classList.add("hidden");
+        navBtnAdmin.classList.add("hidden");
+        cumpleSociosHoy.textContent = "Inicia sesión para consultar fechas de cumpleaños registradas en el directorio de socios activos.";
+        return;
+      }
+
+      const { data: perfil } = await sb
+        .from("socios")
+        .select("*")
+        .eq("user_id", session.user.id)
+        .single();
+
+      perfilActual = perfil || null;
+      loginFormBox.classList.add("hidden");
+      sesionActivaBox.classList.remove("hidden");
+      espacioPrivado.classList.remove("hidden");
+      navBtnPrivado.classList.remove("hidden");
+
+      if (perfilActual) {
+        estadoSesion.innerHTML = `<span class="dot-live"></span><span>${perfilActual.nombre_completo}</span>`;
+        badgeRolEspacio.textContent = perfilActual.rol === "admin" ? "Administrador" : "Socio activo";
+        infoUsuarioActivo.innerHTML = `Sesión iniciada como <strong>${perfilActual.nombre_completo}</strong> (${perfilActual.correo || session.user.email}) · Rol: <strong>${perfilActual.rol}</strong>.`;
+
+        document.getElementById("perfil-promocion").value = perfilActual.promocion || "";
+        document.getElementById("perfil-nacimiento").value = perfilActual.fecha_nacimiento || "";
+        document.getElementById("perfil-tel-visible").checked = Boolean(perfilActual.telefono_visible);
+        document.getElementById("perfil-correo-visible").checked = Boolean(perfilActual.correo_visible);
+
+        if (perfilActual.rol === "admin" && perfilActual.estado === "activo") {
+          panelAdmin.classList.remove("hidden");
+          workspaceGrid.classList.add("has-admin");
+          navBtnAdmin.classList.remove("hidden");
+          await renderSolicitudesAdmin();
+        } else {
+          panelAdmin.classList.add("hidden");
+          workspaceGrid.classList.remove("has-admin");
+          navBtnAdmin.classList.add("hidden");
+        }
+      } else {
+        estadoSesion.innerHTML = `<span class="dot-live"></span><span>${session.user.email}</span>`;
+        badgeRolEspacio.textContent = "Sin perfil";
+        infoUsuarioActivo.textContent = `Sesión iniciada como ${session.user.email}, sin registro vinculado en 'socios'.`;
+        panelAdmin.classList.add("hidden");
+        workspaceGrid.classList.remove("has-admin");
+        navBtnAdmin.classList.add("hidden");
+      }
+
+      await renderDirectorio();
+    }
+
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertaLogin = document.getElementById("alerta-login");
+      limpiarAlerta(alertaLogin);
+
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+
+      const res = await iniciarSesion(email, password);
+      if (!res.ok) {
+        mostrarAlerta(alertaLogin, "err", res.error);
+        return;
+      }
+
+      mostrarAlerta(alertaLogin, "ok", `Bienvenido, ${res.perfil.nombre_completo}.`);
+      await sincronizarEstadoAuth();
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await cerrarSesion();
+      limpiarAlerta(document.getElementById("alerta-login"));
+      await sincronizarEstadoAuth();
+    });
+
+    document.getElementById("btn-refrescar-datos").addEventListener("click", async () => {
+      await sincronizarEstadoAuth();
+    });
+
+    document.getElementById("form-solicitud").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertaSol = document.getElementById("alerta-solicitud");
+      limpiarAlerta(alertaSol);
+
+      const payload = {
+        nombre_completo: document.getElementById("sol-nombre").value,
+        promocion: document.getElementById("sol-promocion").value,
+        telefono: document.getElementById("sol-telefono").value,
+        correo: document.getElementById("sol-correo").value,
+        mensaje: document.getElementById("sol-mensaje").value
+      };
+
+      const res = await enviarSolicitudIngreso(payload);
+      if (!res.ok) {
+        mostrarAlerta(alertaSol, "err", `No se pudo enviar: ${res.error}`);
+        return;
+      }
+
+      e.target.reset();
+      mostrarAlerta(alertaSol, "ok", "Solicitud enviada correctamente.");
+      if (perfilActual?.rol === "admin") {
+        await renderSolicitudesAdmin();
+      }
+    });
+
+    document.getElementById("form-privacidad").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertaPriv = document.getElementById("alerta-privacidad");
+      limpiarAlerta(alertaPriv);
+
+      if (!perfilActual?.id) {
+        mostrarAlerta(alertaPriv, "err", "No hay perfil de socio vinculado para actualizar.");
+        return;
+      }
+
+      const res = await actualizarPrivacidadSocio(perfilActual.id, {
+        promocion: document.getElementById("perfil-promocion").value.trim() || null,
+        fecha_nacimiento: document.getElementById("perfil-nacimiento").value || null,
+        telefono_visible: document.getElementById("perfil-tel-visible").checked,
+        correo_visible: document.getElementById("perfil-correo-visible").checked
+      });
+
+      if (!res.ok) {
+        mostrarAlerta(alertaPriv, "err", `Error al guardar: ${res.error}`);
+        return;
+      }
+
+      perfilActual = res.data;
+      mostrarAlerta(alertaPriv, "ok", "Perfil y privacidad actualizados.");
+      await renderDirectorio();
+    });
+
+    sb.auth.onAuthStateChange(() => {
+      sincronizarEstadoAuth();
+    });
+
+    sincronizarEstadoAuth();
+  </script>
+</body>
+</html>
