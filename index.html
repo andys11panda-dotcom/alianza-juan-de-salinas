@@ -3,1719 +3,1114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alianza Prócer Juan de Salinas | Portal de Egresados - Sangolquí</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          },
-          colors: {
-            navy: {
-              50: '#f0f4f9',
-              100: '#d9e3f0',
-              200: '#b8cae3',
-              700: '#1e3a5f',
-              800: '#152a45',
-              900: '#0d1b2e',
-            },
-            gold: {
-              50: '#fdf9ee',
-              100: '#f9efd2',
-              400: '#e0b145',
-              500: '#c9972c',
-              600: '#a8781d',
-            },
-            cream: '#faf8f5'
-          }
-        }
-      }
-    }
-  </script>
-  <!-- Estilos embebidos de respaldo para renderizado fiel en cualquier visor o navegador móvil -->
+  <title>Alianza Prócer Juan de Salinas — Banda de Guerra y Bastoneras</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-alianza.jpg" />
   <style>
     :root {
-      --navy-900: #0d1b2e;
-      --navy-800: #152a45;
-      --navy-700: #1e3a5f;
-      --gold-500: #c9972c;
-      --gold-400: #e0b145;
-      --gold-100: #f9efd2;
-      --cream: #faf8f5;
-      --slate-900: #0f172a;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-200: #e2e8f0;
-      --white: #ffffff;
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --navy: #0b1f3a;
+      --navy-2: #15345e;
+      --crimson: #8f1d24;
+      --gold: #c59b27;
+      --text: #182230;
+      --muted: #556275;
+      --border: #d7e0ec;
+      --success-bg: #e6f6ec;
+      --success-text: #136835;
+      --error-bg: #fdebec;
+      --error-text: #991b1b;
+      --radius: 14px;
     }
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-    html {
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--cream);
-      color: #1e293b;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.5;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, .font-serif {
-      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-    }
-    button, input, select, textarea {
-      font-family: inherit;
-    }
-    .tab-active {
-      background-color: #c9972c !important;
-      color: #0d1b2e !important;
-      font-weight: 700 !important;
-    }
-    .fade-in {
-      animation: fadeIn 0.25s ease-in-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Barra superior en una sola fila con desplazamiento horizontal limpio en pantallas estrechas */
-    .top-nav-strip {
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 65%, #241322 100%);
+      color: #fff;
+      padding: 1.15rem 1rem;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 4px 18px rgba(11, 31, 58, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-box {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background-color: #152a45;
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid #1e3a5f;
-      overflow-x: auto;
-      white-space: nowrap;
-      max-width: 100%;
+      gap: 0.9rem;
     }
-    .top-nav-strip button {
+
+    .brand-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: var(--navy);
       flex-shrink: 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 0.18rem 0 0;
+      font-size: 0.85rem;
+      color: #e5edf8;
+    }
+
+    .badge-session {
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
-    /* Cuadrículas tipo laptop en dos columnas incluso en celular */
-    .laptop-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+    main {
+      max-width: 1120px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
     }
-    @media (max-width: 520px) {
-      .laptop-grid-2 {
-        gap: 10px;
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 840px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    /* Modo Laptop (1140px) escalado proporcionalmente para ver la composición completa en móvil */
-    body.laptop-mode-active {
-      background-color: #0f172a;
-      overflow-x: auto;
-    }
-    body.laptop-mode-active #laptopViewportStage {
-      width: 1140px;
-      min-width: 1140px;
-      margin: 0 auto;
-      background-color: #faf8f5;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-      transform-origin: top left;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: 0 3px 12px rgba(11, 31, 58, 0.05);
     }
 
-    /* Marco simulador de celular 390px opcional en escritorio */
-    body.mobile-sim-active {
-      background-color: #0f172a;
-      background-image: radial-gradient(#1e293b 1px, transparent 1px);
-      background-size: 24px 24px;
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
     }
-    body.mobile-sim-active #deviceShell {
-      width: 390px;
-      max-width: 100%;
-      height: 812px;
-      max-height: calc(100vh - 3rem);
-      margin: 1.5rem auto;
-      border-radius: 42px;
-      border: 10px solid #1e293b;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65), 0 0 0 2px #334155;
-      overflow-y: auto;
-      overflow-x: hidden;
-      position: relative;
-      background-color: #faf8f5;
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--navy);
     }
-    body.mobile-sim-active #deviceShell::-webkit-scrollbar {
-      width: 4px;
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: #fdf4dc;
+      color: #7c5808;
+      border: 1px solid #ebd082;
     }
-    body.mobile-sim-active #deviceShell::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.4);
-      border-radius: 9999px;
+
+    .card h3 {
+      margin: 1.1rem 0 0.55rem;
+      font-size: 0.96rem;
+      color: var(--navy);
     }
-    .no-scrollbar::-webkit-scrollbar {
+
+    /* Avisos y Ruta */
+    .avisos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 760px) {
+      .avisos-grid {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    .poster-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f9fbfe;
+    }
+
+    .poster-card img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .poster-body {
+      padding: 0.9rem 1rem;
+    }
+
+    .poster-title {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .ruta-box {
+      background: #f7f9fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .ruta-box img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .ruta-lista {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .ruta-lista li { margin-bottom: 0.25rem; }
+
+    /* Galería */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 680px) {
+      .galeria-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .galeria-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .foto-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .foto-item img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .foto-caption {
+      padding: 0.55rem 0.65rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .foto-caption strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.84rem;
+    }
+
+    /* Cumpleaños */
+    .cumple-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (min-width: 720px) {
+      .cumple-grid {
+        grid-template-columns: 280px 1fr;
+      }
+    }
+
+    .cumple-card-img {
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      cursor: zoom-in;
+    }
+
+    .cumple-banner {
+      background: linear-gradient(135deg, #fffdf6 0%, #f5f8fd 100%);
+      border: 1px solid #e6cf8b;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    /* Formularios */
+    .field { margin-bottom: 0.85rem; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    button {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.62rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--navy-2); }
+
+    button.secondary {
+      background: #e9eff7;
+      color: var(--navy);
+    }
+
+    button.secondary:hover { background: #d9e3f0; }
+
+    button.approve {
+      background: #157347;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    button.approve:hover { background: #115c38; }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .alert {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .alert.ok {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .alert.err {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .hidden { display: none !important; }
+
+    .checkbox-row {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin: 0.5rem 0 0.9rem;
+    }
+
+    .checkbox-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .checkbox-row input[type="checkbox"] { width: auto; }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-bottom: 0.65rem;
+      background: #fafbfd;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .grid-2-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 15, 26, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 999;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-content {
+      max-width: 920px;
+      width: 100%;
+      background: #101d30;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 0.85rem;
+      color: #fff;
+      text-align: center;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lightbox-footer {
+      margin-top: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-gold-400 selection:text-navy-900">
-
-  <!-- Barra superior de utilidad: Modo Laptop (1140px) disponible en móvil y escritorio -->
-  <div id="utilityTopBanner" class="bg-slate-900 text-slate-200 border-b border-slate-800 px-3 sm:px-6 py-2 flex items-center justify-between gap-2 text-xs z-50">
-    <div class="flex items-center gap-2 min-w-0">
-      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-      <span class="truncate">Alianza Prócer Juan de Salinas • Sangolquí, Ecuador (hasta 150 socios)</span>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-box">
+        <img
+          src="assets/logo-alianza.jpg"
+          alt="Logo Alianza Prócer Juan de Salinas"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <h1>Alianza Prócer Juan de Salinas</h1>
+          <p>Banda de Guerra y Bastoneras · Ex Integrantes · Disciplina, Lealtad, Unión y Tradición</p>
+        </div>
+      </div>
+      <div id="estado-sesion" class="badge-session">Sesión: Invitado</div>
     </div>
-    <div class="flex items-center gap-2 shrink-0">
-      <button type="button" onclick="toggleLaptopMode()" id="btnToggleLaptop" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold transition-all flex items-center gap-1.5 shadow whitespace-nowrap">
-        💻 Modo Laptop (1140px)
-      </button>
-      <button type="button" onclick="toggleMobileSimulator()" id="btnToggleSim" class="hidden lg:flex min-h-[36px] px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white border border-slate-700 font-semibold transition-all items-center gap-1.5 whitespace-nowrap">
-        📱 Marco Celular (390px)
-      </button>
-    </div>
-  </div>
+  </header>
 
-  <!-- Contenedor principal del dispositivo -->
-  <div id="deviceShell" class="flex-grow flex flex-col min-h-screen">
-    <div id="laptopViewportStage" class="flex-grow flex flex-col min-h-screen w-full">
+  <main>
+    <!-- AVISOS DE PRESENTACIONES Y RUTA -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Avisos y presentaciones</h2>
+        <span class="pill">Agenda &amp; Recorrido</span>
+      </div>
 
-    <!-- Notch superior cuando está activo el simulador 390px -->
-    <div id="phoneNotch" class="hidden bg-navy-900 text-white px-6 pt-2 pb-1 text-[11px] font-semibold flex items-center justify-between select-none">
-      <span>9:41</span>
-      <div class="w-24 h-4 bg-black rounded-full"></div>
-      <span>5G • 100%</span>
-    </div>
-
-    <!-- Barra superior de navegación y rol en una sola fila limpia -->
-    <header class="bg-navy-900 text-white border-b border-navy-700 sticky top-0 z-40 shadow-md">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-        <div class="flex items-center gap-2.5 shrink-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-900 font-serif font-bold text-base sm:text-lg shadow shrink-0">
-            JS
+      <div class="avisos-grid">
+        <article class="poster-card">
+          <img
+            src="assets/afiche-quito-luz.jpg"
+            alt="Desfile Quito, Luz Americana"
+            data-caption="Desfile Quito, Luz Americana — Centro Histórico · 12/12/2026 · 16h00"
+          />
+          <div class="poster-body">
+            <h3 class="poster-title">Desfile Quito, Luz Americana</h3>
+            <div class="meta-line">Centro Histórico · Fecha: 12/12/2026 · Hora: 16h00</div>
+            <p class="muted" style="margin:0 0 0.75rem;">
+              Presentación junto a Frente Cultural Quito Libertario llevando el orgullo y la tradición de la Alianza.
+            </p>
+            <img
+              src="assets/afiche-ruminal.jpg"
+              alt="Orgullo salinense desde Rumiñahui a Quito"
+              style="max-height:210px;border-radius:8px;margin-top:0.25rem;"
+              data-caption="Alianza Prócer Juan de Salinas — Desde Rumiñahui a Quito"
+            />
           </div>
+        </article>
+
+        <aside class="ruta-box">
           <div>
-            <span class="font-serif font-bold text-sm sm:text-base tracking-wide text-white block leading-tight whitespace-nowrap">
-              Alianza Prócer Juan de Salinas
-            </span>
-            <span id="activeRoleSubtitle" class="text-[10px] sm:text-[11px] text-gold-400 uppercase tracking-wider font-semibold block leading-tight whitespace-nowrap">
-              Vista: Pública • Sangolquí
-            </span>
+            <h3 style="margin-top:0;">Ruta del desfile</h3>
+            <ul class="ruta-lista">
+              <li><strong>Concentración y salida:</strong> Exteriores de la Plaza Belmonte.</li>
+              <li><strong>Recorrido:</strong> Vicente León, Oriente, Vargas, Manabí, Venezuela, Sucre y García Moreno (Morales).</li>
+              <li><strong>Llegada:</strong> Plaza 24 de Mayo.</li>
+            </ul>
           </div>
-        </div>
-
-        <!-- Selector de vistas en una sola fila horizontal -->
-        <div class="top-nav-strip shrink-0">
-          <button type="button" onclick="switchRole('public')" id="role-btn-public" class="role-btn px-3 py-2 rounded-lg text-xs font-medium transition-all tab-active">
-            🌐 Pública
-          </button>
-          <button type="button" onclick="switchRole('member')" id="role-btn-member" class="role-btn px-3 py-2 rounded-lg text-xs font-medium text-slate-200 hover:text-white transition-all">
-            🎓 Soy Socio
-          </button>
-          <button type="button" onclick="switchRole('admin')" id="role-btn-admin" class="role-btn px-3 py-2 rounded-lg text-xs font-medium text-slate-200 hover:text-white transition-all relative">
-            🛡️ Admin
-            <span id="pendingBadgeNav" class="ml-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-navy-900 bg-gold-400 rounded-full">2</span>
-          </button>
-          <button type="button" onclick="switchRole('schema')" id="role-btn-schema" class="role-btn px-3 py-2 rounded-lg text-xs font-medium text-slate-200 hover:text-white transition-all">
-            📐 Tablas
-          </button>
-        </div>
-
-        <!-- Botón rápido a Estructura & Datos -->
-        <button type="button" onclick="switchRole('schema')" class="min-h-[38px] px-3 py-2 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/30 transition-all shrink-0 flex items-center gap-1.5 whitespace-nowrap" title="Ver arquitectura de tablas y pantallas">
-          <span>📐</span>
-          <span>Estructura & Datos</span>
-        </button>
+          <img
+            src="assets/ruta-desfile.jpg"
+            alt="Mapa de ruta del desfile"
+            data-caption="Ruta del Desfile: Salida Plaza Belmonte — Llegada Plaza 24 de Mayo"
+          />
+        </aside>
       </div>
-    </header>
+    </section>
 
-    <!-- Notificaciones flotantes (Toast) -->
-    <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4"></div>
-
-    <!-- CONTENEDOR PRINCIPAL DINÁMICO -->
-    <main id="appContainer" class="flex-grow pb-6"></main>
-
-    <!-- Pie de página institucional -->
-    <footer class="bg-navy-900 text-slate-300 border-t border-navy-800 mt-10 pb-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 laptop-grid-2 gap-6">
-        <div>
-          <div class="flex items-center gap-2.5 mb-2.5">
-            <div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center text-navy-900 font-serif font-bold">JS</div>
-            <span class="font-serif font-bold text-white text-base">Alianza Prócer Juan de Salinas</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Agrupación de egresados de Sangolquí, Cantón Rumiñahui, Ecuador. Cultura, memoria salinista y reencuentro entre promociones.
+    <!-- FELICITACIONES DE CUMPLEAÑOS -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Felicitaciones de cumpleaños</h2>
+        <span class="pill">Familia Alianza</span>
+      </div>
+      <div class="cumple-grid">
+        <img
+          src="assets/cumple-andy.jpg"
+          alt="Feliz Cumpleaños Andy Muñoz"
+          class="cumple-card-img"
+          data-caption="¡Feliz Cumpleaños! Andy Muñoz — De parte de la familia de Alianza"
+        />
+        <div class="cumple-banner">
+          <h3 style="margin-top:0;">¡Feliz Cumpleaños, Andy Muñoz!</h3>
+          <p style="margin:0 0 0.6rem;">
+            De parte de toda la familia de <strong>Alianza Prócer Juan de Salinas</strong>, te enviamos un saludo fraterno y nuestros mejores deseos en tu día.
           </p>
-        </div>
-        <div>
-          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-2.5">Identidad, Alcance y Plan Gratuito</h4>
-          <ul class="space-y-1.5 text-xs text-slate-400">
-            <li>📍 Sangolquí, Cantón Rumiñahui, Ecuador • Fundación: 14 de Agosto de 2016</li>
-            <li>👥 Meta inicial: Hasta 150 socios activos</li>
-            <li>☁️ Despliegue gratuito: Vercel / GitHub Pages + Supabase Free Tier</li>
-          </ul>
-          <button type="button" onclick="switchRole('schema')" class="mt-3 min-h-[38px] px-3.5 py-1.5 rounded-lg bg-navy-800 text-xs font-semibold text-gold-400 hover:text-gold-300 border border-gold-500/20">
-            Explorar tablas y pantallas →
-          </button>
+          <div id="cumpleanos-socios-hoy" class="muted">
+            Inicia sesión para consultar fechas de cumpleaños registradas en el directorio de socios.
+          </div>
         </div>
       </div>
-      <div class="border-t border-navy-800 py-3.5 text-center text-[11px] text-slate-500 px-4">
-        © 2026 Alianza Prócer Juan de Salinas • Sangolquí, Pichincha, Ecuador.
-      </div>
-    </footer>
+    </section>
 
+    <!-- GALERÍA DE LA PRESENTACIÓN -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Galería de presentaciones</h2>
+        <span class="pill">Banda de Guerra &amp; Bastoneras</span>
+      </div>
+      <div class="galeria-grid">
+        <figure class="foto-item" style="margin:0;">
+          <img src="assets/desfile-1.jpg" alt="Bastoneras en desfile por el Centro Histórico" data-caption="Bastoneras de la Alianza en recorrido por el Centro Histórico" />
+          <figcaption class="foto-caption"><strong>Bastoneras en marcha</strong>Recorrido en calles del Centro Histórico</figcaption>
+        </figure>
+        <figure class="foto-item" style="margin:0;">
+          <img src="assets/desfile-2.jpg" alt="Pancarta oficial Alianza Prócer Juan de Salinas" data-caption="Pancarta institucional — Banda de Guerra y Bastoneras" />
+          <figcaption class="foto-caption"><strong>Pancarta institucional</strong>Ex integrantes · Disciplina, lealtad, unión y tradición</figcaption>
+        </figure>
+        <figure class="foto-item" style="margin:0;">
+          <img src="assets/desfile-3.jpg" alt="Formación de bastoneras y pompones" data-caption="Formación de bastoneras durante el desfile" />
+          <figcaption class="foto-caption"><strong>Coordinación y gala</strong>Presentación de bastoneras</figcaption>
+        </figure>
+        <figure class="foto-item" style="margin:0;">
+          <img src="assets/desfile-4.jpg" alt="Integrantes de la Banda de Guerra" data-caption="Integrantes de la Banda de Guerra en el desfile" />
+          <figcaption class="foto-caption"><strong>Banda de Guerra</strong>Compromiso y presencia institucional</figcaption>
+        </figure>
+        <figure class="foto-item" style="margin:0;">
+          <img src="assets/desfile-5.jpg" alt="Retrato grupal nocturno de integrantes" data-caption="Integrantes de la Banda de Guerra y Bastoneras en formación nocturna" />
+          <figcaption class="foto-caption"><strong>Formación nocturna</strong>Retrato grupal de integrantes</figcaption>
+        </figure>
+        <figure class="foto-item" style="margin:0;">
+          <img src="assets/desfile-6.jpg" alt="Encabezado con morrión y percusión" data-caption="Bastón mayor y percusión avanzando por la calle" />
+          <figcaption class="foto-caption"><strong>Avance en desfile</strong>Bastón mayor y percusión</figcaption>
+        </figure>
+        <figure class="foto-item" style="margin:0;">
+          <img src="assets/desfile-7.jpg" alt="Desfile frente al Centro Histórico" data-caption="Avance por el Centro Histórico con gran asistencia del público" />
+          <figcaption class="foto-caption"><strong>Centro Histórico</strong>Acompañamiento del público en la ruta</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- INICIO DE SESIÓN Y SOLICITUD DE INGRESO -->
+    <div class="grid-2">
+      <section class="card" id="card-login">
+        <div class="section-head">
+          <h2>Iniciar sesión</h2>
+        </div>
+        <p class="muted">Acceso para socios y administración con tu correo registrado en Supabase.</p>
+
+        <div id="login-form-box">
+          <form id="form-login">
+            <div class="field">
+              <label for="login-email">Correo electrónico</label>
+              <input type="email" id="login-email" required placeholder="admin@ejemplo.com" />
+            </div>
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <input type="password" id="login-password" required placeholder="••••••••" />
+            </div>
+            <button type="submit">Ingresar</button>
+          </form>
+        </div>
+
+        <div id="sesion-activa-box" class="hidden">
+          <p id="info-usuario-activo"></p>
+          <div class="row-actions">
+            <button type="button" id="btn-refrescar-datos" class="secondary">Actualizar datos</button>
+            <button type="button" id="btn-logout" class="secondary">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <div id="alerta-login" class="alert"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Solicitar ingreso / contacto</h2>
+        </div>
+        <p class="muted">¿Fuiste integrante o deseas sumarte a la Alianza? Envía tus datos.</p>
+        <form id="form-solicitud">
+          <div class="field">
+            <label for="sol-nombre">Nombre completo *</label>
+            <input type="text" id="sol-nombre" required placeholder="Nombre y apellido" />
+          </div>
+          <div class="grid-2-inner">
+            <div class="field">
+              <label for="sol-promocion">Promoción</label>
+              <input type="text" id="sol-promocion" placeholder="Ej. 2012" />
+            </div>
+            <div class="field">
+              <label for="sol-telefono">Teléfono</label>
+              <input type="tel" id="sol-telefono" placeholder="099..." />
+            </div>
+          </div>
+          <div class="field">
+            <label for="sol-correo">Correo electrónico</label>
+            <input type="email" id="sol-correo" placeholder="correo@ejemplo.com" />
+          </div>
+          <div class="field">
+            <label for="sol-mensaje">Mensaje</label>
+            <textarea id="sol-mensaje" placeholder="Cuéntanos tu promoción, instrumento o bastonera"></textarea>
+          </div>
+          <button type="submit">Enviar solicitud</button>
+        </form>
+        <div id="alerta-solicitud" class="alert"></div>
+      </section>
+    </div>
+
+    <!-- PANEL DE SOCIO AUTENTICADO -->
+    <section class="card hidden" id="panel-socio">
+      <div class="section-head">
+        <h2>Mi perfil y directorio de socios</h2>
+      </div>
+
+      <form id="form-privacidad">
+        <h3>Actualizar mis datos y privacidad</h3>
+        <div class="grid-2-inner">
+          <div class="field">
+            <label for="perfil-promocion">Promoción</label>
+            <input type="text" id="perfil-promocion" />
+          </div>
+          <div class="field">
+            <label for="perfil-nacimiento">Fecha de nacimiento</label>
+            <input type="date" id="perfil-nacimiento" />
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <label>
+            <input type="checkbox" id="perfil-tel-visible" />
+            Mostrar mi teléfono en el directorio
+          </label>
+          <label>
+            <input type="checkbox" id="perfil-correo-visible" />
+            Mostrar mi correo en el directorio
+          </label>
+        </div>
+        <button type="submit">Guardar cambios</button>
+      </form>
+      <div id="alerta-privacidad" class="alert"></div>
+
+      <h3>Directorio de socios activos</h3>
+      <div id="lista-directorio" class="muted">Cargando directorio...</div>
+    </section>
+
+    <!-- PANEL DE ADMINISTRADOR -->
+    <section class="card hidden" id="panel-admin">
+      <div class="section-head">
+        <h2>Administración — Solicitudes pendientes</h2>
+      </div>
+      <div id="lista-solicitudes" class="muted">Cargando solicitudes...</div>
+      <div id="alerta-admin" class="alert"></div>
+    </section>
+  </main>
+
+  <!-- VISOR AMPLIADO -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-footer">
+        <span id="lightbox-caption"></span>
+        <button type="button" id="btn-cerrar-lightbox" class="secondary">Cerrar</button>
+      </div>
     </div>
   </div>
+
+  <!-- SDK oficial de Supabase vía CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
-    // =========================================================================
-    // MODO LAPTOP (1140PX), SIMULADOR CELULAR 390PX Y UTILIDADES DE INTERFAZ
-    // =========================================================================
-    function applyLaptopScale() {
-      const stage = document.getElementById('laptopViewportStage');
-      if (!stage) return;
-      if (!state.laptopModeActive) {
-        stage.style.transform = '';
-        stage.style.marginBottom = '';
-        return;
-      }
-      const viewportW = Math.max(320, document.documentElement.clientWidth || window.innerWidth);
-      const scale = viewportW < 1140 ? viewportW / 1140 : 1;
-      stage.style.transform = `scale(${scale})`;
-      const rect = stage.getBoundingClientRect();
-      const unscaledHeight = stage.scrollHeight || 1200;
-      const scaledHeight = unscaledHeight * scale;
-      stage.style.marginBottom = `${Math.round(scaledHeight - unscaledHeight)}px`;
+    const SUPABASE_URL = "https://dgbymvlaaqvjnlzgiosk.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EFwdL_Je9yrQWgsgI7OVtQ_s8Xj9oD5";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    let perfilActual = null;
+
+    function mostrarAlerta(el, tipo, mensaje) {
+      el.className = `alert ${tipo}`;
+      el.textContent = mensaje;
     }
 
-    function toggleLaptopMode() {
-      state.laptopModeActive = !state.laptopModeActive;
-      if (state.laptopModeActive && state.mobileSimActive) {
-        state.mobileSimActive = false;
-        document.body.classList.remove('mobile-sim-active');
-        const notch = document.getElementById('phoneNotch');
-        if (notch) notch.classList.add('hidden');
-      }
-      const btn = document.getElementById('btnToggleLaptop');
-      if (state.laptopModeActive) {
-        document.body.classList.add('laptop-mode-active');
-        if (btn) btn.innerHTML = '📱 Vista Adaptable Móvil';
-        showToast('💻 Modo Laptop (1140px) activado: composición de escritorio en pantalla.');
-      } else {
-        document.body.classList.remove('laptop-mode-active');
-        if (btn) btn.innerHTML = '💻 Modo Laptop (1140px)';
-        showToast('Vista adaptable restaurada.');
-      }
-      applyLaptopScale();
+    function limpiarAlerta(el) {
+      el.className = "alert";
+      el.textContent = "";
     }
 
-    function toggleMobileSimulator() {
-      state.mobileSimActive = !state.mobileSimActive;
-      if (state.mobileSimActive && state.laptopModeActive) {
-        state.laptopModeActive = false;
-        document.body.classList.remove('laptop-mode-active');
-        const lBtn = document.getElementById('btnToggleLaptop');
-        if (lBtn) lBtn.innerHTML = '💻 Modo Laptop (1140px)';
-        applyLaptopScale();
-      }
-      const body = document.body;
-      const notch = document.getElementById('phoneNotch');
-      const btn = document.getElementById('btnToggleSim');
+    // Visor ampliado de imágenes
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
 
-      if (state.mobileSimActive) {
-        body.classList.add('mobile-sim-active');
-        if (notch) notch.classList.remove('hidden');
-        if (btn) btn.innerHTML = '🖥️ Volver a Pantalla Completa';
-        showToast('📱 Marco de celular (390px) activado.');
-      } else {
-        body.classList.remove('mobile-sim-active');
-        if (notch) notch.classList.add('hidden');
-        if (btn) btn.innerHTML = '📱 Marco Celular (390px)';
-      }
-      renderApp();
-    }
-
-    window.addEventListener('resize', applyLaptopScale);
-
-    // =========================================================================
-    const currentMonthIndex = new Date().getMonth();
-    const monthNames = [
-      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
-    ];
-    const currentMonthName = monthNames[currentMonthIndex];
-
-    const state = {
-      currentRole: 'public', // 'public' | 'member' | 'admin' | 'schema'
-      mobileSimActive: false,
-      galleryFilter: 'Todas',
-      directorySearch: '',
-      directoryPromoFilter: 'Todas',
-      activeMemberId: 'soc-1', // Carlos Cevallos por defecto; puede cambiarse a Valeria Paredes o Andrés Noboa
-      socios: [
-        {
-          id: 'soc-1',
-          nombre: 'Carlos Cevallos',
-          promocion: 2005,
-          cumpleDia: 14,
-          cumpleMes: currentMonthIndex,
-          telefono: '099 842 3190',
-          email: 'carlos.cevallos@alianzasalinas.ec',
-          ciudad: 'Sangolquí, Rumiñahui',
-          ocupacion: 'Coordinador Cultural y Gestión de Proyectos',
-          bio: 'Egresado promoción 2005. Apoyo en la coordinación de presentaciones musicales y enlace entre promociones del Valle.',
-          mostrarTelefono: true,
-          mostrarCorreo: true,
-          recordatoriosCumple: true,
-          rol: 'socio',
-          estado: 'activo'
-        },
-        {
-          id: 'soc-2',
-          nombre: 'Valeria Paredes',
-          promocion: 2010,
-          cumpleDia: 21,
-          cumpleMes: currentMonthIndex,
-          telefono: '098 712 4401',
-          email: 'valeria.paredes@alianzasalinas.ec',
-          ciudad: 'San Rafael, Sangolquí',
-          ocupacion: 'Docente de Artes Escénicas',
-          bio: 'Promoción 2010. Participo en el montaje de actos cívicos, coreografías y encuentros de exalumnos.',
-          mostrarTelefono: false,
-          mostrarCorreo: true,
-          recordatoriosCumple: true,
-          rol: 'socio',
-          estado: 'activo'
-        },
-        {
-          id: 'soc-3',
-          nombre: 'Andrés Noboa',
-          promocion: 1999,
-          cumpleDia: 27,
-          cumpleMes: currentMonthIndex,
-          telefono: '099 551 9082',
-          email: 'andres.noboa@alianzasalinas.ec',
-          ciudad: 'Sangolquí Centro',
-          ocupacion: 'Arquitecto y Gestor Comunitario',
-          bio: 'Promoción 1999. Comprometido con la memoria histórica de nuestro colegio y la integración de nuevas generaciones.',
-          mostrarTelefono: true,
-          mostrarCorreo: false,
-          recordatoriosCumple: true,
-          rol: 'socio',
-          estado: 'activo'
-        },
-        {
-          id: 'soc-4',
-          nombre: 'Paola Caiza',
-          promocion: 2014,
-          cumpleDia: 9,
-          cumpleMes: (currentMonthIndex + 1) % 12,
-          telefono: '098 334 1129',
-          email: 'paola.caiza@alianzasalinas.ec',
-          ciudad: 'Conocoto / Sangolquí',
-          ocupacion: 'Comunicadora Social',
-          bio: 'Promoción 2014. Registro fotográfico de presentaciones y difusión de actividades en redes.',
-          mostrarTelefono: true,
-          mostrarCorreo: true,
-          recordatoriosCumple: false,
-          rol: 'socio',
-          estado: 'activo'
-        },
-        {
-          id: 'soc-5',
-          nombre: 'Patricio Gualoto',
-          promocion: 1995,
-          cumpleDia: 4,
-          cumpleMes: (currentMonthIndex + 2) % 12,
-          telefono: '099 201 7743',
-          email: 'patricio.gualoto@alianzasalinas.ec',
-          ciudad: 'El Turismo, Sangolquí',
-          ocupacion: 'Administrador y Músico Aficionado',
-          bio: 'Promoción 1995. Miembro fundador en Sangolquí impulsando la hermandad salinista.',
-          mostrarTelefono: true,
-          mostrarCorreo: true,
-          recordatoriosCumple: true,
-          rol: 'socio',
-          estado: 'activo'
-        }
-      ],
-      solicitudes: [
-        {
-          id: 'sol-101',
-          nombre: 'Diego Fernando Morales',
-          promocion: 2011,
-          contacto: '099 614 8820 • diego.morales11@ejemplo.ec',
-          telefono: '099 614 8820',
-          email: 'diego.morales11@ejemplo.ec',
-          mensaje: 'Egresado de Sangolquí promoción 2011. Quiero sumarme a las presentaciones y reencuentros.',
-          estado: 'pendiente',
-          fechaSolicitud: 'Hace 2 días'
-        },
-        {
-          id: 'sol-102',
-          nombre: 'Gabriela Alexandra Suntaxi',
-          promocion: 2004,
-          contacto: '098 402 1933 • gaby.suntaxi@ejemplo.ec',
-          telefono: '098 402 1933',
-          email: 'gaby.suntaxi@ejemplo.ec',
-          mensaje: 'Hola, soy de la promoción 2004 y vivo en Sangolquí. Me gustaría participar en la alianza.',
-          estado: 'pendiente',
-          fechaSolicitud: 'Hoy'
-        }
-      ],
-      eventos: [
-        {
-          id: 'evt-1',
-          titulo: 'Gala Cultural y Presentación Musical Salinista',
-          tipo: 'Presentaciones',
-          fecha: `18 de ${currentMonthName}, 2026`,
-          hora: '18:30',
-          lugar: 'Teatro Municipal de Sangolquí, Ecuador',
-          descripcion: 'Presentación abierta al público y familias salinistas con repertorio nacional, ensamble de egresados y reseña histórica.',
-          publico: true,
-          confirmados: ['soc-1', 'soc-2']
-        },
-        {
-          id: 'evt-2',
-          titulo: 'Encuentro de Promociones y Ensayo General',
-          tipo: 'Encuentros',
-          fecha: `26 de ${currentMonthName}, 2026`,
-          hora: '15:30',
-          lugar: 'Parque Central / Sede Sangolquí',
-          descripcion: 'Jornada de reencuentro para socios de todas las promociones, coordinación de próximas presentaciones y bienvenida a nuevos integrantes.',
-          publico: true,
-          confirmados: ['soc-1', 'soc-3', 'soc-5']
-        },
-        {
-          id: 'evt-3',
-          titulo: 'Conmemoración Aniversario Alianza Prócer Juan de Salinas',
-          tipo: 'Aniversario',
-          fecha: '14 de Agosto, 2027',
-          hora: '10:00',
-          lugar: 'Sangolquí, Cantón Rumiñahui',
-          descripcion: 'Celebración anual de fundación de nuestra alianza con acto cívico, reconocimiento a socios y almuerzo de confraternidad.',
-          publico: true,
-          confirmados: ['soc-1', 'soc-2', 'soc-3', 'soc-4', 'soc-5']
-        }
-      ],
-      galeria: [
-        {
-          id: 'gal-1',
-          titulo: 'Presentación Artística en el Centro de Sangolquí',
-          categoria: 'Presentaciones',
-          fecha: 'Octubre 2026',
-          descripcion: 'Egresados de varias promociones compartiendo música y tradición en el corazón del Valle de los Chillos.',
-          imagen: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80'
-        },
-        {
-          id: 'gal-2',
-          titulo: 'Encuentro de Exalumnos y Nuevos Socios',
-          categoria: 'Encuentros',
-          fecha: 'Septiembre 2026',
-          descripcion: 'Reunión fraterna donde sumamos integrantes y planificamos actividades culturales hasta alcanzar los 150 socios.',
-          imagen: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80'
-        },
-        {
-          id: 'gal-3',
-          titulo: 'Celebración de Aniversario Salinista',
-          categoria: 'Aniversario',
-          fecha: 'Agosto 2026',
-          descripcion: 'Acto conmemorativo por la fundación de la Alianza Prócer Juan de Salinas en Sangolquí.',
-          imagen: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80'
-        },
-        {
-          id: 'gal-4',
-          titulo: 'Desfile y Presentación Cívica en Rumiñahui',
-          categoria: 'Presentaciones',
-          fecha: 'Mayo 2026',
-          descripcion: 'Representación cívica y cultural de nuestros egresados acompañando las fiestas del cantón.',
-          imagen: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80'
-        }
-      ],
-      fechasImportantes: [
-        { fecha: '14 de Agosto', titulo: 'Fundación de la Alianza Prócer Juan de Salinas', detalle: 'Aniversario de creación del grupo de egresados en Sangolquí (2016).' },
-        { fecha: '10 de Agosto', titulo: 'Homenaje Cívico al Prócer Juan de Salinas', detalle: 'Conmemoración histórica y participación de exalumnos.' },
-        { fecha: '31 de Mayo', titulo: 'Cantonización de Rumiñahui', detalle: 'Encuentro y presencia cultural en Sangolquí.' },
-        { fecha: 'Diciembre', titulo: 'Cierre de Año y Presentación Navideña', detalle: 'Balance anual de socios y encuentro familiar.' }
-      ]
-    };
-
-    function getActiveSocio() {
-      return state.socios.find(s => s.id === state.activeMemberId) || state.socios[0];
-    }
-
-    // =========================================================================
-    // SIMULADOR CELULAR 390PX Y UTILIDADES DE INTERFAZ
-    // =========================================================================
-    function toggleMobileSimulator() {
-      state.mobileSimActive = !state.mobileSimActive;
-      const body = document.body;
-      const notch = document.getElementById('phoneNotch');
-      const btn = document.getElementById('btnToggleSim');
-
-      if (state.mobileSimActive) {
-        body.classList.add('mobile-sim-active');
-        if (notch) notch.classList.remove('hidden');
-        if (btn) btn.innerHTML = '🖥️ Volver a Pantalla Completa';
-        showToast('📱 Marco de celular (390px) activado. Usa la barra inferior.');
-      } else {
-        body.classList.remove('mobile-sim-active');
-        if (notch) notch.classList.add('hidden');
-        if (btn) btn.innerHTML = '📱 Ver en Marco Celular (390px)';
-      }
-      renderApp();
-    }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-navy-900 text-white border-gold-400',
-        info: 'bg-navy-800 text-white border-sky-400',
-        warning: 'bg-amber-900 text-white border-amber-400'
-      };
-      toast.className = `pointer-events-auto border-l-4 ${colors[type] || colors.success} px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm flex items-center justify-between gap-3 fade-in`;
-      toast.innerHTML = `
-        <span class="leading-snug">${message}</span>
-        <button onclick="this.parentElement.remove()" class="min-w-[32px] min-h-[32px] flex items-center justify-center text-xs opacity-75 hover:opacity-100 font-bold">✕</button>
-      `;
-      container.appendChild(toast);
-      setTimeout(() => {
-        if (toast.parentElement) toast.remove();
-      }, 4200);
-    }
-
-    function updateNavBadges() {
-      const count = state.solicitudes.length;
-      ['pendingBadgeNav', 'pendingBadgeMob'].forEach(id => {
-        const badge = document.getElementById(id);
-        if (badge) {
-          badge.textContent = count;
-          badge.style.display = count > 0 ? 'inline-flex' : 'none';
-        }
+    document.querySelectorAll("main img[data-caption]").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.dataset.caption || img.alt;
+        lightbox.classList.add("open");
       });
-
-      const labels = {
-        public: 'Vista: Pública • Sangolquí',
-        member: `Vista: Soy Socio • ${getActiveSocio().nombre}`,
-        admin: 'Vista: Admin • Moderación y Difusión',
-        schema: 'Vista: Tablas • Estructura y Arquitectura'
-      };
-      const sub = document.getElementById('activeRoleSubtitle');
-      if (sub) sub.textContent = labels[state.currentRole] || labels.public;
-    }
-
-    function openPhotoModal(id) {
-      const item = state.galeria.find(g => g.id === id);
-      if (!item) return;
-      document.getElementById('modalPhotoImg').src = item.imagen;
-      document.getElementById('modalPhotoCat').textContent = item.categoria;
-      document.getElementById('modalPhotoDate').textContent = item.fecha;
-      document.getElementById('modalPhotoTitle').textContent = item.titulo;
-      document.getElementById('modalPhotoDesc').textContent = item.descripcion;
-      document.getElementById('photoModal').classList.remove('hidden');
-    }
-
-    function closePhotoModal(e) {
-      if (e.target.id === 'photoModal') {
-        document.getElementById('photoModal').classList.add('hidden');
-      }
-    }
-
-    // =========================================================================
-    // NAVEGACIÓN ENTRE VISTAS
-    // =========================================================================
-    function switchRole(role) {
-      state.currentRole = role;
-
-      document.querySelectorAll('.role-btn').forEach(btn => {
-        btn.classList.remove('tab-active');
-        btn.classList.add('text-slate-200');
-      });
-      const activeBtn = document.getElementById(`role-btn-${role}`);
-      if (activeBtn) {
-        activeBtn.classList.add('tab-active');
-        activeBtn.classList.remove('text-slate-200');
-      }
-
-      document.querySelectorAll('.mob-role-btn').forEach(btn => {
-        btn.classList.remove('bottom-nav-active');
-      });
-      const activeMobBtn = document.getElementById(`mob-role-${role}`);
-      if (activeMobBtn) {
-        activeMobBtn.classList.add('bottom-nav-active');
-      }
-
-      renderApp();
-
-      const shell = document.getElementById('deviceShell');
-      if (state.mobileSimActive && shell) {
-        shell.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    function renderApp() {
-      updateNavBadges();
-      const container = document.getElementById('appContainer');
-      if (!container) return;
-
-      if (state.currentRole === 'public') {
-        container.innerHTML = renderPublicView();
-      } else if (state.currentRole === 'member') {
-        container.innerHTML = renderMemberView();
-      } else if (state.currentRole === 'admin') {
-        container.innerHTML = renderAdminView();
-      } else if (state.currentRole === 'schema') {
-        container.innerHTML = renderSchemaView();
-      }
-      setTimeout(applyLaptopScale, 20);
-    }
-
-    // =========================================================================
-    // 1. VISTA PÚBLICA (VISITANTE SIN LOGIN)
-    // =========================================================================
-    function renderPublicView() {
-      const categories = ['Todas', 'Presentaciones', 'Encuentros', 'Aniversario'];
-      const filteredGallery = state.galleryFilter === 'Todas'
-        ? state.galeria
-        : state.galeria.filter(g => g.categoria === state.galleryFilter);
-
-      const publicEvents = state.eventos.filter(e => e.publico);
-
-      return `
-        <div class="fade-in">
-          <!-- Hero e Historia de Alianza Prócer Juan de Salinas -->
-          <section class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 text-white overflow-hidden">
-            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#c9972c_1px,transparent_1px)] [background-size:20px_20px]"></div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10 laptop-grid-2 gap-6 items-center">
-              <div class="space-y-3.5">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-[11px] sm:text-xs font-semibold">
-                  <span>🏛️ Egresados de Sangolquí • Ecuador</span>
-                </div>
-                <h1 class="font-serif text-xl sm:text-3xl lg:text-4xl font-bold leading-tight text-white">
-                  Alianza <span class="text-gold-400">Prócer Juan de Salinas</span>
-                </h1>
-                <p class="text-slate-300 text-xs sm:text-sm lg:text-base leading-relaxed">
-                  Agrupación de egresados de nuestro colegio en <strong>Sangolquí, Cantón Rumiñahui</strong>. Preservamos la memoria salinista, impulsamos presentaciones culturales y mantenemos viva la amistad entre promociones.
-                </p>
-                <div class="flex flex-wrap gap-2.5 pt-1">
-                  <a href="#unirme" class="min-h-[42px] px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-1.5">
-                    ✍️ Quiero formar parte / Contactar
-                  </a>
-                  <button type="button" onclick="switchRole('member')" class="min-h-[42px] px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-slate-600 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
-                    🎓 Entrar como Socio
-                  </button>
-                </div>
-              </div>
-
-              <!-- Métricas clave -->
-              <div>
-                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 space-y-3 shadow-xl">
-                  <div class="flex items-center justify-between border-b border-white/10 pb-2">
-                    <span class="text-[11px] uppercase tracking-wider text-gold-400 font-bold">Comunidad Salinista</span>
-                    <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-medium">Sangolquí, EC</span>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2 text-center">
-                    <div class="bg-navy-900/70 p-2.5 rounded-xl border border-white/10">
-                      <div class="text-base sm:text-xl font-serif font-bold text-gold-400">${state.socios.length}/150</div>
-                      <div class="text-[10px] text-slate-300 mt-0.5">Socios activos</div>
-                    </div>
-                    <div class="bg-navy-900/70 p-2.5 rounded-xl border border-white/10">
-                      <div class="text-base sm:text-xl font-serif font-bold text-white">2016</div>
-                      <div class="text-[10px] text-slate-300 mt-0.5">Fundación</div>
-                    </div>
-                    <div class="bg-navy-900/70 p-2.5 rounded-xl border border-white/10">
-                      <div class="text-base sm:text-xl font-serif font-bold text-emerald-300">${publicEvents.length}</div>
-                      <div class="text-[10px] text-slate-300 mt-0.5">Presentaciones</div>
-                    </div>
-                  </div>
-                  <p class="text-xs text-slate-300 leading-relaxed">
-                    Fundada el <strong>14 de agosto de 2016</strong> en Sangolquí para reunir exalumnos, organizar presentaciones y apoyar actividades comunitarias.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Reseña Histórica y Misión -->
-          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
-            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80 grid grid-cols-3 gap-4">
-              <div>
-                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-gold-600">Nuestra Historia</span>
-                <h2 class="font-serif text-sm sm:text-lg font-bold text-navy-900 mt-0.5">Raíces en Sangolquí</h2>
-                <p class="text-[11px] sm:text-xs text-slate-600 mt-1.5 leading-relaxed">
-                  Reencuentro entre exalumnos de distintas promociones del colegio en Sangolquí, fortaleciendo la identidad salinista.
-                </p>
-              </div>
-              <div>
-                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-gold-600">Propósito</span>
-                <h2 class="font-serif text-sm sm:text-lg font-bold text-navy-900 mt-0.5">Presentaciones y Cultura</h2>
-                <p class="text-[11px] sm:text-xs text-slate-600 mt-1.5 leading-relaxed">
-                  Presentaciones artísticas, actos cívicos y encuentros fraternos que acercan a promociones antiguas y recientes.
-                </p>
-              </div>
-              <div>
-                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-gold-600">Convocatoria</span>
-                <h2 class="font-serif text-sm sm:text-lg font-bold text-navy-900 mt-0.5">Comunidad hasta 150 Socios</h2>
-                <p class="text-[11px] sm:text-xs text-slate-600 mt-1.5 leading-relaxed">
-                  Si fuiste estudiante de la institución y deseas aportar o reencontrarte con compañeros, envía tu solicitud.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Galería de Fotografías con Filtros y Modal -->
-          <section id="galeria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Archivo Fotográfico</span>
-                <h2 class="font-serif text-lg sm:text-2xl font-bold text-navy-900">Fotografías de Presentaciones</h2>
-              </div>
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                ${categories.map(cat => `
-                  <button type="button" onclick="setGalleryFilter('${cat}')" class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${state.galleryFilter === cat ? 'bg-navy-900 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
-                    ${cat}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="laptop-grid-2 lg:grid-cols-4 gap-4">
-              ${filteredGallery.map(foto => `
-                <div onclick="openPhotoModal('${foto.id}')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col">
-                  <div class="relative h-40 sm:h-48 overflow-hidden bg-navy-900">
-                    <img src="${foto.imagen}" alt="${foto.titulo}" onerror="this.src='https://placehold.co/600x400/0d1b2e/e0b145?text=Alianza+Juan+de+Salinas'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                    <span class="absolute top-2.5 left-2.5 bg-navy-900/85 text-gold-400 text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
-                      ${foto.categoria}
-                    </span>
-                  </div>
-                  <div class="p-3.5 sm:p-4 flex-grow flex flex-col justify-between">
-                    <div>
-                      <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium mb-0.5">${foto.fecha}</div>
-                      <h3 class="font-bold text-navy-900 text-xs sm:text-sm">${foto.titulo}</h3>
-                      <p class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed">${foto.descripcion}</p>
-                    </div>
-                    <div class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] font-semibold text-navy-700 flex items-center justify-between">
-                      <span>Ver ampliada</span>
-                      <span>→</span>
-                    </div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </section>
-
-          <!-- Próximas Presentaciones Públicas + Formulario Quiero Formar Parte / Contactar -->
-          <section id="unirme" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 laptop-grid-2 gap-6 items-start">
-            <div class="space-y-3">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Agenda Pública</span>
-                <h2 class="font-serif text-lg sm:text-2xl font-bold text-navy-900">Próximas Presentaciones</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Actividades culturales y encuentros programados.</p>
-              </div>
-              <div class="space-y-3">
-                ${publicEvents.map(ev => `
-                  <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600">${ev.tipo}</span>
-                      <span class="text-[11px] font-medium text-navy-700">📅 ${ev.fecha} • ${ev.hora}</span>
-                    </div>
-                    <h3 class="font-bold text-navy-900 text-sm sm:text-base">${ev.titulo}</h3>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${ev.descripcion}</p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between gap-2">
-                      <span>📍 ${ev.lugar}</span>
-                      <span class="font-semibold text-navy-700">${ev.confirmados.length} confirmados</span>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <div>
-              <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-md">
-                <div class="border-b border-slate-100 pb-3 mb-4">
-                  <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Incorporación y Contacto</span>
-                  <h2 class="font-serif text-lg sm:text-2xl font-bold text-navy-900">Quiero formar parte / Contactar</h2>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    ¿Eres egresado o deseas comunicarte con la Alianza Prócer Juan de Salinas? Envía tus datos para revisión del administrador.
-                  </p>
-                </div>
-
-                <form onsubmit="handlePublicJoinSubmit(event)" class="space-y-3">
-                  <div class="laptop-grid-2 gap-3">
-                    <div>
-                      <label class="block text-xs font-semibold text-navy-900 mb-1">Nombre completo *</label>
-                      <input type="text" id="joinNombre" required placeholder="Ej. Sofía Valentina Armas" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                    </div>
-                    <div>
-                      <label class="block text-xs font-semibold text-navy-900 mb-1">Promoción (Año de egreso) *</label>
-                      <input type="number" id="joinPromocion" required min="1960" max="2026" inputmode="numeric" placeholder="Ej. 2008" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                    </div>
-                  </div>
-
-                  <div class="laptop-grid-2 gap-3">
-                    <div>
-                      <label class="block text-xs font-semibold text-navy-900 mb-1">WhatsApp o Teléfono *</label>
-                      <input type="tel" id="joinTelefono" required inputmode="tel" placeholder="Ej. 099 765 4321" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                    </div>
-                    <div>
-                      <label class="block text-xs font-semibold text-navy-900 mb-1">Correo electrónico *</label>
-                      <input type="email" id="joinEmail" required placeholder="sofia.armas@ejemplo.ec" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label class="block text-xs font-semibold text-navy-900 mb-1">Mensaje o nota (opcional)</label>
-                    <textarea id="joinMensaje" rows="2" placeholder="Cuéntanos tu promoción, en qué ciudad vives o cómo te gustaría colaborar..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm"></textarea>
-                  </div>
-
-                  <button type="submit" class="w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-xs sm:text-sm shadow transition-all">
-                    Enviar solicitud / mensaje
-                  </button>
-                </form>
-              </div>
-            </div>
-          </section>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 2. VISTA SOY SOCIO (EXPERIENCIA DE SOCIO AUTENTICADO)
-    // =========================================================================
-    function renderMemberView() {
-      const socio = getActiveSocio();
-
-      const cumpleanerosMes = state.socios
-        .filter(s => s.cumpleMes === currentMonthIndex)
-        .sort((a, b) => a.cumpleDia - b.cumpleDia);
-
-      const otrosCumples = state.socios
-        .filter(s => s.cumpleMes !== currentMonthIndex)
-        .sort((a, b) => a.cumpleMes - b.cumpleMes || a.cumpleDia - b.cumpleDia);
-
-      const uniquePromos = ['Todas', ...Array.from(new Set(state.socios.map(s => String(s.promocion)))).sort()];
-
-      const filteredDirectory = state.socios.filter(s => {
-        const q = state.directorySearch.toLowerCase().trim();
-        const matchesQuery = !q ||
-          s.nombre.toLowerCase().includes(q) ||
-          String(s.promocion).includes(q) ||
-          s.ciudad.toLowerCase().includes(q);
-        const matchesPromo = state.directoryPromoFilter === 'Todas' || String(s.promocion) === state.directoryPromoFilter;
-        return matchesQuery && matchesPromo;
-      });
-
-      return `
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5 fade-in">
-          <!-- Encabezado de Sesión del Socio + Selector de Socio de Prueba lado a lado -->
-          <div class="bg-gradient-to-r from-navy-900 to-navy-800 rounded-2xl p-4 sm:p-6 text-white shadow-md laptop-grid-2 gap-4 items-center">
-            <div class="space-y-1">
-              <div class="inline-flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-gold-400 uppercase tracking-wider">
-                <span>🎓 SESIÓN ACTIVA: ${socio.nombre}</span>
-                <span>•</span>
-                <span>PROMOCIÓN ${socio.promocion}</span>
-                <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">ROL: ${socio.rol}</span>
-              </div>
-              <h1 class="font-serif text-lg sm:text-2xl lg:text-3xl font-bold">Bienvenido a tu Portal Salinista</h1>
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                ${socio.bio}
-              </p>
-            </div>
-
-            <div class="bg-navy-950/70 border border-white/15 rounded-xl p-3 sm:p-4">
-              <label for="memberSessionSelect" class="block text-[10px] sm:text-[11px] font-semibold text-gold-400 uppercase tracking-wider mb-1.5">
-                Cambiar socio de prueba
-              </label>
-              <select id="memberSessionSelect" onchange="switchActiveMember(this.value)" class="w-full min-h-[42px] px-3 py-2 rounded-lg bg-navy-900 text-white border border-slate-600 text-xs sm:text-sm font-medium">
-                ${state.socios.map(s => `
-                  <option value="${s.id}" ${s.id === socio.id ? 'selected' : ''}>
-                    ${s.nombre} (Prom. ${s.promocion})
-                  </option>
-                `).join('')}
-              </select>
-            </div>
-          </div>
-
-          <!-- Cumpleaños de Socios (izquierda) y Fechas Importantes (derecha) en 2 columnas -->
-          <div class="laptop-grid-2 gap-4 sm:gap-5 items-start">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-600">Recordatorios de ${currentMonthName}</span>
-                  <h2 class="font-serif text-base sm:text-xl font-bold text-navy-900">🎂 Cumpleaños de Socios</h2>
-                </div>
-                <span class="text-[11px] font-semibold bg-gold-100 text-gold-600 px-2.5 py-1 rounded-full shrink-0">
-                  ${cumpleanerosMes.length} en ${currentMonthName}
-                </span>
-              </div>
-
-              <div class="space-y-2.5">
-                ${cumpleanerosMes.map(s => `
-                  <div class="p-3 rounded-xl bg-cream border border-gold-200 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex flex-col items-center justify-center shrink-0">
-                        <span class="text-xs sm:text-sm font-bold leading-none">${s.cumpleDia}</span>
-                        <span class="text-[9px] uppercase">${currentMonthName.slice(0, 3)}</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="font-bold text-navy-900 text-xs sm:text-sm truncate">${s.nombre}</div>
-                        <div class="text-[11px] text-slate-500 truncate">Promoción ${s.promocion} • ${s.mostrarTelefono ? 'WhatsApp visible' : 'Teléfono privado'}</div>
-                      </div>
-                    </div>
-                    <button type="button" onclick="sendBirthdayGreeting('${s.id}')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shrink-0 flex items-center gap-1 shadow-sm">
-                      <span>💬</span>
-                      <span>Saludar</span>
-                    </button>
-                  </div>
-                `).join('')}
-              </div>
-
-              <div class="pt-2 border-t border-slate-100">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Próximos meses</div>
-                <div class="laptop-grid-2 gap-2">
-                  ${otrosCumples.map(s => `
-                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-1.5">
-                      <div class="min-w-0">
-                        <div class="font-semibold text-navy-900 text-xs truncate">${s.nombre}</div>
-                        <div class="text-[10px] text-slate-500 truncate">${s.cumpleDia} de ${monthNames[s.cumpleMes]} • Prom. ${s.promocion}</div>
-                      </div>
-                      <button type="button" onclick="sendBirthdayGreeting('${s.id}')" class="min-h-[34px] px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold shrink-0">
-                        💬 Saludar
-                      </button>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-600">Efemérides y Hitos</span>
-              <h2 class="font-serif text-base sm:text-xl font-bold text-navy-900 mb-3">📌 Fechas Importantes</h2>
-              <div class="space-y-2.5">
-                ${state.fechasImportantes.map(f => `
-                  <div class="p-3 rounded-xl bg-navy-50/70 border border-navy-100">
-                    <div class="flex items-start justify-between gap-2">
-                      <span class="text-xs sm:text-sm font-bold text-navy-900">${f.titulo}</span>
-                      <span class="text-[10px] sm:text-[11px] font-bold text-gold-600 bg-gold-100 px-2 py-0.5 rounded-full shrink-0">${f.fecha}</span>
-                    </div>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${f.detalle}</p>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-
-          <!-- Promoción de Presentaciones y Eventos con Asistiré / Confirmado -->
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-            <div class="mb-3.5">
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-600">Confirmación de Asistencia</span>
-              <h2 class="font-serif text-base sm:text-xl font-bold text-navy-900">🎭 Promoción de Presentaciones y Eventos</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Confirma tu asistencia para ayudar a organizar las presentaciones en Sangolquí.</p>
-            </div>
-            <div class="laptop-grid-2 lg:grid-cols-3 gap-4">
-              ${state.eventos.map(ev => {
-                const confirmado = ev.confirmados.includes(socio.id);
-                return `
-                  <div class="p-4 rounded-2xl border ${confirmado ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col justify-between">
-                    <div>
-                      <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-navy-900 text-gold-400">${ev.tipo}</span>
-                        <span class="text-xs font-bold text-navy-800">${ev.confirmados.length} confirmados</span>
-                      </div>
-                      <h3 class="font-bold text-navy-900 text-sm sm:text-base">${ev.titulo}</h3>
-                      <p class="text-xs text-navy-700 font-medium mt-1">📅 ${ev.fecha} • ${ev.hora}</p>
-                      <p class="text-xs text-slate-500 mt-0.5">📍 ${ev.lugar}</p>
-                      <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${ev.descripcion}</p>
-                    </div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-200/80">
-                      <button type="button" onclick="toggleEventAttendance('${ev.id}')" class="w-full min-h-[40px] py-2 px-3 rounded-xl text-xs font-bold transition-all ${confirmado ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-navy-900 text-gold-400 hover:bg-navy-800'}">
-                        ${confirmado ? '✓ Confirmado (Toca para cambiar)' : 'Asistiré a esta presentación'}
-                      </button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <!-- Directorio de Socios (izquierda) + Mis Datos y Privacidad (derecha) -->
-          <div class="laptop-grid-2 gap-4 sm:gap-5 items-start">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
-              <div>
-                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-600">Compañeros Egresados</span>
-                <h2 class="font-serif text-base sm:text-xl font-bold text-navy-900">📖 Directorio de Socios (${state.socios.length}/150)</h2>
-              </div>
-
-              <div class="flex gap-2">
-                <input
-                  type="text"
-                  value="${state.directorySearch}"
-                  oninput="updateDirectorySearch(this.value)"
-                  placeholder="Buscar por nombre o ciudad..."
-                  class="flex-1 min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm"
-                />
-                <select onchange="updateDirectoryPromoFilter(this.value)" class="min-h-[40px] px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium">
-                  ${uniquePromos.map(p => `
-                    <option value="${p}" ${state.directoryPromoFilter === p ? 'selected' : ''}>
-                      ${p === 'Todas' ? 'Todas' : 'Prom. ' + p}
-                    </option>
-                  `).join('')}
-                </select>
-              </div>
-
-              <div class="laptop-grid-2 gap-2.5">
-                ${filteredDirectory.length === 0 ? `
-                  <div class="col-span-full text-center py-6 text-xs text-slate-500 bg-slate-50 rounded-xl">
-                    No hay socios que coincidan con el filtro actual.
-                  </div>
-                ` : filteredDirectory.map(s => `
-                  <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-2">
-                    <div>
-                      <div class="flex items-start justify-between gap-1.5">
-                        <div class="font-bold text-navy-900 text-xs sm:text-sm">${s.nombre}</div>
-                        <span class="text-[10px] font-bold text-gold-600 bg-gold-50 border border-gold-200 px-2 py-0.5 rounded-md shrink-0">Prom. ${s.promocion}</span>
-                      </div>
-                      <div class="text-[11px] text-slate-600 mt-1">📍 ${s.ciudad}</div>
-                      <div class="text-[11px] text-slate-500">🎂 ${s.cumpleDia} de ${monthNames[s.cumpleMes]}</div>
-                    </div>
-                    <div class="pt-2 border-t border-slate-200/80 text-[11px] space-y-1">
-                      ${s.mostrarTelefono
-                        ? `<div class="text-navy-800 font-medium">📱 ${s.telefono}</div>`
-                        : `<div class="text-[10px] text-slate-400 italic">🔒 Teléfono privado</div>`
-                      }
-                      ${s.mostrarCorreo
-                        ? `<div class="text-[10px] text-slate-500 truncate">✉️ ${s.email}</div>`
-                        : `<div class="text-[10px] text-slate-400 italic">🔒 Correo privado</div>`
-                      }
-                      <div class="pt-1">
-                        <button type="button" onclick="sendBirthdayGreeting('${s.id}')" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
-                          💬 Enviar saludo
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-600">Perfil Personal</span>
-              <h2 class="font-serif text-base sm:text-xl font-bold text-navy-900 mb-3">⚙️ Mis Datos y Privacidad</h2>
-              <form onsubmit="handleMemberProfileSave(event)" class="space-y-2.5 text-xs">
-                <div class="laptop-grid-2 gap-2.5">
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Nombre completo</label>
-                    <input type="text" id="profNombre" required value="${socio.nombre}" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Promoción</label>
-                    <input type="number" id="profPromo" required value="${socio.promocion}" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                  </div>
-                </div>
-                <div class="laptop-grid-2 gap-2.5">
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Día de cumpleaños</label>
-                    <input type="number" id="profDia" min="1" max="31" required value="${socio.cumpleDia}" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Mes de cumpleaños</label>
-                    <select id="profMes" class="w-full min-h-[40px] px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm">
-                      ${monthNames.map((m, idx) => `<option value="${idx}" ${idx === socio.cumpleMes ? 'selected' : ''}>${m}</option>`).join('')}
-                    </select>
-                  </div>
-                </div>
-                <div class="laptop-grid-2 gap-2.5">
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Teléfono / WhatsApp</label>
-                    <input type="tel" id="profTelefono" value="${socio.telefono}" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Correo electrónico</label>
-                    <input type="email" id="profCorreo" value="${socio.email}" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block font-semibold text-navy-900 mb-1">Reseña / Nota del socio</label>
-                  <textarea id="profBio" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm">${socio.bio}</textarea>
-                </div>
-
-                <div class="space-y-1.5 pt-1">
-                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer min-h-[40px]">
-                    <input type="checkbox" id="profShowPhone" ${socio.mostrarTelefono ? 'checked' : ''} class="w-4 h-4 rounded text-gold-600" />
-                    <span class="text-xs font-medium text-slate-700">Mostrar teléfono en directorio</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer min-h-[40px]">
-                    <input type="checkbox" id="profShowEmail" ${socio.mostrarCorreo ? 'checked' : ''} class="w-4 h-4 rounded text-gold-600" />
-                    <span class="text-xs font-medium text-slate-700">Mostrar correo en directorio</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer min-h-[40px]">
-                    <input type="checkbox" id="profReminders" ${socio.recordatoriosCumple ? 'checked' : ''} class="w-4 h-4 rounded text-gold-600" />
-                    <span class="text-xs font-medium text-slate-700">Recibir recordatorios de cumpleaños</span>
-                  </label>
-                </div>
-
-                <button type="submit" class="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-xs sm:text-sm transition-all">
-                  Guardar mis datos y privacidad
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 3. VISTA ADMIN (MODERACIÓN, PUBLICACIÓN Y RESPALDOS)
-    // =========================================================================
-    function renderAdminView() {
-      const porcentajeCupo = Math.min(100, Math.round((state.socios.length / 150) * 100));
-
-      return `
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5 fade-in">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Rol Administrador • Alianza Prócer Juan de Salinas</span>
-              <h1 class="font-serif text-lg sm:text-2xl lg:text-3xl font-bold text-navy-900">Panel de Administración</h1>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="exportDataJson()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-bold shadow-sm flex items-center gap-1.5">
-                💾 Respaldo JSON
-              </button>
-              <button type="button" onclick="exportDataCsv()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 text-xs font-bold shadow-sm flex items-center gap-1.5">
-                📄 Exportar Socios CSV
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3 sm:gap-4">
-            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Socios Activos</div>
-              <div class="mt-1 flex items-baseline gap-1.5">
-                <span class="text-xl sm:text-3xl font-serif font-bold text-navy-900">${state.socios.length}</span>
-                <span class="text-[11px] text-slate-500">de 150 (${porcentajeCupo}%)</span>
-              </div>
-              <div class="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
-                <div class="bg-navy-800 h-full rounded-full" style="width: ${porcentajeCupo}%"></div>
-              </div>
-            </div>
-
-            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border ${state.solicitudes.length > 0 ? 'border-gold-400 bg-gold-50/30' : 'border-slate-200'} shadow-sm">
-              <div class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Solicitudes Pendientes</div>
-              <div class="mt-1 flex items-baseline gap-1.5">
-                <span class="text-xl sm:text-3xl font-serif font-bold text-gold-600">${state.solicitudes.length}</span>
-                <span class="text-[11px] text-slate-500">por revisar</span>
-              </div>
-              <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1.5">Aprobar agrega al socio activo.</p>
-            </div>
-
-            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
-              <div class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Agenda y Galería</div>
-              <div class="mt-1 flex items-baseline gap-1.5">
-                <span class="text-xl sm:text-3xl font-serif font-bold text-navy-900">${state.eventos.length}</span>
-                <span class="text-[11px] text-slate-500">eventos • ${state.galeria.length} fotos</span>
-              </div>
-              <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1.5">Actualización inmediata.</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-            <div class="mb-3">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Moderación de Nuevos Integrantes</span>
-              <h2 class="font-serif text-base sm:text-xl font-bold text-navy-900">📥 Solicitudes de Ingreso Pendientes</h2>
-            </div>
-
-            ${state.solicitudes.length === 0 ? `
-              <div class="text-center py-6 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-300">
-                <p class="text-xs sm:text-sm font-medium text-slate-600">No hay solicitudes pendientes en este momento.</p>
-                <p class="text-xs text-slate-400 mt-1">Usa el formulario de "Pública" para enviar una nueva solicitud de prueba.</p>
-              </div>
-            ` : `
-              <div class="laptop-grid-2 gap-3.5">
-                ${state.solicitudes.map(sol => `
-                  <div class="p-4 rounded-2xl border border-gold-200 bg-cream flex flex-col justify-between gap-3">
-                    <div>
-                      <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-bold bg-navy-900 text-gold-400 px-2.5 py-0.5 rounded-full">Promoción ${sol.promocion}</span>
-                        <span class="text-[11px] text-slate-500">${sol.fechaSolicitud}</span>
-                      </div>
-                      <h3 class="font-bold text-navy-900 text-sm sm:text-base mt-1">${sol.nombre}</h3>
-                      <div class="text-xs text-slate-600 mt-1 space-y-0.5">
-                        <div>📱 Teléfono: <strong>${sol.telefono}</strong></div>
-                        <div class="truncate">✉️ Correo: ${sol.email}</div>
-                      </div>
-                      ${sol.mensaje ? `<p class="mt-2 p-2.5 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-600 italic">"${sol.mensaje}"</p>` : ''}
-                    </div>
-                    <div class="flex items-center gap-2 pt-2 border-t border-gold-200/60">
-                      <button type="button" onclick="approveRequest('${sol.id}')" class="flex-1 min-h-[40px] py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all">
-                        ✓ Aprobar socio
-                      </button>
-                      <button type="button" onclick="rejectRequest('${sol.id}')" class="min-h-[40px] py-2 px-3 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold transition-all">
-                        Rechazar
-                      </button>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </div>
-
-          <div class="laptop-grid-2 gap-4 sm:gap-5 items-start">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Difusión de Eventos</span>
-              <h2 class="font-serif text-base sm:text-xl font-bold text-navy-900 mb-3">📅 Publicar Nueva Presentación / Evento</h2>
-              <form onsubmit="handleAdminCreateEvent(event)" class="space-y-2.5 text-xs">
-                <div>
-                  <label class="block font-semibold text-navy-900 mb-1">Título del evento o presentación *</label>
-                  <input type="text" id="evTitulo" required placeholder="Ej. Concierto de Exalumnos en Sangolquí" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Tipo</label>
-                    <select id="evTipo" class="w-full min-h-[40px] px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm">
-                      <option value="Presentaciones">Presentaciones</option>
-                      <option value="Encuentros">Encuentros</option>
-                      <option value="Aniversario">Aniversario</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Fecha *</label>
-                    <input type="text" id="evFecha" required placeholder="Ej. 20 Dic, 2026" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Hora *</label>
-                    <input type="text" id="evHora" required placeholder="Ej. 17:00" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block font-semibold text-navy-900 mb-1">Lugar (Sangolquí / Ecuador) *</label>
-                  <input type="text" id="evLugar" required placeholder="Ej. Coliseo o Plaza de Sangolquí" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                </div>
-                <div>
-                  <label class="block font-semibold text-navy-900 mb-1">Descripción *</label>
-                  <textarea id="evDesc" rows="2" required placeholder="Detalles de la presentación o reunión..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm"></textarea>
-                </div>
-                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer min-h-[40px]">
-                  <input type="checkbox" id="evPublico" checked class="w-4 h-4 rounded text-gold-600" />
-                  <span class="text-xs text-slate-700 font-medium">Visible también en la página pública</span>
-                </label>
-                <button type="submit" class="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-xs sm:text-sm transition-all">
-                  Publicar evento
-                </button>
-              </form>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Galería Pública</span>
-              <h2 class="font-serif text-base sm:text-xl font-bold text-navy-900 mb-3">📸 Subir Fotografía a la Galería</h2>
-              <form onsubmit="handleAdminAddPhoto(event)" class="space-y-2.5 text-xs">
-                <div>
-                  <label class="block font-semibold text-navy-900 mb-1">Título de la fotografía *</label>
-                  <input type="text" id="galTitulo" required placeholder="Ej. Presentación de Navidad Salinista" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                </div>
-                <div class="laptop-grid-2 gap-2.5">
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Categoría</label>
-                    <select id="galCategoria" class="w-full min-h-[40px] px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm">
-                      <option value="Presentaciones">Presentaciones</option>
-                      <option value="Encuentros">Encuentros</option>
-                      <option value="Aniversario">Aniversario</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block font-semibold text-navy-900 mb-1">Fecha / Periodo *</label>
-                    <input type="text" id="galFecha" required placeholder="Ej. Diciembre 2026" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block font-semibold text-navy-900 mb-1">URL de imagen o preset (opcional)</label>
-                  <input type="url" id="galUrl" placeholder="Déjalo vacío para usar imagen de muestra automática" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                </div>
-                <div>
-                  <label class="block font-semibold text-navy-900 mb-1">Leyenda / Reseña *</label>
-                  <textarea id="galDesc" rows="2" required placeholder="Describe el momento de la presentación..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm"></textarea>
-                </div>
-                <button type="submit" class="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold text-xs sm:text-sm transition-all">
-                  Agregar a galería pública
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 4. VISTA ESTRUCTURA & DATOS (ESQUEMA, PERMISOS Y PLAN GRATUITO)
-    // =========================================================================
-    function renderSchemaView() {
-      return `
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5 fade-in">
-          <div class="bg-navy-900 text-white rounded-2xl p-4 sm:p-6 shadow-md">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Guía Técnica • Hasta 150 Socios</span>
-            <h1 class="font-serif text-lg sm:text-2xl lg:text-3xl font-bold mt-1">Estructura de Datos, Pantallas y Plan Gratuito</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-              Diseño pensado para iniciar con costo $0 usando <strong>Vercel / GitHub Pages</strong> para la web y <strong>Supabase Free Tier</strong> para base de datos, autenticación y fotos.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3 sm:gap-4">
-            <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200 shadow-sm">
-              <div class="font-bold text-navy-900 text-xs sm:text-sm mb-2">🌐 Rol: Público (Visitante)</div>
-              <ul class="text-[11px] sm:text-xs text-slate-600 space-y-1.5 list-disc pl-4">
-                <li>Ve historia de fundación en Sangolquí, galería pública y próximas presentaciones.</li>
-                <li>Envía solicitudes en <em>Quiero formar parte / Contactar</em> con estado <code>pendiente</code>.</li>
-                <li>No accede a teléfonos, correos ni cumpleaños privados.</li>
-              </ul>
-            </div>
-
-            <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-navy-200 shadow-sm">
-              <div class="font-bold text-navy-900 text-xs sm:text-sm mb-2">🎓 Rol: Socio (Egresado)</div>
-              <ul class="text-[11px] sm:text-xs text-slate-600 space-y-1.5 list-disc pl-4">
-                <li>Consulta cumpleaños del mes, fechas importantes y saluda por WhatsApp.</li>
-                <li>Confirma asistencia (<code>Asistiré / Confirmado</code>) y explora el directorio.</li>
-                <li>Edita su perfil y controla la visibilidad de teléfono, correo y recordatorios.</li>
-              </ul>
-            </div>
-
-            <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-gold-300 shadow-sm">
-              <div class="font-bold text-navy-900 text-xs sm:text-sm mb-2">🛡️ Rol: Administrador</div>
-              <ul class="text-[11px] sm:text-xs text-slate-600 space-y-1.5 list-disc pl-4">
-                <li>Aprueba solicitudes (pasan a <code>socios</code> con <code>rol: 'socio'</code>, <code>estado: 'activo'</code>) o las rechaza.</li>
-                <li>Publica eventos/presentaciones y sube fotos a la galería.</li>
-                <li>Descarga respaldos JSON y CSV para seguridad en capas gratuitas.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="laptop-grid-2 gap-4">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-              <div class="flex items-center justify-between mb-2">
-                <span class="font-mono font-bold text-navy-900 text-xs bg-navy-100 px-2.5 py-1 rounded">socios</span>
-                <span class="text-[11px] text-slate-500">Máx. 150 integrantes</span>
-              </div>
-              <div class="text-xs font-mono text-slate-700 bg-slate-50 p-3 rounded-xl space-y-1">
-                <div>id (uuid, PK)</div>
-                <div>nombre (text), promocion (int)</div>
-                <div>cumple_dia (int), cumple_mes (int)</div>
-                <div>telefono (text), email (text), ciudad (text), bio (text)</div>
-                <div>mostrar_telefono (bool), mostrar_correo (bool), recordatorios_cumple (bool)</div>
-                <div>rol ('socio' | 'admin'), estado ('activo' | 'inactivo')</div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-              <div class="flex items-center justify-between mb-2">
-                <span class="font-mono font-bold text-navy-900 text-xs bg-gold-100 text-gold-600 px-2.5 py-1 rounded">solicitudes_ingreso</span>
-                <span class="text-[11px] text-slate-500">Captación pública</span>
-              </div>
-              <div class="text-xs font-mono text-slate-700 bg-slate-50 p-3 rounded-xl space-y-1">
-                <div>id (uuid, PK)</div>
-                <div>nombre (text), promocion (int)</div>
-                <div>telefono (text), email (text), mensaje (text)</div>
-                <div>estado ('pendiente' | 'aprobada' | 'rechazada')</div>
-                <div>creado_en (timestamptz)</div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-              <div class="flex items-center justify-between mb-2">
-                <span class="font-mono font-bold text-navy-900 text-xs bg-navy-100 px-2.5 py-1 rounded">eventos_presentaciones</span>
-                <span class="text-[11px] text-slate-500">Agenda y RSVP</span>
-              </div>
-              <div class="text-xs font-mono text-slate-700 bg-slate-50 p-3 rounded-xl space-y-1">
-                <div>id (uuid, PK)</div>
-                <div>titulo (text), tipo (text)</div>
-                <div>fecha (text), hora (text), lugar (text)</div>
-                <div>descripcion (text), publico (bool)</div>
-                <div>confirmados (text[])</div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-              <div class="flex items-center justify-between mb-2">
-                <span class="font-mono font-bold text-navy-900 text-xs bg-gold-100 text-gold-600 px-2.5 py-1 rounded">galeria_fotos</span>
-                <span class="text-[11px] text-slate-500">Vitrina visual</span>
-              </div>
-              <div class="text-xs font-mono text-slate-700 bg-slate-50 p-3 rounded-xl space-y-1">
-                <div>id (uuid, PK)</div>
-                <div>titulo (text), categoria (text), fecha (text)</div>
-                <div>descripcion (text), imagen (text)</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-1.5">
-            <h2 class="font-serif text-base sm:text-lg font-bold text-navy-900">☁️ Recomendaciones para Plan Gratuito (Vercel / GitHub Pages + Supabase Free)</h2>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Para hasta 150 socios, el plan gratuito de Supabase (500 MB en PostgreSQL y 1 GB de almacenamiento) cubre sobradamente datos y fotos ligeras. Descarga respaldos periódicos en <strong>JSON / CSV</strong> desde la vista <strong>Admin</strong> y, si abres el archivo desde un visor interno de celular, usa <strong>Abrir en Chrome / Safari</strong> o publícalo en un enlace web.
-            </p>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // ACCIONES INTERACTIVAS EN TIEMPO REAL
-    // =========================================================================
-    function setGalleryFilter(category) {
-      state.galleryFilter = category;
-      renderApp();
-    }
-
-    function switchActiveMember(memberId) {
-      state.activeMemberId = memberId;
-      renderApp();
-      showToast(`🎓 Ahora estás viendo el portal como ${getActiveSocio().nombre}.`);
-    }
-
-    function updateDirectorySearch(val) {
-      state.directorySearch = val;
-      renderApp();
-    }
-
-    function updateDirectoryPromoFilter(val) {
-      state.directoryPromoFilter = val;
-      renderApp();
-    }
-
-    function handlePublicJoinSubmit(e) {
-      e.preventDefault();
-      const nombre = document.getElementById('joinNombre').value.trim();
-      const promocion = parseInt(document.getElementById('joinPromocion').value, 10);
-      const telefono = document.getElementById('joinTelefono').value.trim();
-      const email = document.getElementById('joinEmail').value.trim();
-      const mensaje = document.getElementById('joinMensaje').value.trim();
-
-      state.solicitudes.unshift({
-        id: 'sol-' + Date.now(),
-        nombre,
-        promocion,
-        contacto: `${telefono} • ${email}`,
-        telefono,
-        email,
-        mensaje,
-        estado: 'pendiente',
-        fechaSolicitud: 'Recién enviada'
-      });
-
-      e.target.reset();
-      updateNavBadges();
-      showToast(`✅ ¡Gracias ${nombre}! Tu solicitud quedó pendiente para revisión del Administrador.`);
-    }
-
-    function approveRequest(solId) {
-      const idx = state.solicitudes.findIndex(s => s.id === solId);
-      if (idx === -1) return;
-      const sol = state.solicitudes[idx];
-
-      if (state.socios.length >= 150) {
-        showToast('⚠️ Se alcanzó el límite de 150 socios configurado para la prueba.', 'warning');
-        return;
-      }
-
-      const newSocio = {
-        id: 'soc-' + Date.now(),
-        nombre: sol.nombre,
-        promocion: sol.promocion,
-        cumpleDia: Math.floor(Math.random() * 27) + 1,
-        cumpleMes: currentMonthIndex,
-        telefono: sol.telefono,
-        email: sol.email,
-        ciudad: 'Sangolquí, Ecuador',
-        ocupacion: 'Egresado Salinista',
-        bio: sol.mensaje || `Egresado promoción ${sol.promocion} incorporado a la Alianza Prócer Juan de Salinas.`,
-        mostrarTelefono: true,
-        mostrarCorreo: true,
-        recordatoriosCumple: true,
-        rol: 'socio',
-        estado: 'activo'
-      };
-
-      state.socios.unshift(newSocio);
-      state.solicitudes.splice(idx, 1);
-      renderApp();
-      showToast(`🎉 ${sol.nombre} (Prom. ${sol.promocion}) aprobado como socio activo.`);
-    }
-
-    function rejectRequest(solId) {
-      const idx = state.solicitudes.findIndex(s => s.id === solId);
-      if (idx === -1) return;
-      const removed = state.solicitudes.splice(idx, 1)[0];
-      renderApp();
-      showToast(`Solicitud de ${removed.nombre} rechazada.`, 'warning');
-    }
-
-    function toggleEventAttendance(eventId) {
-      const ev = state.eventos.find(e => e.id === eventId);
-      if (!ev) return;
-      const socio = getActiveSocio();
-      const idx = ev.confirmados.indexOf(socio.id);
-      if (idx === -1) {
-        ev.confirmados.push(socio.id);
-        showToast(`✓ Asistencia confirmada a "${ev.titulo}".`);
-      } else {
-        ev.confirmados.splice(idx, 1);
-        showToast(`Asistencia cancelada para "${ev.titulo}".`, 'info');
-      }
-      renderApp();
-    }
-
-    function sendBirthdayGreeting(memberId) {
-      const target = state.socios.find(s => s.id === memberId);
-      if (!target) return;
-      const msg = encodeURIComponent(`¡Feliz cumpleaños ${target.nombre}! 🎂 Te enviamos un abrazo salinista desde la Alianza Prócer Juan de Salinas en Sangolquí.`);
-
-      if (target.mostrarTelefono && target.telefono) {
-        const digits = target.telefono.replace(/\D/g, '');
-        const ecNumber = digits.startsWith('0') ? '593' + digits.slice(1) : digits;
-        showToast(`💬 Abriendo WhatsApp para saludar a ${target.nombre}...`);
-        window.open(`https://wa.me/${ecNumber}?text=${msg}`, '_blank', 'noopener');
-      } else {
-        showToast(`🎂 Saludo enviado dentro del portal a ${target.nombre} (${target.nombre} mantiene su teléfono privado).`);
-      }
-    }
-
-    function handleMemberProfileSave(e) {
-      e.preventDefault();
-      const socio = getActiveSocio();
-
-      socio.nombre = document.getElementById('profNombre').value.trim() || socio.nombre;
-      socio.promocion = parseInt(document.getElementById('profPromo').value, 10) || socio.promocion;
-      socio.cumpleDia = Math.min(31, Math.max(1, parseInt(document.getElementById('profDia').value, 10) || socio.cumpleDia));
-      socio.cumpleMes = parseInt(document.getElementById('profMes').value, 10);
-      socio.telefono = document.getElementById('profTelefono').value.trim();
-      socio.email = document.getElementById('profCorreo').value.trim();
-      socio.bio = document.getElementById('profBio').value.trim();
-      socio.mostrarTelefono = document.getElementById('profShowPhone').checked;
-      socio.mostrarCorreo = document.getElementById('profShowEmail').checked;
-      socio.recordatoriosCumple = document.getElementById('profReminders').checked;
-
-      renderApp();
-      showToast('✅ Perfil y controles de privacidad actualizados en el directorio y cumpleaños.');
-    }
-
-    function handleAdminCreateEvent(e) {
-      e.preventDefault();
-      const titulo = document.getElementById('evTitulo').value.trim();
-      const tipo = document.getElementById('evTipo').value;
-      const fecha = document.getElementById('evFecha').value.trim();
-      const hora = document.getElementById('evHora').value.trim();
-      const lugar = document.getElementById('evLugar').value.trim();
-      const descripcion = document.getElementById('evDesc').value.trim();
-      const publico = document.getElementById('evPublico').checked;
-
-      state.eventos.unshift({
-        id: 'evt-' + Date.now(),
-        titulo,
-        tipo,
-        fecha,
-        hora,
-        lugar,
-        descripcion,
-        publico,
-        confirmados: [getActiveSocio().id]
-      });
-
-      e.target.reset();
-      renderApp();
-      showToast(`📅 Evento "${titulo}" publicado en la agenda.`);
-    }
-
-    function handleAdminAddPhoto(e) {
-      e.preventDefault();
-      const titulo = document.getElementById('galTitulo').value.trim();
-      const categoria = document.getElementById('galCategoria').value;
-      const fecha = document.getElementById('galFecha').value.trim();
-      const urlInput = document.getElementById('galUrl').value.trim();
-      const descripcion = document.getElementById('galDesc').value.trim();
-
-      const presets = [
-        'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80',
-        'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80'
-      ];
-      const imagen = urlInput || presets[state.galeria.length % presets.length];
-
-      state.galeria.unshift({
-        id: 'gal-' + Date.now(),
-        titulo,
-        categoria,
-        fecha,
-        descripcion,
-        imagen
-      });
-
-      e.target.reset();
-      renderApp();
-      showToast(`📸 Fotografía "${titulo}" agregada a la galería pública.`);
-    }
-
-    function exportDataJson() {
-      const payload = {
-        organizacion: 'Alianza Prócer Juan de Salinas - Sangolquí, Ecuador',
-        exportadoEn: new Date().toISOString(),
-        totalSocios: state.socios.length,
-        limitePlanPrueba: 150,
-        socios: state.socios,
-        solicitudesPendientes: state.solicitudes,
-        eventos: state.eventos,
-        galeria: state.galeria
-      };
-
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'respaldo_alianza_juan_de_salinas.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('💾 Respaldo JSON descargado.');
-    }
-
-    function exportDataCsv() {
-      const headers = ['id', 'nombre', 'promocion', 'cumple_dia', 'cumple_mes', 'ciudad', 'telefono', 'email', 'rol', 'estado'];
-      const rows = state.socios.map(s => [
-        s.id,
-        `"${s.nombre.replace(/"/g, '""')}"`,
-        s.promocion,
-        s.cumpleDia,
-        s.cumpleMes + 1,
-        `"${s.ciudad.replace(/"/g, '""')}"`,
-        s.mostrarTelefono ? `"${s.telefono}"` : '"PRIVADO"',
-        s.mostrarCorreo ? `"${s.email}"` : '"PRIVADO"',
-        s.rol,
-        s.estado
-      ].join(','));
-
-      const csvContent = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'socios_alianza_juan_de_salinas.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('📄 Archivo CSV de socios descargado.');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderApp();
     });
+
+    document.getElementById("btn-cerrar-lightbox").addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    // 1. Enviar solicitud de ingreso / contacto desde la vista pública
+    async function enviarSolicitudIngreso({ nombre_completo, promocion, telefono, correo, mensaje }) {
+      const { error } = await sb
+        .from("solicitudes_ingreso")
+        .insert([{
+          nombre_completo: nombre_completo.trim(),
+          promocion: promocion?.trim() || null,
+          telefono: telefono?.trim() || null,
+          correo: correo?.trim() || null,
+          mensaje: mensaje?.trim() || null,
+          estado: "pendiente"
+        }]);
+
+      if (error) return { ok: false, error: error.message };
+      return { ok: true };
+    }
+
+    // 2. Iniciar sesión como socio o administrador
+    async function iniciarSesion(email, password) {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return { ok: false, error: error.message };
+
+      const { data: perfil, error: perfilError } = await sb
+        .from("socios")
+        .select("*")
+        .eq("user_id", data.user.id)
+        .single();
+
+      if (perfilError || !perfil) {
+        return { ok: false, error: "Usuario autenticado sin perfil activo en socios." };
+      }
+
+      return { ok: true, user: data.user, perfil };
+    }
+
+    async function cerrarSesion() {
+      await sb.auth.signOut();
+    }
+
+    // 3. Cargar directorio de socios activos (respetando visibilidad)
+    async function cargarDirectorioSocios() {
+      const { data, error } = await sb
+        .from("socios")
+        .select("id, nombre_completo, promocion, fecha_nacimiento, telefono, correo, telefono_visible, correo_visible, rol")
+        .eq("estado", "activo")
+        .order("nombre_completo", { ascending: true });
+
+      if (error) return { ok: false, error: error.message, socios: [] };
+
+      const sociosFiltrados = (data || []).map((s) => ({
+        ...s,
+        telefono: s.telefono_visible ? s.telefono : null,
+        correo: s.correo_visible ? s.correo : null
+      }));
+
+      return { ok: true, socios: sociosFiltrados };
+    }
+
+    // 4. Actualizar perfil y privacidad del propio socio
+    async function actualizarPrivacidadSocio(socioId, { telefono_visible, correo_visible, promocion, fecha_nacimiento }) {
+      const { data, error } = await sb
+        .from("socios")
+        .update({
+          telefono_visible,
+          correo_visible,
+          promocion,
+          fecha_nacimiento
+        })
+        .eq("id", socioId)
+        .select()
+        .single();
+
+      if (error) return { ok: false, error: error.message };
+      return { ok: true, data };
+    }
+
+    // 5. Admin: listar solicitudes pendientes y aprobar como socio
+    async function listarSolicitudesPendientes() {
+      const { data, error } = await sb
+        .from("solicitudes_ingreso")
+        .select("*")
+        .eq("estado", "pendiente")
+        .order("creado_en", { ascending: false });
+
+      return { ok: !error, solicitudes: data || [], error: error?.message || null };
+    }
+
+    async function aprobarSolicitudComoSocio(solicitud) {
+      const { error: insertError } = await sb
+        .from("socios")
+        .insert([{
+          nombre_completo: solicitud.nombre_completo,
+          promocion: solicitud.promocion,
+          telefono: solicitud.telefono,
+          correo: solicitud.correo,
+          rol: "socio",
+          estado: "activo",
+          telefono_visible: true,
+          correo_visible: false
+        }]);
+
+      if (insertError) return { ok: false, error: insertError.message };
+
+      const { error: updateError } = await sb
+        .from("solicitudes_ingreso")
+        .update({ estado: "aprobado" })
+        .eq("id", solicitud.id);
+
+      if (updateError) return { ok: false, error: updateError.message };
+      return { ok: true };
+    }
+
+    const badgeSesion = document.getElementById("estado-sesion");
+    const loginFormBox = document.getElementById("login-form-box");
+    const sesionActivaBox = document.getElementById("sesion-activa-box");
+    const infoUsuarioActivo = document.getElementById("info-usuario-activo");
+    const panelSocio = document.getElementById("panel-socio");
+    const panelAdmin = document.getElementById("panel-admin");
+    const listaDirectorio = document.getElementById("lista-directorio");
+    const listaSolicitudes = document.getElementById("lista-solicitudes");
+    const cumpleSociosHoy = document.getElementById("cumpleanos-socios-hoy");
+
+    function renderCumpleanosSocios(socios) {
+      const hoy = new Date();
+      const mesActual = hoy.getMonth() + 1;
+      const diaActual = hoy.getDate();
+
+      const cumpleHoy = (socios || []).filter((s) => {
+        if (!s.fecha_nacimiento) return false;
+        const partes = String(s.fecha_nacimiento).split("-");
+        if (partes.length < 3) return false;
+        return Number(partes[1]) === mesActual && Number(partes[2]) === diaActual;
+      });
+
+      if (cumpleHoy.length) {
+        const nombres = cumpleHoy.map((s) => `${s.nombre_completo}${s.promocion ? ` (Prom. ${s.promocion})` : ""}`).join(", ");
+        cumpleSociosHoy.innerHTML = `<strong>¡Hoy cumple años en la Alianza!</strong> ${nombres}`;
+      } else {
+        cumpleSociosHoy.textContent = "Hoy no hay otros cumpleaños registrados en el directorio de socios activos.";
+      }
+    }
+
+    async function renderDirectorio() {
+      const res = await cargarDirectorioSocios();
+      if (!res.ok) {
+        listaDirectorio.textContent = `No se pudo cargar el directorio: ${res.error}`;
+        return;
+      }
+      renderCumpleanosSocios(res.socios);
+      if (!res.socios.length) {
+        listaDirectorio.textContent = "No hay socios activos registrados aún.";
+        return;
+      }
+      listaDirectorio.innerHTML = res.socios.map((s) => `
+        <div class="list-item">
+          <strong>${s.nombre_completo}</strong>
+          <span class="muted"> — Promoción: ${s.promocion || "N/D"} · Rol: ${s.rol}</span><br />
+          <span class="muted">
+            ${s.telefono ? `Tel: ${s.telefono}` : "Tel: privado"} ·
+            ${s.correo ? `Correo: ${s.correo}` : "Correo: privado"}
+            ${s.fecha_nacimiento ? ` · Cumpleaños: ${s.fecha_nacimiento}` : ""}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    async function renderSolicitudesAdmin() {
+      const res = await listarSolicitudesPendientes();
+      if (!res.ok) {
+        listaSolicitudes.textContent = `No se pudieron cargar solicitudes: ${res.error}`;
+        return;
+      }
+      if (!res.solicitudes.length) {
+        listaSolicitudes.textContent = "No hay solicitudes pendientes.";
+        return;
+      }
+      listaSolicitudes.innerHTML = res.solicitudes.map((sol) => `
+        <div class="list-item" data-id="${sol.id}">
+          <strong>${sol.nombre_completo}</strong>
+          <span class="muted"> — Promoción: ${sol.promocion || "N/D"}</span><br />
+          <span class="muted">Tel: ${sol.telefono || "N/D"} · Correo: ${sol.correo || "N/D"}</span>
+          ${sol.mensaje ? `<p style="margin:0.4rem 0 0.6rem;font-size:0.9rem;">${sol.mensaje}</p>` : "<br />"}
+          <button type="button" class="approve btn-aprobar-sol" data-sol='${encodeURIComponent(JSON.stringify(sol))}'>
+            Aprobar como socio
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".btn-aprobar-sol").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const alertaAdmin = document.getElementById("alerta-admin");
+          limpiarAlerta(alertaAdmin);
+          const sol = JSON.parse(decodeURIComponent(btn.dataset.sol));
+          btn.disabled = true;
+          const r = await aprobarSolicitudComoSocio(sol);
+          if (!r.ok) {
+            btn.disabled = false;
+            mostrarAlerta(alertaAdmin, "err", `Error al aprobar: ${r.error}`);
+            return;
+          }
+          mostrarAlerta(alertaAdmin, "ok", `Solicitud de ${sol.nombre_completo} aprobada.`);
+          await Promise.all([renderSolicitudesAdmin(), renderDirectorio()]);
+        });
+      });
+    }
+
+    async function sincronizarEstadoAuth() {
+      const { data: { session } } = await sb.auth.getSession();
+
+      if (!session?.user) {
+        perfilActual = null;
+        badgeSesion.textContent = "Sesión: Invitado";
+        loginFormBox.classList.remove("hidden");
+        sesionActivaBox.classList.add("hidden");
+        panelSocio.classList.add("hidden");
+        panelAdmin.classList.add("hidden");
+        cumpleSociosHoy.textContent = "Inicia sesión para consultar fechas de cumpleaños registradas en el directorio de socios.";
+        return;
+      }
+
+      const { data: perfil } = await sb
+        .from("socios")
+        .select("*")
+        .eq("user_id", session.user.id)
+        .single();
+
+      perfilActual = perfil || null;
+      loginFormBox.classList.add("hidden");
+      sesionActivaBox.classList.remove("hidden");
+      panelSocio.classList.remove("hidden");
+
+      if (perfilActual) {
+        badgeSesion.textContent = `Sesión: ${perfilActual.nombre_completo} (${perfilActual.rol})`;
+        infoUsuarioActivo.innerHTML = `Conectado como <strong>${perfilActual.nombre_completo}</strong> (${perfilActual.correo || session.user.email}) — Rol: <strong>${perfilActual.rol}</strong>.`;
+
+        document.getElementById("perfil-promocion").value = perfilActual.promocion || "";
+        document.getElementById("perfil-nacimiento").value = perfilActual.fecha_nacimiento || "";
+        document.getElementById("perfil-tel-visible").checked = Boolean(perfilActual.telefono_visible);
+        document.getElementById("perfil-correo-visible").checked = Boolean(perfilActual.correo_visible);
+
+        if (perfilActual.rol === "admin" && perfilActual.estado === "activo") {
+          panelAdmin.classList.remove("hidden");
+          await renderSolicitudesAdmin();
+        } else {
+          panelAdmin.classList.add("hidden");
+        }
+      } else {
+        badgeSesion.textContent = `Sesión: ${session.user.email}`;
+        infoUsuarioActivo.textContent = `Sesión iniciada como ${session.user.email}, sin registro vinculado en 'socios'.`;
+        panelAdmin.classList.add("hidden");
+      }
+
+      await renderDirectorio();
+    }
+
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertaLogin = document.getElementById("alerta-login");
+      limpiarAlerta(alertaLogin);
+
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+
+      const res = await iniciarSesion(email, password);
+      if (!res.ok) {
+        mostrarAlerta(alertaLogin, "err", res.error);
+        return;
+      }
+
+      mostrarAlerta(alertaLogin, "ok", `Bienvenido, ${res.perfil.nombre_completo}.`);
+      await sincronizarEstadoAuth();
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await cerrarSesion();
+      limpiarAlerta(document.getElementById("alerta-login"));
+      await sincronizarEstadoAuth();
+    });
+
+    document.getElementById("btn-refrescar-datos").addEventListener("click", async () => {
+      await sincronizarEstadoAuth();
+    });
+
+    document.getElementById("form-solicitud").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertaSol = document.getElementById("alerta-solicitud");
+      limpiarAlerta(alertaSol);
+
+      const payload = {
+        nombre_completo: document.getElementById("sol-nombre").value,
+        promocion: document.getElementById("sol-promocion").value,
+        telefono: document.getElementById("sol-telefono").value,
+        correo: document.getElementById("sol-correo").value,
+        mensaje: document.getElementById("sol-mensaje").value
+      };
+
+      const res = await enviarSolicitudIngreso(payload);
+      if (!res.ok) {
+        mostrarAlerta(alertaSol, "err", `No se pudo enviar: ${res.error}`);
+        return;
+      }
+
+      e.target.reset();
+      mostrarAlerta(alertaSol, "ok", "Solicitud enviada correctamente.");
+      if (perfilActual?.rol === "admin") {
+        await renderSolicitudesAdmin();
+      }
+    });
+
+    document.getElementById("form-privacidad").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertaPriv = document.getElementById("alerta-privacidad");
+      limpiarAlerta(alertaPriv);
+
+      if (!perfilActual?.id) {
+        mostrarAlerta(alertaPriv, "err", "No hay perfil de socio vinculado para actualizar.");
+        return;
+      }
+
+      const res = await actualizarPrivacidadSocio(perfilActual.id, {
+        promocion: document.getElementById("perfil-promocion").value.trim() || null,
+        fecha_nacimiento: document.getElementById("perfil-nacimiento").value || null,
+        telefono_visible: document.getElementById("perfil-tel-visible").checked,
+        correo_visible: document.getElementById("perfil-correo-visible").checked
+      });
+
+      if (!res.ok) {
+        mostrarAlerta(alertaPriv, "err", `Error al guardar: ${res.error}`);
+        return;
+      }
+
+      perfilActual = res.data;
+      mostrarAlerta(alertaPriv, "ok", "Perfil y privacidad actualizados.");
+      await renderDirectorio();
+    });
+
+    sb.auth.onAuthStateChange(() => {
+      sincronizarEstadoAuth();
+    });
+
+    sincronizarEstadoAuth();
   </script>
 </body>
 </html>
