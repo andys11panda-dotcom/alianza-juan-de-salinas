@@ -1594,6 +1594,12 @@
                     <input type="email" id="new-usr-correo" required placeholder="socio@correo.com" />
                   </div>
                   <div class="field">
+                    <label for="new-usr-clave">Contraseña inicial (generada por Admin) *</label>
+                    <input type="text" id="new-usr-clave" required minlength="6" placeholder="Ej. Alianza2026*" />
+                  </div>
+                </div>
+                <div class="field-row-2">
+                  <div class="field">
                     <label for="new-usr-rol">Rol asignado *</label>
                     <select id="new-usr-rol">
                       <option value="socio">Socio</option>
@@ -2473,36 +2479,50 @@
 
       const nombre = document.getElementById("new-usr-nombre").value.trim();
       const correo = document.getElementById("new-usr-correo").value.trim();
+      const password = document.getElementById("new-usr-clave").value;
       const rol = document.getElementById("new-usr-rol").value;
       const promocion = document.getElementById("new-usr-promo").value.trim() || null;
       const instrumento = document.getElementById("new-usr-instrumento").value.trim() || null;
       const permisosElegidos = Array.from(document.querySelectorAll("#checklist-nuevo-usuario input[type='checkbox']:checked"))
         .map(function (cb) { return cb.value; });
 
-      const res = await sb.from("socios").insert([{
-        nombre_completo: nombre,
-        correo: correo,
-        rol: rol,
-        promocion: promocion,
-        instrumento: instrumento,
-        estado: "activo",
-        telefono_visible: true,
-        correo_visible: false
-      }]).select().single();
-
-      if (res.error) {
-        mostrarAlerta(alertaNew, "err", "No se pudo crear la ficha: " + res.error.message);
+      const sessRes = await sb.auth.getSession();
+      const accessToken = sessRes.data && sessRes.data.session && sessRes.data.session.access_token;
+      if (!accessToken) {
+        mostrarAlerta(alertaNew, "err", "Debes iniciar sesión como administrador para crear usuarios en Auth.");
         return;
       }
 
-      if (res.data && res.data.id && rol !== "admin") {
+      const fnRes = await sb.functions.invoke("crear-usuario-admin", {
+        body: {
+          nombre_completo: nombre,
+          correo: correo,
+          password: password,
+          rol: rol,
+          promocion: promocion,
+          instrumento: instrumento
+        }
+      });
+
+      if (fnRes.error || !fnRes.data || !fnRes.data.ok) {
+        const msg = (fnRes.data && fnRes.data.error) || (fnRes.error && fnRes.error.message) || "No se pudo crear el usuario en Auth.";
+        mostrarAlerta(alertaNew, "err", "Error al crear usuario: " + msg);
+        return;
+      }
+
+      const socioCreado = fnRes.data.socio;
+      if (socioCreado && socioCreado.id && rol !== "admin") {
         const cfg = cargarConfigPermisos();
-        cfg.usuarios[res.data.id] = permisosElegidos;
+        cfg.usuarios[socioCreado.id] = permisosElegidos;
         guardarConfigPermisos(cfg);
       }
 
       e.target.reset();
-      mostrarAlerta(alertaNew, "ok", "Ficha de " + nombre + " (" + rol + ") creada con su checklist asignado.");
+      mostrarAlerta(
+        alertaNew,
+        "ok",
+        "Usuario " + nombre + " (" + correo + ") creado en Auth con contraseña inicial y vinculado al rol " + rol + "."
+      );
       await renderDirectorio();
     });
 
