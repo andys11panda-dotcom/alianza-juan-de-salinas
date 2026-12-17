@@ -937,12 +937,14 @@
     // MÓDULO DE CARNET DIGITAL + QR DE VALIDACIÓN DIRECTA + SELECTOR ADMIN
     // =========================================================================
     function construirMensajeQRAlianza(socio) {
-      const nombre = (socio?.nombre_completo || "Socio").trim();
+      const nombre = (socio?.nombre_completo || "Socio")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
       const activo = String(socio?.estado || "activo").toLowerCase() === "activo";
-      if (activo) {
-        return `Alianza Prócer Juan de Salinas: ${nombre} es socio activo y pertenece a la institución.`;
-      }
-      return `Alianza Prócer Juan de Salinas: ${nombre} figura actualmente como inactivo.`;
+      return activo
+        ? `Alianza Juan de Salinas: ${nombre} - SOCIO ACTIVO.`
+        : `Alianza Juan de Salinas: ${nombre} - INACTIVO.`;
     }
 
     function dibujarQRCarnet(socio) {
@@ -950,19 +952,29 @@
       const resumen = document.getElementById("carnet-qr-resumen");
       if (!cont) return;
 
-      const mensaje = construirMensajeQRAlianza(socio);
-      if (resumen) resumen.textContent = mensaje;
+      const nombreReal = (socio?.nombre_completo || "Socio").trim();
+      const activo = String(socio?.estado || "activo").toLowerCase() === "activo";
+      if (resumen) {
+        resumen.textContent = activo
+          ? `Alianza Prócer Juan de Salinas: ${nombreReal} es socio activo y pertenece a la institución.`
+          : `Alianza Prócer Juan de Salinas: ${nombreReal} figura actualmente como inactivo.`;
+      }
 
+      const mensajeQR = construirMensajeQRAlianza(socio);
       cont.innerHTML = "";
       if (typeof QRCode === "function") {
-        new QRCode(cont, {
-          text: mensaje,
-          width: 96,
-          height: 96,
-          colorDark: "#0b1936",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.M,
-        });
+        try {
+          new QRCode(cont, {
+            text: mensajeQR,
+            width: 96,
+            height: 96,
+            colorDark: "#0b1936",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.L,
+          });
+        } catch (err) {
+          console.error("Error generando QR:", err);
+        }
       }
     }
 
