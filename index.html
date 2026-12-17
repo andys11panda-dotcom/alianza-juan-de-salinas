@@ -4,2906 +4,1364 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alianza Prócer Juan de Salinas — Portal Oficial</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo-alianza.jpeg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg: #f1f4f9;
-      --surface: #ffffff;
-      --surface-soft: #f8fafd;
-      --navy: #091a32;
-      --navy-mid: #13315c;
-      --crimson: #8f1d24;
-      --gold: #c89b24;
-      --gold-soft: #fdf5de;
-      --text: #162030;
-      --muted: #5a677a;
-      --border: #dfe6f0;
-      --ok-bg: #e7f6ed;
-      --ok-text: #136835;
-      --err-bg: #fdebec;
-      --err-text: #991b1b;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow: 0 10px 30px rgba(9, 26, 50, 0.06);
-      --shadow-hover: 0 16px 36px rgba(9, 26, 50, 0.12);
+      --azul-oscuro: #0b1936;
+      --azul-medio: #112652;
+      --azul-claro: #18346e;
+      --dorado: #eab308;
+      --rojo: #b91c1c;
+      --fondo: #f1f5f9;
+      --blanco: #ffffff;
+      --texto: #0f172a;
+      --muted: #64748b;
+      --borde: #e2e8f0;
+      --verde: #065f46;
+      --verde-bg: #ecfdf5;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(200, 155, 36, 0.09), transparent 36%),
-        radial-gradient(circle at top left, rgba(19, 49, 92, 0.08), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.5;
     }
 
-    h1, h2, .serif {
-      font-family: "Fraunces", Georgia, serif;
-      letter-spacing: -0.01em;
-    }
-
+    /* Barra de navegación superior */
     .topbar {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
       position: sticky;
       top: 0;
-      z-index: 60;
-      backdrop-filter: blur(14px);
-      background: rgba(9, 26, 50, 0.96);
-      border-bottom: 2px solid var(--gold);
-      color: #fff;
+      z-index: 100;
+      border-bottom: 3px solid var(--dorado);
+      box-shadow: 0 4px 14px rgba(11, 25, 54, 0.18);
     }
 
     .topbar-inner {
-      max-width: 1240px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0.65rem 1rem;
+      padding: 10px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .topbar-brand {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      background: none;
-      border: none;
-      color: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      padding: 0;
-      text-align: left;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
     }
 
-    .topbar-brand img {
+    .brand img {
       width: 38px;
       height: 38px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--gold);
+      border: 2px solid var(--dorado);
+      background: #fff;
     }
 
     .nav-tabs {
       display: flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.28rem;
-      order: 3;
-      width: 100%;
-      padding-top: 0.35rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    @media (min-width: 980px) {
-      .nav-tabs {
-        order: 2;
-        width: auto;
-        padding-top: 0;
-        border-top: none;
-      }
-    }
-
-    .nav-tab {
-      color: rgba(255, 255, 255, 0.84);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.44rem 0.78rem;
-      border-radius: 999px;
+    .nav-btn {
       background: transparent;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .nav-tab:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-
-    .nav-tab.active {
-      background: linear-gradient(135deg, #dfb338 0%, #c2931b 100%);
-      color: #091a32;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(200, 155, 36, 0.3);
-    }
-
-    .session-area {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      order: 2;
-    }
-
-    @media (min-width: 980px) {
-      .session-area { order: 3; }
-    }
-
-    .session-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.38rem 0.8rem;
+      border: none;
+      color: #cbd5e1;
+      padding: 8px 14px;
       border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-btn.active {
+      background: var(--dorado);
+      color: var(--azul-oscuro);
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffe7a3;
-      max-width: 240px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
     }
 
-    .dot-live {
-      width: 7px;
-      height: 7px;
+    .user-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #94a3b8;
-      flex-shrink: 0;
+      background: #22c55e;
     }
 
-    .dot-live.online { background: #4ade80; }
-
-    main {
-      max-width: 1240px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.5rem 1rem 3.5rem;
-      flex: 1;
+    /* Contenedor principal */
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
     }
 
-    .view-frame {
+    .view-section {
       display: none;
-      animation: fadeSlide 0.26s ease;
     }
 
-    .view-frame.active {
+    .view-section.active {
       display: block;
     }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-card {
-      background:
-        linear-gradient(125deg, rgba(9, 26, 50, 0.97) 0%, rgba(19, 49, 92, 0.94) 58%, rgba(72, 17, 26, 0.94) 100%);
-      color: #fff;
-      border-radius: var(--radius-lg);
-      padding: 2rem 1.5rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 4px solid var(--gold);
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    @media (min-width: 860px) {
-      .hero-card {
-        padding: 2.2rem 2rem;
-        grid-template-columns: 1.45fr 0.85fr;
-      }
-    }
-
-    .hero-emblem-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero-logo {
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--gold);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      flex-shrink: 0;
-    }
-
-    .kicker {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #ffd978;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-    }
-
-    .hero-card h1 {
-      margin: 0;
-      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
-      line-height: 1.15;
-    }
-
-    .hero-card p.lead {
-      margin: 0.7rem 0 1.2rem;
-      color: rgba(240, 246, 255, 0.88);
-      font-size: 0.95rem;
-      max-width: 58ch;
-    }
-
-    .hero-highlight {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
-      padding: 1.1rem;
-    }
-
-    .countdown-box {
-      margin-top: 0.75rem;
-      padding: 0.65rem 0.8rem;
-      border-radius: 10px;
-      background: rgba(200, 155, 36, 0.18);
-      border: 1px solid rgba(200, 155, 36, 0.45);
-      color: #ffe9a8;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.86rem;
-      padding: 0.62rem 1.08rem;
-      border-radius: var(--radius-sm);
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn:active { transform: scale(0.98); }
-    .btn-sm { padding: 0.44rem 0.82rem; font-size: 0.8rem; }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #dfb338 0%, #c2931b 100%);
-      color: #091a32;
-      font-weight: 700;
-    }
-
-    .btn-gold:hover { filter: brightness(1.06); }
-
-    .btn-ghost-light {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-
-    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); }
-
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-primary:hover { background: var(--navy-mid); }
-
-    .btn-soft { background: #e9eff8; color: var(--navy); }
-    .btn-soft:hover { background: #dbe5f3; }
-
-    .btn-danger-soft { background: #fdebec; color: var(--crimson); }
-    .btn-danger-soft:hover { background: #fad9dc; }
-
-    .btn-danger { background: var(--crimson); color: #fff; }
-    .btn-danger:hover { background: #73151b; }
-
-    .btn-approve { background: #147a46; color: #fff; padding: 0.46rem 0.88rem; font-size: 0.82rem; }
-    .btn-approve:hover { background: #0f6137; }
-
-    .section-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.4rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.4rem;
-    }
-
-    @media (min-width: 768px) {
-      .section-block { padding: 1.8rem; }
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 20px;
     }
 
     .section-header {
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.35rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
     .section-header h2 {
       margin: 0;
-      font-size: clamp(1.28rem, 2.2vw, 1.65rem);
-      color: var(--navy);
+      font-size: 1.4rem;
+      color: var(--azul-oscuro);
     }
 
-    .section-header p { margin: 0.2rem 0 0; font-size: 0.89rem; color: var(--muted); }
+    .section-header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
 
-    .badge-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.3rem 0.75rem;
+    .badge-gold {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: var(--gold-soft);
-      color: #7c5806;
-      border: 1px solid #ebd184;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
-    .noticias-grid {
+    /* Botones y formularios */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--azul-oscuro);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: var(--dorado);
+      color: var(--azul-oscuro);
+    }
+
+    .btn-danger {
+      background: var(--rojo);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #e2e8f0;
+      color: var(--texto);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .field-row-2 {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.3rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    @media (min-width: 900px) {
-      .noticias-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        align-items: start;
+    @media (max-width: 640px) {
+      .field-row-2 {
+        grid-template-columns: 1fr;
       }
     }
 
-    .noticia-principal, .ruta-panel {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface-soft);
-      overflow: hidden;
-    }
-
-    .noticia-principal img.afiche-main {
-      width: 100%;
-      max-height: 430px;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-    }
-
-    .noticia-body, .ruta-panel { padding: 1.15rem 1.25rem; }
-
-    .chips-evento { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.65rem; }
-
-    .chip-info {
-      font-size: 0.77rem;
-      font-weight: 600;
-      padding: 0.24rem 0.65rem;
-      border-radius: 999px;
-      background: #eef3fa;
-      color: var(--navy);
-    }
-
-    .chip-destacado { background: #fcebec; color: var(--crimson); }
-
-    .afiche-secundario-box {
-      margin-top: 1rem;
-      padding-top: 0.9rem;
-      border-top: 1px dashed var(--border);
-      display: grid;
-      grid-template-columns: 105px 1fr;
-      gap: 0.85rem;
-      align-items: center;
-    }
-
-    .afiche-secundario-box img {
-      width: 105px;
-      height: 105px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      cursor: zoom-in;
-    }
-
-    .agenda-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      border-radius: var(--radius-sm);
-      padding: 0.8rem 0.9rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .agenda-countdown {
-      display: inline-block;
-      margin-top: 0.35rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #7c5806;
-      background: var(--gold-soft);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
-
-    .comunicado-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.15rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .steps-ruta {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .steps-ruta li {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      border-radius: var(--radius-sm);
-      padding: 0.6rem 0.75rem;
-      font-size: 0.85rem;
-    }
-
-    .steps-ruta li.llegada { border-left-color: var(--crimson); }
-
-    .ruta-panel img.mapa-img {
-      width: 100%;
-      max-height: 250px;
-      object-fit: contain;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      cursor: zoom-in;
-      margin-top: 0.85rem;
-    }
-
-    .cumple-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.3rem;
-      align-items: center;
-    }
-
-    @media (min-width: 760px) {
-      .cumple-layout { grid-template-columns: 280px 1fr; }
-    }
-
-    .cumple-img {
-      width: 100%;
-      max-height: 390px;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-      border: 2px solid var(--gold);
-      box-shadow: var(--shadow);
-      cursor: zoom-in;
-    }
-
-    .cumple-card-texto {
-      background: linear-gradient(145deg, #fffdf6 0%, #f4f8fe 100%);
-      border: 1px solid #ead38d;
-      border-radius: var(--radius-md);
-      padding: 1.35rem;
-    }
-
-    .cumple-socios-box {
-      margin-top: 0.9rem;
-      padding: 0.8rem 0.95rem;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border);
+    .alert {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
       font-size: 0.88rem;
+      display: none;
     }
 
-    .galeria-grid {
+    .alert.ok {
+      display: block;
+      background: var(--verde-bg);
+      color: var(--verde);
+      border: 1px solid #a7f3d0;
+    }
+
+    .alert.err {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Hero / Presentaciones */
+    .hero {
+      background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-claro));
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 5px solid var(--dorado);
+    }
+
+    .hero img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--dorado);
+      background: #fff;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 640px;
+      color: #e2e8f0;
+    }
+
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.1rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
     }
 
-    @media (min-width: 560px) {
-      .galeria-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
     }
 
-    @media (min-width: 920px) {
-      .galeria-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* Galería */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
     }
 
-    .gallery-card {
-      margin: 0;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+    .gallery-item {
+      border-radius: 14px;
       overflow: hidden;
-      background: var(--surface-soft);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid var(--borde);
+      background: #fff;
     }
 
-    .gallery-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-
-    .gallery-card img {
+    .gallery-item img {
       width: 100%;
-      height: 205px;
+      height: 180px;
       object-fit: cover;
       display: block;
-      cursor: zoom-in;
     }
 
-    .gallery-meta { padding: 0.8rem 0.9rem; }
-    .gallery-meta strong { display: block; color: var(--navy); font-size: 0.93rem; margin-bottom: 0.2rem; }
-    .gallery-meta span { font-size: 0.82rem; color: var(--muted); }
-
-    .carnet-workspace {
+    /* =========================================
+       ESTILOS DEL CARNET DIGITAL INSTITUCIONAL
+       ========================================= */
+    .carnet-grid-layout {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.6rem;
+      grid-template-columns: minmax(290px, 345px) 1fr;
+      gap: 24px;
       align-items: start;
     }
 
-    @media (min-width: 900px) {
-      .carnet-workspace { grid-template-columns: 420px 1fr; }
+    @media (max-width: 820px) {
+      .carnet-grid-layout {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .carnet-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .digital-card {
-      width: 100%;
-      max-width: 390px;
-      border-radius: 22px;
-      overflow: hidden;
-      background: linear-gradient(155deg, #091a32 0%, #122d54 55%, #4a121b 100%);
-      color: #fff;
-      border: 2.5px solid var(--gold);
-      box-shadow: 0 18px 40px rgba(9, 26, 50, 0.24);
+    .carnet-card-oficial {
       position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #0b1936 0%, #112652 62%, #18346e 100%);
+      color: #ffffff;
+      padding: 20px 18px;
+      box-shadow: 0 14px 32px rgba(11, 25, 54, 0.28);
+      border-bottom: 5px solid #b91c1c;
+      text-align: center;
     }
 
-    .dc-header {
-      padding: 1rem 1.15rem 0.85rem;
+    .carnet-watermark-logo {
+      position: absolute;
+      inset: 0;
+      background: url("assets/logo-alianza.jpeg") center / 210px no-repeat;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .carnet-card-oficial > *:not(.carnet-watermark-logo) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .carnet-top-brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(0, 0, 0, 0.18);
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 16px;
     }
 
-    .dc-header img {
-      width: 46px;
-      height: 46px;
+    .carnet-top-brand img {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--gold);
+      border: 2px solid #eab308;
+      background: #ffffff;
       flex-shrink: 0;
     }
 
-    .dc-org-title { font-family: "Fraunces", Georgia, serif; font-size: 0.96rem; font-weight: 700; line-height: 1.2; color: #fff; }
-    .dc-org-sub { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: #ffd978; margin-top: 0.15rem; }
-
-    .dc-body { padding: 1.25rem 1.15rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
-
-    .dc-photo-ring {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #f4d576, #b88714);
-      margin-bottom: 0.85rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .dc-photo-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #13315c; display: block; }
-
-    .dc-role-pill {
-      font-size: 0.7rem;
+    .carnet-top-brand .inst-title {
+      font-size: 0.92rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.22rem 0.75rem;
-      border-radius: 999px;
-      background: rgba(200, 155, 36, 0.22);
-      border: 1px solid rgba(200, 155, 36, 0.55);
-      color: #ffe7a3;
-      margin-bottom: 0.45rem;
+      line-height: 1.15;
     }
 
-    .dc-name { font-family: "Fraunces", Georgia, serif; font-size: 1.32rem; font-weight: 700; line-height: 1.2; margin: 0 0 0.75rem; color: #fff; }
-
-    .dc-meta-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem; }
-
-    .dc-meta-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 0.55rem 0.65rem;
-    }
-
-    .dc-meta-label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: #ffd978; margin-bottom: 0.15rem; }
-    .dc-meta-val { font-size: 0.88rem; font-weight: 700; color: #fff; }
-
-    .dc-qr-section {
-      width: 100%;
-      background: #ffffff;
-      color: #091a32;
-      border-radius: 14px;
-      padding: 0.75rem 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      text-align: left;
-    }
-
-    #carnet-qr-box { width: 84px; height: 84px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    #carnet-qr-box img, #carnet-qr-box canvas { width: 84px !important; height: 84px !important; display: block; }
-
-    .dc-qr-text strong { display: block; font-size: 0.8rem; color: var(--navy); margin-bottom: 0.15rem; }
-    .dc-qr-text span { display: block; font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
-
-    .dc-footer {
-      padding: 0.55rem 1rem;
-      background: rgba(0, 0, 0, 0.25);
-      text-align: center;
+    .carnet-top-brand .inst-sub {
       font-size: 0.68rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.75);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
     }
 
-    .bot-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.1rem;
+    .carnet-avatar-wrap {
+      width: 106px;
+      height: 106px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #eab308, #f59e0b);
     }
 
-    .bot-messages {
-      max-height: 290px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      margin-bottom: 0.85rem;
-      padding-right: 0.25rem;
-    }
-
-    .bot-msg {
-      padding: 0.65rem 0.85rem;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      max-width: 88%;
-    }
-
-    .bot-msg.system {
-      background: #eaf0f8;
-      color: var(--navy);
-      align-self: flex-start;
-      border-bottom-left-radius: 3px;
-    }
-
-    .bot-msg.user {
-      background: var(--navy);
-      color: #fff;
-      align-self: flex-end;
-      border-bottom-right-radius: 3px;
-    }
-
-    .bot-quick-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
-
-    .bot-chip {
-      background: var(--gold-soft);
-      color: #7c5806;
-      border: 1px solid #ebd184;
-      border-radius: 999px;
-      padding: 0.3rem 0.72rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .acceso-grid { display: grid; grid-template-columns: 1fr; gap: 1.35rem; }
-    @media (min-width: 860px) { .acceso-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-    .subpanel {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.3rem;
-      margin-bottom: 1rem;
-    }
-
-    .subpanel h3 { margin: 0 0 0.35rem; font-size: 1.06rem; color: var(--navy); }
-
-    .field { margin-bottom: 0.85rem; }
-
-    .field-row-2 { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
-    @media (min-width: 560px) { .field-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-    label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
-
-    input, textarea, select {
+    .carnet-avatar-wrap img {
       width: 100%;
-      padding: 0.65rem 0.8rem;
-      border: 1px solid #cfd8e5;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: #fff;
-      color: var(--text);
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #1e293b;
+      display: block;
     }
 
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--navy-mid);
-      box-shadow: 0 0 0 3px rgba(19, 49, 92, 0.12);
-    }
-
-    textarea { min-height: 78px; resize: vertical; }
-
-    .consent-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.8rem;
-      margin-bottom: 0.9rem;
-      font-size: 0.82rem;
-    }
-
-    .consent-box input[type="checkbox"] { width: auto; margin-top: 0.18rem; }
-
-    .actions-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
-
-    .alert {
-      margin-top: 0.8rem;
-      padding: 0.7rem 0.9rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
-      font-weight: 500;
-      display: none;
-    }
-
-    .alert.ok { display: block; background: var(--ok-bg); color: var(--ok-text); border: 1px solid #b8e4c9; }
-    .alert.err { display: block; background: var(--err-bg); color: var(--err-text); border: 1px solid #f6c2c6; }
-
-    .hidden { display: none !important; }
-
-    .member-banner {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
-      color: #fff;
-      border-radius: var(--radius-md);
-      padding: 1.15rem 1.25rem;
-      margin-bottom: 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .role-subtabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
-    }
-
-    .role-subtab {
-      background: #eef3fa;
-      color: var(--navy);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.46rem 0.9rem;
-      font-family: inherit;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .role-subtab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.55rem;
-      margin: 0.65rem 0 1rem;
-    }
-
-    @media (min-width: 560px) {
-      .checklist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .check-pill {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.55rem 0.75rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .check-pill input[type="checkbox"] { width: auto; }
-
-    .check-group { display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0.4rem 0 1rem; }
-    .check-group label { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; font-weight: 500; cursor: pointer; }
-    .check-group input[type="checkbox"] { width: auto; }
-
-    .directory-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.85rem; }
-    .search-input { max-width: 270px; padding: 0.5rem 0.75rem !important; font-size: 0.85rem !important; }
-
-    .item-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 0.95rem; margin-bottom: 0.65rem; }
-    .item-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.25rem; }
-
-    .rol-badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.16rem 0.55rem; border-radius: 999px; background: #e9eff8; color: var(--navy); }
-    .rol-badge.admin { background: var(--gold-soft); color: #7c5806; }
-
-    .muted { color: var(--muted); font-size: 0.85rem; }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 12, 22, 0.86);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 1000;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal-card {
-      max-width: 780px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #fff;
-      color: var(--text);
-      border-radius: var(--radius-md);
-      padding: 1.35rem;
-    }
-
-    .lightbox-box {
-      max-width: 940px;
-      width: 100%;
-      background: #0e1a2d;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: var(--radius-md);
-      padding: 0.9rem;
-      color: #fff;
-    }
-
-    .lightbox-box img { width: 100%; max-height: 76vh; object-fit: contain; border-radius: var(--radius-sm); display: block; margin: 0 auto; }
-    .lightbox-bar { margin-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
-
-    footer {
-      text-align: center;
-      padding: 1.35rem 1rem 2rem;
-      color: var(--muted);
-      font-size: 0.83rem;
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    footer button.link-btn {
-      background: none;
-      border: none;
-      color: var(--navy-mid);
+    .carnet-rol-badge {
+      display: inline-block;
+      background: rgba(234, 179, 8, 0.18);
+      border: 1px solid rgba(234, 179, 8, 0.55);
+      color: #fde047;
+      font-size: 0.72rem;
       font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: inherit;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .carnet-nombre {
+      font-size: 1.28rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .carnet-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .carnet-meta-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .carnet-meta-box small {
+      display: block;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-bottom: 2px;
+    }
+
+    .carnet-meta-box strong {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .carnet-qr-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .carnet-qr-box .qr-texto strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .carnet-qr-box .qr-texto span {
+      font-size: 0.72rem;
+      color: #475569;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .carnet-footer-motto {
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+
+    .carnet-actions-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .carnet-form-panel {
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    /* Tabla simple */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--borde);
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
     }
   </style>
 </head>
 <body>
-  <nav class="topbar" aria-label="Navegación principal">
+  <!-- Navegación Principal -->
+  <header class="topbar">
     <div class="topbar-inner">
-      <button type="button" class="topbar-brand" data-view="presentaciones">
-        <img src="assets/logo-alianza.jpeg" alt="Emblema Alianza" onerror="this.style.display='none'" />
+      <div class="brand">
+        <img src="assets/logo-alianza.jpeg" alt="Logo Alianza" onerror="this.style.display='none'" />
         <span>Alianza Prócer Juan de Salinas</span>
-      </button>
-
-      <div class="nav-tabs" role="tablist">
-        <button type="button" class="nav-tab active" data-view="presentaciones" data-resource="presentaciones">Presentaciones</button>
-        <button type="button" class="nav-tab" data-view="cumpleanos" data-resource="cumpleanos">Cumpleaños</button>
-        <button type="button" class="nav-tab" data-view="galeria" data-resource="galeria">Galería</button>
-        <button type="button" class="nav-tab" data-view="carnet" data-resource="carnet">Carnet Digital</button>
-        <button type="button" class="nav-tab" data-view="aspirantes" data-resource="aspirantes">Bot Aspirantes</button>
-        <button type="button" class="nav-tab" id="tab-acceso-label" data-view="acceso">Acceder / Gestión</button>
       </div>
 
-      <div class="session-area">
-        <div id="estado-sesion" class="session-chip">
-          <span class="dot-live"></span>
-          <span>Invitado</span>
-        </div>
+      <nav class="nav-tabs" aria-label="Navegación principal">
+        <button class="nav-btn active" data-view="view-presentaciones">Presentaciones</button>
+        <button class="nav-btn" data-view="view-cumpleanos">Cumpleaños</button>
+        <button class="nav-btn" data-view="view-galeria">Galería</button>
+        <button class="nav-btn" data-view="view-carnet">Carnet Digital</button>
+        <button class="nav-btn" data-view="view-acceso" id="nav-btn-acceso">Acceder / Admin</button>
+      </nav>
+
+      <div class="user-pill" id="header-user-pill">
+        <span class="user-dot" id="header-user-dot" style="background:#94a3b8;"></span>
+        <span id="header-user-name">Invitado</span>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main>
-    <section id="view-presentaciones" class="view-frame active">
-      <div class="hero-card">
-        <div>
-          <div class="hero-emblem-row">
-            <img src="assets/logo-alianza.jpeg" alt="Logo Alianza" class="hero-logo" onerror="this.style.display='none'" />
-            <span class="kicker">Ex Integrantes · Banda de Guerra y Bastoneras</span>
-          </div>
-          <h1>Orgullo, hermandad y tradición salinense</h1>
-          <p class="lead">
-            Portal oficial de la <strong>Alianza Prócer Juan de Salinas</strong>. Consulta comunicados, agenda de eventos con cuenta regresiva, galería, carnet digital QR y gestión institucional.
-          </p>
-          <div class="actions-row">
-            <button type="button" class="btn btn-gold" data-view="carnet">Mi Carnet Digital</button>
-            <button type="button" class="btn btn-ghost-light" data-view="aspirantes">Bot Aspirantes</button>
-            <button type="button" class="btn btn-ghost-light" data-view="acceso">Ingresar al Portal</button>
-          </div>
-        </div>
-
-        <div class="hero-highlight">
-          <span class="hero-highlight-tag">Próxima presentación</span>
-          <h2 style="margin:0.3rem 0 0.45rem;font-size:1.15rem;color:#fff;">Desfile Quito, Luz Americana</h2>
-          <ul style="margin:0;padding-left:1.1rem;font-size:0.85rem;color:rgba(240,246,255,0.9);">
-            <li><strong>Lugar:</strong> Centro Histórico de Quito</li>
-            <li><strong>Fecha y hora:</strong> 12/12/2026 · 16h00</li>
-            <li><strong>Salida:</strong> Plaza Belmonte → Plaza 24 de Mayo</li>
-          </ul>
-          <div id="hero-countdown" class="countdown-box">Calculando cuenta regresiva...</div>
-        </div>
+  <main class="container">
+    <!-- =====================================
+         1. VISTA: PRESENTACIONES
+         ===================================== -->
+    <section id="view-presentaciones" class="view-section active">
+      <div class="hero">
+        <img src="assets/logo-alianza.jpeg" alt="Logo Alianza Prócer Juan de Salinas" onerror="this.style.display='none'" />
+        <h1>Alianza Prócer Juan de Salinas</h1>
+        <p>Banda de Guerra y Bastoneras · Disciplina, Lealtad, Unión y Tradición desde Rumiñahui.</p>
       </div>
 
-      <div class="section-block">
+      <div class="card">
         <div class="section-header">
           <div>
-            <h2>Presentaciones y agenda de actividades</h2>
-            <p>Afiches oficiales, ruta del desfile, cuenta regresiva y opción para agregar a tu calendario.</p>
+            <h2>Agenda y Comunicados</h2>
+            <p>Próximos repasos, presentaciones y avisos oficiales.</p>
           </div>
-          <span class="badge-tag">Agenda &amp; Ruta</span>
         </div>
-
-        <div class="noticias-grid">
-          <div>
-            <article class="noticia-principal">
-              <img
-                src="assets/afiche-quito-luz.jpeg"
-                alt="Afiche Desfile Quito, Luz Americana"
-                class="afiche-main"
-                data-caption="Desfile Quito, Luz Americana — Centro Histórico · 12/12/2026 · 16h00"
-              />
-              <div class="noticia-body">
-                <div class="chips-evento">
-                  <span class="chip-info chip-destacado">12/12/2026 · 16h00</span>
-                  <span class="chip-info">Centro Histórico</span>
-                  <span class="chip-info">Frente Cultural Quito Libertario</span>
-                </div>
-                <h3 style="margin:0 0 0.35rem;color:var(--navy);">Desfile Quito, Luz Americana</h3>
-                <p class="muted" style="margin:0 0 0.75rem;">
-                  Jornada de desfile y presentación institucional llevando la disciplina y tradición de la Alianza Prócer Juan de Salinas.
-                </p>
-                <div class="actions-row">
-                  <button type="button" class="btn btn-primary btn-sm" id="btn-cal-quito-luz">Agregar a mi calendario (.ics)</button>
-                  <a class="btn btn-soft btn-sm" target="_blank" rel="noopener" id="link-gcal-quito-luz" href="#">Google Calendar</a>
-                </div>
-
-                <div class="afiche-secundario-box">
-                  <img
-                    src="assets/afiche-ruminal.jpeg"
-                    alt="Desde Rumiñahui a Quito"
-                    data-caption="Alianza Prócer Juan de Salinas — ¿Están listos para llevar el orgullo salinense desde Rumiñahui a Quito?"
-                  />
-                  <div>
-                    <strong style="display:block;color:var(--navy);font-size:0.92rem;">Desde Rumiñahui a Quito</strong>
-                    <span class="muted">Convocatoria de ex integrantes de banda de guerra y bastoneras.</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <div class="subpanel" style="margin-top:1.15rem;">
-              <h3>Agenda de repasos y eventos</h3>
-              <p class="muted" style="margin-top:0;">Con cuenta regresiva y descarga de evento para tu calendario.</p>
-              <div id="lista-agenda-eventos"></div>
-            </div>
-          </div>
-
-          <aside class="ruta-panel">
-            <h3 style="margin:0 0 0.55rem;color:var(--navy);">Ruta del desfile</h3>
-            <ul class="steps-ruta">
-              <li><strong>1. Concentración y salida:</strong> Exteriores de la Plaza Belmonte.</li>
-              <li><strong>2. Recorrido:</strong> Calles Vicente León, Oriente, Vargas, Manabí, Venezuela, Sucre y García Moreno (Morales).</li>
-              <li class="llegada"><strong>3. Llegada:</strong> Plaza 24 de Mayo.</li>
-            </ul>
-            <img
-              src="assets/ruta-desfile.jpeg"
-              alt="Mapa de ruta del desfile"
-              class="mapa-img"
-              data-caption="Ruta del Desfile Quito Luz Americana — Salida Plaza Belmonte a Plaza 24 de Mayo"
-            />
-          </aside>
-        </div>
-      </div>
-
-      <div class="section-block">
-        <div class="section-header">
-          <div>
-            <h2>Noticias, oficios y comunicados</h2>
-            <p>Publicaciones oficiales con fecha para convocatorias, resoluciones y agradecimientos.</p>
-          </div>
-          <span class="badge-tag">Comunicados</span>
-        </div>
-        <div id="lista-comunicados"></div>
+        <div id="lista-agenda-publica">Cargando agenda...</div>
       </div>
     </section>
 
-    <section id="view-cumpleanos" class="view-frame">
-      <div class="section-block">
+    <!-- =====================================
+         2. VISTA: CUMPLEAÑOS
+         ===================================== -->
+    <section id="view-cumpleanos" class="view-section">
+      <div class="card">
         <div class="section-header">
           <div>
-            <h2>Felicitaciones de cumpleaños</h2>
-            <p>Celebramos la vida y hermandad de los integrantes de la Alianza.</p>
+            <h2>Cumpleaños de Socios</h2>
+            <p>Celebrando a los integrantes de la Alianza.</p>
           </div>
-          <span class="badge-tag">Familia Alianza</span>
         </div>
+        <div id="lista-cumpleanos">Inicia sesión para ver el listado de cumpleaños de los socios activos.</div>
+      </div>
+    </section>
 
-        <div class="cumple-layout">
-          <img
-            src="assets/cumple-andy.jpeg"
-            alt="Tarjeta de cumpleaños Andy Muñoz"
-            class="cumple-img"
-            data-caption="¡Feliz Cumpleaños! Andy Muñoz — De parte de la familia de Alianza"
-          />
-          <div class="cumple-card-texto">
-            <span class="kicker" style="background:var(--gold-soft);color:#7c5806;border:1px solid #ebd184;">Saludo destacado</span>
-            <h3 style="margin:0.45rem 0;font-size:1.3rem;color:var(--navy);">¡Feliz Cumpleaños, Andy Muñoz!</h3>
-            <p style="margin:0;">
-              De parte de toda la familia de <strong>Alianza Prócer Juan de Salinas</strong>, te deseamos salud, alegría y muchos años más compartiendo esta hermandad.
-            </p>
-            <div id="cumpleanos-socios-hoy" class="cumple-socios-box muted">
-              Inicia sesión en el portal para consultar automáticamente los cumpleaños del día en el directorio de socios activos.
-            </div>
+    <!-- =====================================
+         3. VISTA: GALERÍA
+         ===================================== -->
+    <section id="view-galeria" class="view-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>Galería Institucional</h2>
+            <p>Momentos destacados de nuestras presentaciones y encuentros.</p>
           </div>
+        </div>
+        <div class="gallery-grid" id="galeria-grid">
+          <div class="gallery-item"><img src="assets/desfile-1.jpeg" alt="Desfile 1" onerror="this.parentElement.style.display='none'" /></div>
+          <div class="gallery-item"><img src="assets/desfile-2.jpeg" alt="Desfile 2" onerror="this.parentElement.style.display='none'" /></div>
+          <div class="gallery-item"><img src="assets/desfile-3.jpeg" alt="Desfile 3" onerror="this.parentElement.style.display='none'" /></div>
+          <div class="gallery-item"><img src="assets/desfile-4.jpeg" alt="Desfile 4" onerror="this.parentElement.style.display='none'" /></div>
+          <div class="gallery-item"><img src="assets/desfile-5.jpeg" alt="Desfile 5" onerror="this.parentElement.style.display='none'" /></div>
+          <div class="gallery-item"><img src="assets/desfile-6.jpeg" alt="Desfile 6" onerror="this.parentElement.style.display='none'" /></div>
+          <div class="gallery-item"><img src="assets/desfile-7.jpeg" alt="Desfile 7" onerror="this.parentElement.style.display='none'" /></div>
         </div>
       </div>
     </section>
 
-    <section id="view-galeria" class="view-frame">
-      <div class="section-block">
+    <!-- =====================================
+         4. VISTA: CARNET DIGITAL INSTITUCIONAL
+         ===================================== -->
+    <section id="view-carnet" class="view-section">
+      <div class="card">
         <div class="section-header">
           <div>
-            <h2>Galería de presentaciones</h2>
-            <p>Haz clic en cualquier fotografía para abrirla en tamaño completo.</p>
+            <h2>Carnet Digital Institucional</h2>
+            <p>Credencial oficial con código QR de validación institucional.</p>
           </div>
-          <span class="badge-tag">7 fotografías</span>
+          <span class="badge-gold">Credencial Oficial</span>
         </div>
 
-        <div class="galeria-grid">
-          <figure class="gallery-card">
-            <img src="assets/desfile-1.jpeg" alt="Bastoneras en marcha" data-caption="Bastoneras en marcha — Recorrido por calles del Centro Histórico" />
-            <figcaption class="gallery-meta">
-              <strong>Bastoneras en marcha</strong>
-              <span>Recorrido en calles del Centro Histórico</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/desfile-2.jpeg" alt="Pancarta institucional" data-caption="Pancarta institucional — Ex integrantes · Disciplina, lealtad, unión y tradición" />
-            <figcaption class="gallery-meta">
-              <strong>Pancarta institucional</strong>
-              <span>Disciplina, lealtad, unión y tradición</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/desfile-3.jpeg" alt="Coordinación y gala" data-caption="Coordinación y gala — Presentación de bastoneras" />
-            <figcaption class="gallery-meta">
-              <strong>Coordinación y gala</strong>
-              <span>Presentación de bastoneras</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/desfile-4.jpeg" alt="Banda de Guerra" data-caption="Banda de Guerra — Integrantes en desfile" />
-            <figcaption class="gallery-meta">
-              <strong>Banda de Guerra</strong>
-              <span>Compromiso y presencia institucional</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/desfile-5.jpeg" alt="Formación nocturna" data-caption="Formación nocturna — Retrato grupal de integrantes" />
-            <figcaption class="gallery-meta">
-              <strong>Formación nocturna</strong>
-              <span>Retrato grupal de integrantes</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/desfile-6.jpeg" alt="Avance en desfile" data-caption="Avance en desfile — Bastón mayor y percusión" />
-            <figcaption class="gallery-meta">
-              <strong>Avance en desfile</strong>
-              <span>Bastón mayor y percusión</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/desfile-7.jpeg" alt="Centro Histórico" data-caption="Centro Histórico — Desfile con acompañamiento del público" />
-            <figcaption class="gallery-meta">
-              <strong>Centro Histórico</strong>
-              <span>Acompañamiento del público en la ruta</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-carnet" class="view-frame">
-      <div class="section-block">
-        <div class="section-header">
+        <div class="carnet-grid-layout">
+          <!-- Tarjeta visual del Carnet -->
           <div>
-            <h2 id="titulo-vista-carnet">Carnet Digital Institucional</h2>
-            <p id="subtitulo-vista-carnet">Credencial oficial con código QR verificable al escanear.</p>
-          </div>
-          <span id="badge-estado-carnet" class="badge-tag">Credencial Oficial</span>
-        </div>
+            <div id="carnet-capture-area" class="carnet-card-oficial">
+              <div class="carnet-watermark-logo" aria-hidden="true"></div>
 
-        <div id="aviso-qr-escaneado" class="alert ok hidden" style="margin-top:0;margin-bottom:1.25rem;">
-          Verificación por código QR: Credencial oficial de miembro activo de Alianza Prócer Juan de Salinas.
-        </div>
-
-        <div class="carnet-workspace">
-          <div class="carnet-wrapper">
-            <div id="tarjeta-carnet-digital" class="digital-card">
-              <div class="dc-header">
-                <img src="assets/logo-alianza.jpeg" alt="Escudo Alianza" crossorigin="anonymous" />
+              <div class="carnet-top-brand">
+                <img
+                  id="carnet-logo-img"
+                  src="assets/logo-alianza.jpeg"
+                  alt="Logo Alianza Prócer Juan de Salinas"
+                  crossorigin="anonymous"
+                />
                 <div>
-                  <div class="dc-org-title">Alianza Prócer Juan de Salinas</div>
-                  <div class="dc-org-sub">Banda de Guerra y Bastoneras</div>
+                  <div class="inst-title">Alianza Prócer Juan de Salinas</div>
+                  <div class="inst-sub">Banda de Guerra y Bastoneras</div>
                 </div>
               </div>
 
-              <div class="dc-body">
-                <div class="dc-photo-ring">
-                  <img id="carnet-foto-img" src="assets/logo-alianza.jpeg" alt="Foto del socio" crossorigin="anonymous" />
+              <div class="carnet-avatar-wrap">
+                <img
+                  id="carnet-foto-img"
+                  src="assets/logo-alianza.jpeg"
+                  alt="Fotografía del socio"
+                  crossorigin="anonymous"
+                />
+              </div>
+
+              <div id="carnet-rol-texto" class="carnet-rol-badge">SOCIO</div>
+              <h3 id="carnet-nombre-texto" class="carnet-nombre">Inicia sesión</h3>
+
+              <div class="carnet-meta-grid">
+                <div class="carnet-meta-box">
+                  <small>Promoción</small>
+                  <strong id="carnet-promo-texto">—</strong>
                 </div>
-
-                <span id="carnet-rol-badge" class="dc-role-pill">Miembro Activo</span>
-                <h3 id="carnet-nombre-txt" class="dc-name">Nombre del Integrante</h3>
-
-                <div class="dc-meta-grid">
-                  <div class="dc-meta-box">
-                    <span class="dc-meta-label">Promoción</span>
-                    <span id="carnet-promo-txt" class="dc-meta-val">—</span>
-                  </div>
-                  <div class="dc-meta-box">
-                    <span class="dc-meta-label">Instrumento / Sección</span>
-                    <span id="carnet-instrumento-txt" class="dc-meta-val">—</span>
-                  </div>
-                </div>
-
-                <div class="dc-qr-section">
-                  <div id="carnet-qr-box"></div>
-                  <div class="dc-qr-text">
-                    <strong>Escanea para verificar</strong>
-                    <span>Muestra este carnet digital oficial en el portal de la Alianza.</span>
-                  </div>
+                <div class="carnet-meta-box">
+                  <small>Instrumento / Sección</small>
+                  <strong id="carnet-inst-texto">—</strong>
                 </div>
               </div>
 
-              <div class="dc-footer">Disciplina · Lealtad · Unión · Tradición</div>
+              <div class="carnet-qr-box">
+                <div id="carnet-qr-contenedor"></div>
+                <div class="qr-texto">
+                  <strong>Escanea para verificar</strong>
+                  <span id="carnet-qr-resumen">Confirma pertenencia y estado activo en la Alianza.</span>
+                </div>
+              </div>
+
+              <div class="carnet-footer-motto">Disciplina · Lealtad · Unión · Tradición</div>
             </div>
 
-            <div class="actions-row" style="justify-content:center;">
-              <button type="button" id="btn-descargar-carnet" class="btn btn-primary">Descargar Carnet (PNG)</button>
-              <button type="button" id="btn-copiar-link-carnet" class="btn btn-soft">Copiar enlace QR</button>
+            <div class="carnet-actions-bar">
+              <button type="button" id="btn-descargar-carnet-png" class="btn btn-primary">
+                Descargar Carnet (PNG)
+              </button>
             </div>
-            <div id="alerta-carnet-accion" class="alert"></div>
           </div>
 
-          <div id="carnet-panel-edicion" class="subpanel">
-            <div id="carnet-invitado-aviso">
-              <h3>Vista previa o ingreso de socio</h3>
-              <p class="muted">Inicia sesión con tu cuenta para cargar tus datos oficiales, o prueba una vista previa aquí.</p>
-              <div class="actions-row" style="margin-bottom:1rem;">
-                <button type="button" class="btn btn-gold" data-view="acceso">Iniciar sesión</button>
-              </div>
+          <!-- Panel de edición (con selector exclusivo para Admin) -->
+          <div class="carnet-form-panel">
+            <h3 style="margin:0 0 14px;">Datos del Carnet Digital</h3>
+
+            <!-- Selector de todos los socios: SOLO VISIBLE PARA ADMIN -->
+            <div id="admin-selector-carnet-wrap" class="field" style="display:none; margin-bottom:14px;">
+              <label for="select-socio-carnet">Seleccionar socio para ver o editar carnet (Admin)</label>
+              <select id="select-socio-carnet"></select>
             </div>
 
-            <form id="form-carnet-datos">
-              <h3>Datos del Carnet Digital</h3>
+            <form id="form-editar-carnet">
               <div class="field">
                 <label for="carnet-input-nombre">Nombre y Apellido</label>
-                <input type="text" id="carnet-input-nombre" placeholder="Ej. Andy Muñoz" />
+                <input type="text" id="carnet-input-nombre" required placeholder="Nombre y Apellido" />
               </div>
+
               <div class="field-row-2">
                 <div class="field">
                   <label for="carnet-input-promo">Promoción</label>
-                  <input type="text" id="carnet-input-promo" placeholder="Ej. 2014" />
+                  <input type="text" id="carnet-input-promo" placeholder="Ej. 2012" />
                 </div>
                 <div class="field">
-                  <label for="carnet-input-instrumento">Instrumento / Sección</label>
-                  <input type="text" id="carnet-input-instrumento" list="lista-instrumentos" placeholder="Ej. Lira, Tambor, Bastonera..." />
-                  <datalist id="lista-instrumentos">
-                    <option value="Bastonera"></option>
-                    <option value="Bastón Mayor"></option>
-                    <option value="Tambor / Redoblante"></option>
-                    <option value="Lira"></option>
-                    <option value="Trompeta / Clarín"></option>
-                    <option value="Platillos"></option>
-                    <option value="Bombo"></option>
-                  </datalist>
+                  <label for="carnet-input-inst">Instrumento / Sección</label>
+                  <input type="text" id="carnet-input-inst" placeholder="Ej. Tambor / Redoblante" />
                 </div>
               </div>
+
               <div class="field">
-                <label for="carnet-input-foto-file">Fotografía del socio</label>
-                <input type="file" id="carnet-input-foto-file" accept="image/*" />
+                <label for="carnet-input-archivo">Fotografía del socio</label>
+                <input type="file" id="carnet-input-archivo" accept="image/*" />
               </div>
+
               <div class="field">
-                <label for="carnet-input-foto-url">O enlace de fotografía (opcional)</label>
-                <input type="url" id="carnet-input-foto-url" placeholder="https://..." />
+                <label for="carnet-input-url">O enlace de fotografía (opcional)</label>
+                <input type="url" id="carnet-input-url" placeholder="https://..." />
               </div>
-              <button type="submit" class="btn btn-primary">Guardar carnet</button>
+
+              <button type="submit" id="btn-guardar-carnet" class="btn btn-primary">
+                Guardar carnet
+              </button>
+
+              <div id="carnet-alerta" class="alert" role="alert"></div>
             </form>
-            <div id="alerta-carnet-save" class="alert"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="view-aspirantes" class="view-frame">
-      <div class="section-block">
-        <div class="section-header">
-          <div>
-            <h2>Asistente de captación de aspirantes y colaboradores</h2>
-            <p>Responde paso a paso para registrar tu perfil como ex integrante, aspirante o colaborador.</p>
-          </div>
-          <span class="badge-tag">Bot Guiado</span>
-        </div>
-
-        <div class="bot-box">
-          <div id="bot-messages" class="bot-messages"></div>
-          <div id="bot-quick-chips" class="bot-quick-chips"></div>
-          <form id="form-bot-step" class="actions-row">
-            <input type="text" id="bot-input" placeholder="Escribe tu respuesta aquí..." style="flex:1;min-width:200px;" required />
-            <button type="submit" class="btn btn-primary">Responder</button>
-            <button type="button" id="btn-bot-reiniciar" class="btn btn-soft">Reiniciar</button>
+    <!-- =====================================
+         5. VISTA: ACCEDER / PANEL ADMIN
+         ===================================== -->
+    <section id="view-acceso" class="view-section">
+      <!-- Bloque Invitado (Login + Solicitud) -->
+      <div id="bloque-invitado" class="grid-2">
+        <div class="card">
+          <h2 style="margin-top:0;">Iniciar Sesión</h2>
+          <form id="form-login">
+            <div class="field">
+              <label for="login-email">Correo electrónico</label>
+              <input type="email" id="login-email" required placeholder="tu@correo.com" />
+            </div>
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <input type="password" id="login-password" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn btn-primary">Ingresar</button>
+            <div id="login-alerta" class="alert"></div>
           </form>
-          <div id="alerta-bot" class="alert"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-acceso" class="view-frame">
-      <div id="bloque-invitado" class="section-block">
-        <div class="section-header">
-          <div>
-            <h2>Acceso al portal y solicitudes</h2>
-            <p>Inicia sesión con tu cuenta o envía tu solicitud de ingreso.</p>
-          </div>
-          <span class="badge-tag">Portal Seguro</span>
         </div>
 
-        <div class="acceso-grid">
-          <div class="subpanel">
-            <h3>Iniciar sesión</h3>
-            <p class="muted" style="margin-top:0;">Acceso para socios y administración.</p>
-            <form id="form-login">
+        <div class="card">
+          <h2 style="margin-top:0;">Solicitar Ingreso</h2>
+          <form id="form-solicitud">
+            <div class="field">
+              <label for="sol-nombre">Nombre y Apellido *</label>
+              <input type="text" id="sol-nombre" required />
+            </div>
+            <div class="field-row-2">
               <div class="field">
-                <label for="login-email">Correo electrónico</label>
-                <input type="email" id="login-email" required placeholder="correo@ejemplo.com" />
-              </div>
-              <div class="field">
-                <label for="login-password">Contraseña</label>
-                <input type="password" id="login-password" required placeholder="••••••••" />
-              </div>
-              <div class="actions-row">
-                <button type="submit" class="btn btn-primary">Ingresar al portal</button>
-                <button type="button" id="btn-recuperar-clave" class="btn btn-soft btn-sm">Recuperar contraseña</button>
-              </div>
-            </form>
-            <div id="alerta-login" class="alert"></div>
-          </div>
-
-          <div class="subpanel">
-            <h3>Solicitar ingreso / contacto</h3>
-            <p class="muted" style="margin-top:0;">¿Deseas unirte o colaborar con la Alianza?</p>
-            <form id="form-solicitud">
-              <div class="field">
-                <label for="sol-nombre">Nombre completo *</label>
-                <input type="text" id="sol-nombre" required placeholder="Nombre y apellido" />
-              </div>
-              <div class="field-row-2">
-                <div class="field">
-                  <label for="sol-promocion">Promoción</label>
-                  <input type="text" id="sol-promocion" placeholder="Ej. 2012" />
-                </div>
-                <div class="field">
-                  <label for="sol-telefono">Teléfono</label>
-                  <input type="tel" id="sol-telefono" placeholder="099..." />
-                </div>
+                <label for="sol-promo">Promoción</label>
+                <input type="text" id="sol-promo" placeholder="Ej. 2015" />
               </div>
               <div class="field">
-                <label for="sol-correo">Correo electrónico</label>
-                <input type="email" id="sol-correo" placeholder="correo@ejemplo.com" />
+                <label for="sol-tel">Teléfono</label>
+                <input type="text" id="sol-tel" />
               </div>
-              <div class="field">
-                <label for="sol-mensaje">Mensaje</label>
-                <textarea id="sol-mensaje" placeholder="Promoción, instrumento o tipo de colaboración"></textarea>
-              </div>
-              <label class="consent-box">
-                <input type="checkbox" id="sol-consentimiento" required />
-                <span>
-                  Acepto el tratamiento de mis datos y fotografías conforme a la
-                  <button type="button" class="link-btn" id="btn-abrir-privacidad-sol">Política de Privacidad</button>
-                  de la Alianza Prócer Juan de Salinas.
-                </span>
-              </label>
-              <button type="submit" class="btn btn-primary">Enviar solicitud</button>
-            </form>
-            <div id="alerta-solicitud" class="alert"></div>
-          </div>
+            </div>
+            <div class="field">
+              <label for="sol-correo">Correo electrónico</label>
+              <input type="email" id="sol-correo" />
+            </div>
+            <div class="field">
+              <label for="sol-msg">Mensaje</label>
+              <textarea id="sol-msg" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold">Enviar solicitud</button>
+            <div id="sol-alerta" class="alert"></div>
+          </form>
         </div>
       </div>
 
-      <div id="bloque-autenticado" class="section-block hidden">
-        <div class="member-banner">
-          <div>
-            <span class="kicker" id="member-role-kicker">Sesión Activa</span>
-            <h2 id="member-welcome-title" style="margin:0.3rem 0 0;font-size:1.35rem;color:#fff;">Bienvenido</h2>
-            <p id="member-welcome-sub" style="margin:0.15rem 0 0;font-size:0.86rem;color:rgba(255,255,255,0.85);"></p>
+      <!-- Bloque Autenticado (Socio / Admin) -->
+      <div id="bloque-autenticado" style="display:none;">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2 id="panel-titulo">Mi Espacio</h2>
+              <p id="panel-subtitulo">Gestiona tu información y permisos.</p>
+            </div>
+            <button type="button" id="btn-logout" class="btn btn-outline">Cerrar sesión</button>
           </div>
-          <div class="actions-row">
-            <button type="button" class="btn btn-gold" data-view="carnet">Mi Carnet QR</button>
-            <button type="button" id="btn-refrescar-datos" class="btn btn-ghost-light">Actualizar</button>
-            <button type="button" id="btn-logout" class="btn btn-danger-soft">Cerrar sesión</button>
-          </div>
-        </div>
 
-        <div class="role-subtabs">
-          <button type="button" class="role-subtab active" data-subtab="sub-perfil">Mi Perfil</button>
-          <button type="button" class="role-subtab" data-subtab="sub-directorio" data-resource="directorio">Directorio</button>
-          <button type="button" id="btn-subtab-publicar" class="role-subtab hidden" data-subtab="sub-publicar">Publicar Noticias y Agenda</button>
-          <button type="button" id="btn-subtab-usuarios" class="role-subtab hidden" data-subtab="sub-usuarios">Crear Usuarios y Roles</button>
-          <button type="button" id="btn-subtab-solicitudes" class="role-subtab hidden" data-subtab="sub-solicitudes">
-            Solicitudes (<span id="badge-count-sol">0</span>)
-          </button>
-        </div>
-
-        <div id="sub-perfil" class="role-subview">
-          <div class="subpanel">
-            <h3>Mi perfil y privacidad</h3>
-            <p class="muted" style="margin-top:0;">Actualiza tu nombre, datos personales y preferencias de visibilidad.</p>
-            <form id="form-privacidad">
+          <!-- Crear Usuario (Solo Admin) -->
+          <div id="admin-crear-usuario-card" style="display:none; margin-top:16px; padding-top:16px; border-top:1px solid var(--borde);">
+            <h3 style="margin-top:0;">Crear Usuario / Ficha de Integrante (Admin)</h3>
+            <form id="form-crear-usuario">
               <div class="field-row-2">
-                <div class="field">
-                  <label for="perfil-nombre">Nombre completo</label>
-                  <input type="text" id="perfil-nombre" required />
-                </div>
-                <div class="field">
-                  <label for="perfil-telefono">Teléfono</label>
-                  <input type="tel" id="perfil-telefono" placeholder="099..." />
-                </div>
-              </div>
-              <div class="field-row-2">
-                <div class="field">
-                  <label for="perfil-promocion">Promoción</label>
-                  <input type="text" id="perfil-promocion" />
-                </div>
-                <div class="field">
-                  <label for="perfil-instrumento">Instrumento / Sección</label>
-                  <input type="text" id="perfil-instrumento" />
-                </div>
-              </div>
-              <div class="field">
-                <label for="perfil-nacimiento">Fecha de nacimiento</label>
-                <input type="date" id="perfil-nacimiento" />
-              </div>
-              <div class="check-group">
-                <label><input type="checkbox" id="perfil-tel-visible" /> Mostrar teléfono en directorio</label>
-                <label><input type="checkbox" id="perfil-correo-visible" /> Mostrar correo en directorio</label>
-              </div>
-              <label class="consent-box">
-                <input type="checkbox" id="perfil-consentimiento" />
-                <span>Confirmo consentimiento para uso institucional de mis datos y fotografía en el portal.</span>
-              </label>
-              <button type="submit" class="btn btn-primary">Guardar mis datos</button>
-            </form>
-            <div id="alerta-privacidad" class="alert"></div>
-          </div>
-        </div>
-
-        <div id="sub-directorio" class="role-subview hidden">
-          <div class="subpanel">
-            <div class="directory-toolbar">
-              <h3 style="margin:0;">Directorio de socios y usuarios</h3>
-              <input type="search" id="buscar-socio" class="search-input" placeholder="Buscar por nombre, promo o instrumento..." />
-            </div>
-
-            <div id="panel-editar-usuario-admin" class="subpanel hidden" style="background:#fffdf6;border-color:#ebd184;">
-              <h4 style="margin:0 0 0.5rem;color:var(--navy);">Editar información del usuario seleccionado (Admin)</h4>
-              <form id="form-editar-usuario-admin">
-                <input type="hidden" id="edit-usr-id" />
-                <div class="field-row-2">
-                  <div class="field">
-                    <label for="edit-usr-nombre">Nombre completo *</label>
-                    <input type="text" id="edit-usr-nombre" required />
-                  </div>
-                  <div class="field">
-                    <label for="edit-usr-correo">Correo electrónico</label>
-                    <input type="email" id="edit-usr-correo" />
-                  </div>
-                </div>
-                <div class="field-row-2">
-                  <div class="field">
-                    <label for="edit-usr-telefono">Teléfono</label>
-                    <input type="tel" id="edit-usr-telefono" />
-                  </div>
-                  <div class="field">
-                    <label for="edit-usr-rol">Rol / Tipo de usuario</label>
-                    <select id="edit-usr-rol">
-                      <option value="socio">Socio</option>
-                      <option value="colaborador">Colaborador</option>
-                      <option value="directiva">Directiva</option>
-                      <option value="admin">Admin</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="field-row-2">
-                  <div class="field">
-                    <label for="edit-usr-promo">Promoción</label>
-                    <input type="text" id="edit-usr-promo" />
-                  </div>
-                  <div class="field">
-                    <label for="edit-usr-instrumento">Instrumento / Sección</label>
-                    <input type="text" id="edit-usr-instrumento" />
-                  </div>
-                </div>
-                <div class="actions-row">
-                  <button type="submit" class="btn btn-approve btn-sm">Guardar cambios del usuario</button>
-                  <button type="button" id="btn-cancelar-edicion-usr" class="btn btn-soft btn-sm">Cancelar</button>
-                </div>
-              </form>
-              <div id="alerta-editar-usuario" class="alert"></div>
-            </div>
-
-            <div id="alerta-directorio-admin" class="alert"></div>
-            <div id="lista-directorio" class="muted">Cargando directorio...</div>
-          </div>
-        </div>
-
-        <div id="sub-publicar" class="role-subview hidden">
-          <div class="acceso-grid">
-            <div class="subpanel">
-              <h3>Publicar comunicado / noticia</h3>
-              <form id="form-nuevo-comunicado">
-                <div class="field">
-                  <label for="com-titulo">Título *</label>
-                  <input type="text" id="com-titulo" required placeholder="Ej. Convocatoria ensayo general" />
-                </div>
-                <div class="field-row-2">
-                  <div class="field">
-                    <label for="com-tipo">Tipo</label>
-                    <select id="com-tipo">
-                      <option value="Comunicado">Comunicado</option>
-                      <option value="Convocatoria">Convocatoria</option>
-                      <option value="Oficio">Oficio</option>
-                      <option value="Agradecimiento">Agradecimiento</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="com-fecha">Fecha *</label>
-                    <input type="date" id="com-fecha" required />
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="com-contenido">Detalle *</label>
-                  <textarea id="com-contenido" required placeholder="Escribe el mensaje oficial para la comunidad..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">Publicar comunicado</button>
-              </form>
-              <div id="alerta-comunicado" class="alert"></div>
-            </div>
-
-            <div class="subpanel">
-              <h3>Agregar repaso o evento a la agenda</h3>
-              <form id="form-nuevo-evento">
-                <div class="field">
-                  <label for="ev-titulo">Nombre del repaso o presentación *</label>
-                  <input type="text" id="ev-titulo" required placeholder="Ej. Repaso general Banda y Bastoneras" />
-                </div>
-                <div class="field-row-2">
-                  <div class="field">
-                    <label for="ev-fecha">Fecha y hora *</label>
-                    <input type="datetime-local" id="ev-fecha" required />
-                  </div>
-                  <div class="field">
-                    <label for="ev-lugar">Lugar *</label>
-                    <input type="text" id="ev-lugar" required placeholder="Ej. Plaza Belmonte" />
-                  </div>
-                </div>
-                <button type="submit" class="btn btn-primary">Agregar a agenda</button>
-              </form>
-              <div id="alerta-evento" class="alert"></div>
-            </div>
-          </div>
-        </div>
-
-        <div id="sub-usuarios" class="role-subview hidden">
-          <div class="acceso-grid">
-            <div class="subpanel">
-              <h3>Crear usuario / ficha de integrante</h3>
-              <p class="muted" style="margin-top:0;">Registra al integrante con su rol, asigna recursos con el checklist y guarda.</p>
-              <form id="form-crear-usuario">
                 <div class="field">
                   <label for="new-usr-nombre">Nombre y Apellido *</label>
-                  <input type="text" id="new-usr-nombre" required placeholder="Nombre completo" />
+                  <input type="text" id="new-usr-nombre" required />
                 </div>
-                <div class="field-row-2">
-                  <div class="field">
-                    <label for="new-usr-correo">Correo electrónico *</label>
-                    <input type="email" id="new-usr-correo" required placeholder="socio@correo.com" />
-                  </div>
-                  <div class="field">
-                    <label for="new-usr-clave">Contraseña inicial (generada por Admin) *</label>
-                    <input type="text" id="new-usr-clave" required minlength="6" placeholder="Ej. Alianza2026*" />
-                  </div>
+                <div class="field">
+                  <label for="new-usr-correo">Correo electrónico *</label>
+                  <input type="email" id="new-usr-correo" required placeholder="socio@gmail.com" />
                 </div>
-                <div class="field-row-2">
-                  <div class="field">
-                    <label for="new-usr-rol">Rol asignado *</label>
-                    <select id="new-usr-rol">
-                      <option value="socio">Socio</option>
-                      <option value="colaborador">Colaborador</option>
-                      <option value="directiva">Directiva</option>
-                      <option value="admin">Admin (acceso total)</option>
-                    </select>
-                  </div>
+              </div>
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="new-usr-clave">Contraseña inicial *</label>
+                  <input type="text" id="new-usr-clave" required minlength="6" placeholder="Ej. Alianza2026*" />
                 </div>
-                <div class="field-row-2">
-                  <div class="field">
-                    <label for="new-usr-promo">Promoción</label>
-                    <input type="text" id="new-usr-promo" placeholder="Ej. 2015" />
-                  </div>
-                  <div class="field">
-                    <label for="new-usr-instrumento">Instrumento / Sección</label>
-                    <input type="text" id="new-usr-instrumento" placeholder="Ej. Tambor, Lira, Bastonera" />
-                  </div>
+                <div class="field">
+                  <label for="new-usr-rol">Rol asignado *</label>
+                  <select id="new-usr-rol">
+                    <option value="socio">Socio</option>
+                    <option value="colaborador">Colaborador</option>
+                    <option value="directiva">Directiva</option>
+                    <option value="admin">Admin</option>
+                  </select>
                 </div>
-
-                <label style="margin-top:0.4rem;">Checklist de recursos permitidos para este usuario/rol:</label>
-                <div class="checklist-grid" id="checklist-nuevo-usuario">
-                  <label class="check-pill"><input type="checkbox" value="presentaciones" checked /> Presentaciones y Agenda</label>
-                  <label class="check-pill"><input type="checkbox" value="cumpleanos" checked /> Cumpleaños</label>
-                  <label class="check-pill"><input type="checkbox" value="galeria" checked /> Galería de Fotos</label>
-                  <label class="check-pill"><input type="checkbox" value="carnet" checked /> Carnet Digital QR</label>
-                  <label class="check-pill"><input type="checkbox" value="aspirantes" checked /> Bot Aspirantes</label>
-                  <label class="check-pill"><input type="checkbox" value="directorio" checked /> Directorio de Socios</label>
+              </div>
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="new-usr-promo">Promoción</label>
+                  <input type="text" id="new-usr-promo" placeholder="Ej. 2012" />
                 </div>
-
-                <button type="submit" class="btn btn-primary">Crear ficha y asignar permisos</button>
-              </form>
+                <div class="field">
+                  <label for="new-usr-instrumento">Instrumento / Sección</label>
+                  <input type="text" id="new-usr-instrumento" placeholder="Ej. Tambor" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Crear ficha y asignar permisos</button>
               <div id="alerta-crear-usuario" class="alert"></div>
-            </div>
-
-            <div class="subpanel">
-              <h3>Checklist de recursos por rol y usuario</h3>
-              <p class="muted" style="margin-top:0;">
-                El rol <strong>admin</strong> siempre mantiene acceso total a todos los recursos. Aquí puedes marcar/desmarcar recursos por rol base o por usuario registrado.
-              </p>
-
-              <div class="field">
-                <label for="select-usuario-permisos">Seleccionar usuario o rol</label>
-                <select id="select-usuario-permisos">
-                  <option value="rol:socio">Rol base: Socio</option>
-                  <option value="rol:colaborador">Rol base: Colaborador</option>
-                  <option value="rol:directiva">Rol base: Directiva</option>
-                </select>
-              </div>
-
-              <div class="checklist-grid" id="checklist-editor-permisos">
-                <label class="check-pill"><input type="checkbox" data-perm="presentaciones" /> Presentaciones y Agenda</label>
-                <label class="check-pill"><input type="checkbox" data-perm="cumpleanos" /> Cumpleaños</label>
-                <label class="check-pill"><input type="checkbox" data-perm="galeria" /> Galería de Fotos</label>
-                <label class="check-pill"><input type="checkbox" data-perm="carnet" /> Carnet Digital QR</label>
-                <label class="check-pill"><input type="checkbox" data-perm="aspirantes" /> Bot Aspirantes</label>
-                <label class="check-pill"><input type="checkbox" data-perm="directorio" /> Directorio de Socios</label>
-              </div>
-
-              <button type="button" id="btn-guardar-checklist" class="btn btn-approve">Guardar checklist de acceso</button>
-              <div id="alerta-checklist" class="alert"></div>
-            </div>
+            </form>
           </div>
         </div>
 
-        <div id="sub-solicitudes" class="role-subview hidden">
-          <div class="subpanel">
-            <div class="item-top" style="margin-bottom:0.75rem;">
-              <h3 style="margin:0;">Solicitudes nuevas de ingreso</h3>
-              <span id="contador-pendientes" class="badge-tag">0 pendientes</span>
+        <!-- Directorio de Socios -->
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2>Directorio de Socios</h2>
+              <p>Listado actualizado desde Supabase.</p>
             </div>
-            <div id="lista-solicitudes" class="muted">Cargando solicitudes...</div>
-            <div id="alerta-admin" class="alert"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Promoción</th>
+                  <th>Instrumento</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                  <th id="col-acciones-admin" style="display:none;">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-directorio"></tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    Alianza Prócer Juan de Salinas · Banda de Guerra y Bastoneras ·
-    <button type="button" class="link-btn" id="btn-abrir-privacidad-footer">Política de Privacidad</button>
-  </footer>
-
-  <div id="modal-privacidad" class="modal-overlay" aria-hidden="true">
-    <div class="modal-card">
-      <div class="item-top">
-        <h3 style="margin:0;color:var(--navy);">Política de Privacidad y Protección de Datos</h3>
-        <button type="button" class="btn btn-soft btn-sm" id="btn-cerrar-privacidad">Cerrar</button>
-      </div>
-      <p class="muted">
-        La <strong>Alianza Prócer Juan de Salinas</strong> recaba datos de contacto, promoción, instrumento y fotografías únicamente para fines organizativos, culturales, de credencialización y comunicación institucional.
-      </p>
-      <p class="muted">
-        La visibilidad de teléfono y correo en el directorio de socios se controla desde el perfil de cada miembro. En caso de participar menores de edad, se requiere autorización expresa de sus padres o representantes legales y revisión previa con asesoría en protección de datos.
-      </p>
-    </div>
-  </div>
-
-  <div id="lightbox" class="modal-overlay" aria-hidden="true">
-    <div class="lightbox-box">
-      <img id="lightbox-img" src="" alt="" />
-      <div class="lightbox-bar">
-        <span id="lightbox-caption"></span>
-        <button type="button" id="btn-cerrar-lightbox" class="btn btn-soft">Cerrar</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
   <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE SUPABASE
+    // Reemplaza PEGA_AQUI_TU_PUBLISHABLE_KEY_COMPLETA por tu clave sb_publishable_...
+    // =========================================================================
     const SUPABASE_URL = "https://dgbymvlaaqvjnlzgiosk.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EFwdL_Je9yrQWgsgI7OVtQ_s8Xj9oD5";
+
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-    const TODOS_RECURSOS = ["presentaciones", "cumpleanos", "galeria", "carnet", "aspirantes", "directorio"];
-
+    // Estado global
     let perfilActual = null;
-    let sociosCache = [];
-    let fotoDataUrlTemp = null;
+    let carnetTodosSocios = [];
+    let carnetSocioSeleccionado = null;
+    let carnetEsAdmin = false;
+    let carnetFotoPendienteBase64 = null;
 
-    function mostrarAlerta(el, tipo, mensaje) {
+    // Utilidades de UI
+    function mostrarAlerta(el, tipo, texto) {
+      if (!el) return;
       el.className = "alert " + tipo;
-      el.textContent = mensaje;
+      el.textContent = texto;
     }
 
-    function limpiarAlerta(el) {
-      el.className = "alert";
-      el.textContent = "";
+    function cambiarVista(viewId) {
+      document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+
+      const sec = document.getElementById(viewId);
+      const btn = document.querySelector(`.nav-btn[data-view="${viewId}"]`);
+      if (sec) sec.classList.add("active");
+      if (btn) btn.classList.add("active");
     }
 
-    function esUsuarioAdmin() {
-      return Boolean(perfilActual && perfilActual.rol === "admin");
-    }
-
-    function cargarConfigPermisos() {
-      const defaults = {
-        roles: {
-          socio: ["presentaciones", "cumpleanos", "galeria", "carnet", "directorio"],
-          colaborador: ["presentaciones", "cumpleanos", "galeria", "aspirantes"],
-          directiva: ["presentaciones", "cumpleanos", "galeria", "carnet", "aspirantes", "directorio"]
-        },
-        usuarios: {}
-      };
-      try {
-        const saved = JSON.parse(localStorage.getItem("alianza_permisos_v1") || "null");
-        if (!saved) return defaults;
-        return {
-          roles: Object.assign({}, defaults.roles, saved.roles || {}),
-          usuarios: Object.assign({}, saved.usuarios || {})
-        };
-      } catch (e) {
-        return defaults;
-      }
-    }
-
-    function guardarConfigPermisos(cfg) {
-      localStorage.setItem("alianza_permisos_v1", JSON.stringify(cfg));
-    }
-
-    function obtenerRecursosPermitidosUsuario() {
-      if (!perfilActual) {
-        return ["presentaciones", "cumpleanos", "galeria", "carnet", "aspirantes"];
-      }
-      if (perfilActual.rol === "admin") {
-        return TODOS_RECURSOS.slice();
-      }
-      const cfg = cargarConfigPermisos();
-      if (perfilActual.id && Array.isArray(cfg.usuarios[perfilActual.id])) {
-        return cfg.usuarios[perfilActual.id];
-      }
-      if (perfilActual.rol && Array.isArray(cfg.roles[perfilActual.rol])) {
-        return cfg.roles[perfilActual.rol];
-      }
-      return ["presentaciones", "cumpleanos", "galeria", "carnet", "directorio"];
-    }
-
-    function aplicarVisibilidadPorRecursos() {
-      const permitidos = obtenerRecursosPermitidosUsuario();
-      document.querySelectorAll("[data-resource]").forEach(function (el) {
-        const res = el.dataset.resource;
-        el.classList.toggle("hidden", !permitidos.includes(res));
-      });
-    }
-
-    function activarVista(nombreVista) {
-      const permitidos = obtenerRecursosPermitidosUsuario();
-      if (TODOS_RECURSOS.includes(nombreVista) && !permitidos.includes(nombreVista)) {
-        nombreVista = "presentaciones";
-      }
-
-      document.querySelectorAll(".view-frame").forEach(function (sec) {
-        sec.classList.toggle("active", sec.id === "view-" + nombreVista);
-      });
-
-      document.querySelectorAll(".nav-tab").forEach(function (btn) {
-        btn.classList.toggle("active", btn.dataset.view === nombreVista);
-      });
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.querySelectorAll("[data-view]").forEach(function (el) {
-      el.addEventListener("click", function () {
-        activarVista(el.dataset.view);
-      });
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => cambiarVista(btn.dataset.view));
     });
 
-    document.querySelectorAll(".role-subtab").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        document.querySelectorAll(".role-subtab").forEach(function (b) {
-          b.classList.remove("active");
-        });
-        btn.classList.add("active");
-        const target = btn.dataset.subtab;
-        document.querySelectorAll(".role-subview").forEach(function (v) {
-          v.classList.toggle("hidden", v.id !== target);
-        });
-      });
-    });
-
-    const modalPriv = document.getElementById("modal-privacidad");
-    document.getElementById("btn-abrir-privacidad-sol").addEventListener("click", function () { modalPriv.classList.add("open"); });
-    document.getElementById("btn-abrir-privacidad-footer").addEventListener("click", function () { modalPriv.classList.add("open"); });
-    document.getElementById("btn-cerrar-privacidad").addEventListener("click", function () { modalPriv.classList.remove("open"); });
-    modalPriv.addEventListener("click", function (e) { if (e.target === modalPriv) modalPriv.classList.remove("open"); });
-
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxCaption = document.getElementById("lightbox-caption");
-
-    document.querySelectorAll("img[data-caption]").forEach(function (img) {
-      img.addEventListener("click", function () {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = img.dataset.caption || img.alt;
-        lightbox.classList.add("open");
-      });
-    });
-
-    document.getElementById("btn-cerrar-lightbox").addEventListener("click", function () { lightbox.classList.remove("open"); });
-    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) lightbox.classList.remove("open"); });
-
-    function formatearFechaIcs(dateObj) {
-      const pad = function (n) { return String(n).padStart(2, "0"); };
-      return String(dateObj.getFullYear()) + pad(dateObj.getMonth() + 1) + pad(dateObj.getDate()) + "T" + pad(dateObj.getHours()) + pad(dateObj.getMinutes()) + "00";
-    }
-
-    function descargarEventoIcs(titulo, inicioDate, lugar) {
-      const finDate = new Date(inicioDate.getTime() + 2 * 60 * 60 * 1000);
-      const crlf = String.fromCharCode(13, 10);
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Alianza Procer Juan de Salinas//ES",
-        "BEGIN:VEVENT",
-        "DTSTART:" + formatearFechaIcs(inicioDate),
-        "DTEND:" + formatearFechaIcs(finDate),
-        "SUMMARY:" + titulo,
-        "LOCATION:" + lugar,
-        "DESCRIPTION:Alianza Procer Juan de Salinas - Banda de Guerra y Bastoneras",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join(crlf);
-
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = titulo.replace(/[^a-zA-Z0-9_-]+/g, "_") + ".ics";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function calcularCuentaRegresivaTexto(targetDate) {
-      const diffMs = targetDate.getTime() - Date.now();
-      if (diffMs <= 0) return "Evento en curso o ya realizado";
-      const totalMin = Math.floor(diffMs / 60000);
-      const dias = Math.floor(totalMin / (60 * 24));
-      const horas = Math.floor((totalMin % (60 * 24)) / 60);
-      const mins = totalMin % 60;
-      return "Faltan " + dias + "d · " + horas + "h · " + mins + "m";
-    }
-
-    const fechaDesfilePrincipal = new Date("2026-12-12T16:00:00");
-    const gcalUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
-      encodeURIComponent("Desfile Quito, Luz Americana — Alianza Prócer Juan de Salinas") +
-      "&dates=20261212T160000/20261212T180000&location=" +
-      encodeURIComponent("Plaza Belmonte a Plaza 24 de Mayo, Centro Histórico de Quito");
-    document.getElementById("link-gcal-quito-luz").href = gcalUrl;
-    document.getElementById("btn-cal-quito-luz").addEventListener("click", function () {
-      descargarEventoIcs("Desfile Quito Luz Americana", fechaDesfilePrincipal, "Plaza Belmonte a Plaza 24 de Mayo, Quito");
-    });
-
-    function cargarAgendaLocal() {
-      try {
-        return JSON.parse(localStorage.getItem("alianza_agenda_local") || "[]");
-      } catch (e) {
-        return [];
+    // =========================================================================
+    // MÓDULO DE CARNET DIGITAL + QR DE VALIDACIÓN DIRECTA + SELECTOR ADMIN
+    // =========================================================================
+    function construirMensajeQRAlianza(socio) {
+      const nombre = (socio?.nombre_completo || "Socio").trim();
+      const activo = String(socio?.estado || "activo").toLowerCase() === "activo";
+      if (activo) {
+        return `Alianza Prócer Juan de Salinas: ${nombre} es socio activo y pertenece a la institución.`;
       }
+      return `Alianza Prócer Juan de Salinas: ${nombre} figura actualmente como inactivo.`;
     }
 
-    function guardarAgendaLocal(lista) {
-      localStorage.setItem("alianza_agenda_local", JSON.stringify(lista));
-    }
+    function dibujarQRCarnet(socio) {
+      const cont = document.getElementById("carnet-qr-contenedor");
+      const resumen = document.getElementById("carnet-qr-resumen");
+      if (!cont) return;
 
-    function cargarComunicadosLocal() {
-      try {
-        return JSON.parse(localStorage.getItem("alianza_comunicados_local") || "[]");
-      } catch (e) {
-        return [];
-      }
-    }
+      const mensaje = construirMensajeQRAlianza(socio);
+      if (resumen) resumen.textContent = mensaje;
 
-    function guardarComunicadosLocal(lista) {
-      localStorage.setItem("alianza_comunicados_local", JSON.stringify(lista));
-    }
-
-    async function renderAgendaYComunicados() {
-      let eventos = cargarAgendaLocal();
-      let comunicados = cargarComunicadosLocal();
-
-      try {
-        const resEv = await sb.from("agenda_eventos").select("*").order("fecha_evento", { ascending: true });
-        if (Array.isArray(resEv.data) && resEv.data.length) eventos = resEv.data;
-      } catch (e) {}
-
-      try {
-        const resCom = await sb.from("comunicados").select("*").order("fecha_publicacion", { ascending: false });
-        if (Array.isArray(resCom.data) && resCom.data.length) comunicados = resCom.data;
-      } catch (e) {}
-
-      const listaAgendaEl = document.getElementById("lista-agenda-eventos");
-      if (!eventos.length) {
-        listaAgendaEl.innerHTML = "<div class='muted'>No hay repasos adicionales programados aún.</div>";
-      } else {
-        listaAgendaEl.innerHTML = eventos.map(function (ev, idx) {
-          const dt = new Date(ev.fecha_evento);
-          const fechaLegible = Number.isNaN(dt.getTime()) ? ev.fecha_evento : dt.toLocaleString("es-EC");
-          return "<div class='agenda-item'>" +
-            "<div class='item-top'><strong>" + ev.titulo + "</strong><span class='rol-badge'>" + (ev.lugar || "Por confirmar") + "</span></div>" +
-            "<div class='muted'>" + fechaLegible + "</div>" +
-            "<div class='agenda-countdown' data-target='" + ev.fecha_evento + "'>Calculando...</div>" +
-            "<div class='actions-row' style='margin-top:0.5rem;'><button type='button' class='btn btn-soft btn-sm btn-ics-dyn' data-idx='" + idx + "'>Agregar a mi calendario</button></div>" +
-            "</div>";
-        }).join("");
-
-        document.querySelectorAll(".btn-ics-dyn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            const ev = eventos[Number(btn.dataset.idx)];
-            if (ev) descargarEventoIcs(ev.titulo, new Date(ev.fecha_evento), ev.lugar || "Quito");
-          });
+      cont.innerHTML = "";
+      if (typeof QRCode === "function") {
+        new QRCode(cont, {
+          text: mensaje,
+          width: 96,
+          height: 96,
+          colorDark: "#0b1936",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M,
         });
       }
-
-      const listaComEl = document.getElementById("lista-comunicados");
-      if (!comunicados.length) {
-        listaComEl.innerHTML = "<div class='muted'>Aún no se han publicado comunicados oficiales.</div>";
-      } else {
-        listaComEl.innerHTML = comunicados.map(function (c) {
-          return "<article class='comunicado-card'>" +
-            "<div class='item-top'><strong>" + c.titulo + "</strong><span class='rol-badge'>" + (c.tipo || "Comunicado") + " · " + (c.fecha_publicacion || "") + "</span></div>" +
-            "<p style='margin:0.4rem 0 0;font-size:0.9rem;'>" + c.contenido + "</p>" +
-            "</article>";
-        }).join("");
-      }
-
-      actualizarCuentasRegresivas();
     }
 
-    function actualizarCuentasRegresivas() {
-      document.getElementById("hero-countdown").textContent = "Desfile principal: " + calcularCuentaRegresivaTexto(fechaDesfilePrincipal);
-      document.querySelectorAll(".agenda-countdown").forEach(function (el) {
-        const dt = new Date(el.dataset.target);
-        if (!Number.isNaN(dt.getTime())) {
-          el.textContent = calcularCuentaRegresivaTexto(dt);
-        }
-      });
-    }
+    function pintarCarnetYFormulario(socio) {
+      carnetSocioSeleccionado = socio || null;
+      carnetFotoPendienteBase64 = null;
 
-    setInterval(actualizarCuentasRegresivas, 30000);
+      const nombre = socio?.nombre_completo || "Inicia sesión";
+      const promo = socio?.promocion || "—";
+      const inst = socio?.instrumento || "—";
+      const rol = (socio?.rol || "socio").toUpperCase();
+      const foto = socio?.foto_url || "assets/logo-alianza.jpeg";
 
-    document.getElementById("form-nuevo-comunicado").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const alerta = document.getElementById("alerta-comunicado");
-      limpiarAlerta(alerta);
-
-      const item = {
-        titulo: document.getElementById("com-titulo").value.trim(),
-        tipo: document.getElementById("com-tipo").value,
-        fecha_publicacion: document.getElementById("com-fecha").value,
-        contenido: document.getElementById("com-contenido").value.trim()
-      };
-
-      const actual = cargarComunicadosLocal();
-      actual.unshift(item);
-      guardarComunicadosLocal(actual);
-
-      try { await sb.from("comunicados").insert([item]); } catch (err) {}
-      e.target.reset();
-      mostrarAlerta(alerta, "ok", "Comunicado publicado correctamente.");
-      await renderAgendaYComunicados();
-    });
-
-    document.getElementById("form-nuevo-evento").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const alerta = document.getElementById("alerta-evento");
-      limpiarAlerta(alerta);
-
-      const ev = {
-        titulo: document.getElementById("ev-titulo").value.trim(),
-        fecha_evento: document.getElementById("ev-fecha").value,
-        lugar: document.getElementById("ev-lugar").value.trim()
-      };
-
-      const actual = cargarAgendaLocal();
-      actual.push(ev);
-      guardarAgendaLocal(actual);
-
-      try { await sb.from("agenda_eventos").insert([ev]); } catch (err) {}
-      e.target.reset();
-      mostrarAlerta(alerta, "ok", "Evento agregado a la agenda.");
-      await renderAgendaYComunicados();
-    });
-
-    const pasosBot = [
-      {
-        key: "tipo",
-        pregunta: "¡Hola! Soy el asistente de la Alianza Prócer Juan de Salinas. ¿Cómo deseas participar?",
-        chips: ["Ex integrante", "Nuevo aspirante", "Colaborador / Auspiciante"]
-      },
-      {
-        key: "nombre_completo",
-        pregunta: "¿Cuál es tu nombre y apellido?",
-        chips: []
-      },
-      {
-        key: "promocion",
-        pregunta: "¿Cuál es tu promoción o año de referencia? (Puedes responder 'No aplica')",
-        chips: ["No aplica", "2010–2015", "2016–2020", "2021 en adelante"]
-      },
-      {
-        key: "instrumento",
-        pregunta: "¿En qué instrumento, sección o tipo de colaboración deseas aportar?",
-        chips: ["Banda de Guerra", "Bastonera", "Apoyo logístico", "Auspicio / Colaboración"]
-      },
-      {
-        key: "contacto",
-        pregunta: "Déjanos tu teléfono o correo electrónico para contactarte:",
-        chips: []
-      }
-    ];
-
-    let botStepIdx = 0;
-    let botRespuestas = {};
-    const botMessagesEl = document.getElementById("bot-messages");
-    const botChipsEl = document.getElementById("bot-quick-chips");
-
-    function agregarBurbujaBot(texto, autor) {
-      const div = document.createElement("div");
-      div.className = "bot-msg " + (autor || "system");
-      div.textContent = texto;
-      botMessagesEl.appendChild(div);
-      botMessagesEl.scrollTop = botMessagesEl.scrollHeight;
-    }
-
-    function pintarChipsBot(chips) {
-      botChipsEl.innerHTML = "";
-      (chips || []).forEach(function (ch) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "bot-chip";
-        b.textContent = ch;
-        b.addEventListener("click", function () { procesarRespuestaBot(ch); });
-        botChipsEl.appendChild(b);
-      });
-    }
-
-    function iniciarBot() {
-      botStepIdx = 0;
-      botRespuestas = {};
-      botMessagesEl.innerHTML = "";
-      limpiarAlerta(document.getElementById("alerta-bot"));
-      agregarBurbujaBot(pasosBot[0].pregunta, "system");
-      pintarChipsBot(pasosBot[0].chips);
-    }
-
-    async function procesarRespuestaBot(texto) {
-      const limpio = texto.trim();
-      if (!limpio) return;
-      const alertaBot = document.getElementById("alerta-bot");
-      limpiarAlerta(alertaBot);
-
-      agregarBurbujaBot(limpio, "user");
-      const actualStep = pasosBot[botStepIdx];
-      botRespuestas[actualStep.key] = limpio;
-      botStepIdx += 1;
-
-      if (botStepIdx < pasosBot.length) {
-        const next = pasosBot[botStepIdx];
-        agregarBurbujaBot(next.pregunta, "system");
-        pintarChipsBot(next.chips);
-        return;
-      }
-
-      pintarChipsBot([]);
-      agregarBurbujaBot("Registrando tu información en la Alianza...", "system");
-
-      const contacto = botRespuestas.contacto || "";
-      const esCorreo = contacto.indexOf("@") !== -1;
-      const res = await sb.from("solicitudes_ingreso").insert([{
-        nombre_completo: botRespuestas.nombre_completo,
-        promocion: botRespuestas.promocion,
-        telefono: esCorreo ? null : contacto,
-        correo: esCorreo ? contacto : null,
-        mensaje: "[Bot] Perfil: " + botRespuestas.tipo + " | Área/Instrumento: " + botRespuestas.instrumento,
-        estado: "pendiente"
-      }]);
-
-      if (res.error) {
-        mostrarAlerta(alertaBot, "err", "No se pudo registrar: " + res.error.message);
-        return;
-      }
-
-      agregarBurbujaBot("¡Listo, " + botRespuestas.nombre_completo + "! Tu registro quedó guardado para revisión de la directiva.", "system");
-      mostrarAlerta(alertaBot, "ok", "Registro enviado desde el asistente de aspirantes y colaboradores.");
-    }
-
-    document.getElementById("form-bot-step").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const inp = document.getElementById("bot-input");
-      const val = inp.value;
-      inp.value = "";
-      procesarRespuestaBot(val);
-    });
-
-    document.getElementById("btn-bot-reiniciar").addEventListener("click", iniciarBot);
-    iniciarBot();
-
-    function construirUrlVerificacionCarnet(datos) {
-      const base = window.location.origin + window.location.pathname;
-      const params = new URLSearchParams();
-      if (datos.id) params.set("carnet", datos.id);
-      else params.set("carnet_preview", "1");
-      if (datos.nombre) params.set("n", datos.nombre);
-      if (datos.promocion) params.set("p", datos.promocion);
-      if (datos.instrumento) params.set("i", datos.instrumento);
-      if (datos.rol) params.set("r", datos.rol);
-      return base + "?" + params.toString();
-    }
-
-    function renderizarCarnet(datos) {
-      const nombre = datos.nombre || "Nombre del Integrante";
-      const promo = datos.promocion || "Por definir";
-      const instrumento = datos.instrumento || "Banda / Bastoneras";
-      const rol = datos.rol === "admin" ? "Directiva / Admin" : "Miembro Activo";
-      const foto = datos.foto || "assets/logo-alianza.jpeg";
-
-      document.getElementById("carnet-nombre-txt").textContent = nombre;
-      document.getElementById("carnet-promo-txt").textContent = promo;
-      document.getElementById("carnet-instrumento-txt").textContent = instrumento;
-      document.getElementById("carnet-rol-badge").textContent = rol;
+      document.getElementById("carnet-nombre-texto").textContent = nombre;
+      document.getElementById("carnet-promo-texto").textContent = promo;
+      document.getElementById("carnet-inst-texto").textContent = inst;
+      document.getElementById("carnet-rol-texto").textContent = rol;
 
       const imgEl = document.getElementById("carnet-foto-img");
-      imgEl.onerror = function () { imgEl.src = "assets/logo-alianza.jpeg"; };
       imgEl.src = foto;
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = "assets/logo-alianza.jpeg";
+      };
 
-      const qrContainer = document.getElementById("carnet-qr-box");
-      qrContainer.innerHTML = "";
-      const urlQr = construirUrlVerificacionCarnet({
-        id: datos.id || null,
-        nombre: nombre,
-        promocion: promo,
-        instrumento: instrumento,
-        rol: datos.rol || "socio"
-      });
+      document.getElementById("carnet-input-nombre").value = socio?.nombre_completo || "";
+      document.getElementById("carnet-input-promo").value = socio?.promocion || "";
+      document.getElementById("carnet-input-inst").value = socio?.instrumento || "";
+      document.getElementById("carnet-input-archivo").value = "";
+      document.getElementById("carnet-input-url").value =
+        socio?.foto_url && /^https?:\/\//i.test(socio.foto_url) ? socio.foto_url : "";
 
-      if (window.QRCode) {
-        new QRCode(qrContainer, {
-          text: urlQr,
-          width: 84,
-          height: 84,
-          colorDark: "#091a32",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.M
-        });
+      dibujarQRCarnet(socio || { nombre_completo: nombre, estado: "activo" });
+    }
+
+    async function inicializarModuloCarnet() {
+      carnetEsAdmin = perfilActual?.rol === "admin" && perfilActual?.estado === "activo";
+      const wrapAdmin = document.getElementById("admin-selector-carnet-wrap");
+      const selectAdmin = document.getElementById("select-socio-carnet");
+
+      if (!perfilActual) {
+        if (wrapAdmin) wrapAdmin.style.display = "none";
+        pintarCarnetYFormulario(null);
+        return;
+      }
+
+      if (!carnetEsAdmin) {
+        if (wrapAdmin) wrapAdmin.style.display = "none";
+        pintarCarnetYFormulario(perfilActual);
+        return;
+      }
+
+      // Admin: carga todos los socios para ver y editar cualquier carnet
+      const { data, error } = await sb
+        .from("socios")
+        .select("*")
+        .order("nombre_completo", { ascending: true });
+
+      if (error) {
+        mostrarAlerta(document.getElementById("carnet-alerta"), "err", "Error cargando socios: " + error.message);
+        pintarCarnetYFormulario(perfilActual);
+        return;
+      }
+
+      carnetTodosSocios = data || [];
+      if (wrapAdmin) wrapAdmin.style.display = "block";
+      if (selectAdmin) {
+        selectAdmin.innerHTML = carnetTodosSocios
+          .map((s) => {
+            const promo = s.promocion ? ` (${s.promocion})` : "";
+            const rolTxt = s.rol ? ` · ${s.rol}` : "";
+            const estTxt = s.estado && s.estado !== "activo" ? ` [${s.estado}]` : "";
+            return `<option value="${s.id}">${s.nombre_completo}${promo}${rolTxt}${estTxt}</option>`;
+          })
+          .join("");
+
+        const inicial =
+          (carnetSocioSeleccionado && carnetTodosSocios.find((x) => x.id === carnetSocioSeleccionado.id)) ||
+          carnetTodosSocios.find((x) => x.id === perfilActual.id) ||
+          carnetTodosSocios[0] ||
+          perfilActual;
+
+        if (inicial) {
+          selectAdmin.value = inicial.id;
+          pintarCarnetYFormulario(inicial);
+        }
       }
     }
 
-    function obtenerDatosLocalesCarnet(keySuffix) {
-      try { return JSON.parse(localStorage.getItem("alianza_carnet_" + keySuffix) || "{}"); }
-      catch (e) { return {}; }
-    }
-
-    function guardarDatosLocalesCarnet(keySuffix, obj) {
-      try { localStorage.setItem("alianza_carnet_" + keySuffix, JSON.stringify(obj)); } catch (e) {}
-    }
-
-    document.getElementById("carnet-input-foto-file").addEventListener("change", function (e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const tempImg = new Image();
-        tempImg.onload = function () {
-          const canvas = document.createElement("canvas");
-          const maxSide = 360;
-          let w = tempImg.width;
-          let h = tempImg.height;
-          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
-          else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext("2d").drawImage(tempImg, 0, 0, w, h);
-          fotoDataUrlTemp = canvas.toDataURL("image/jpeg", 0.85);
-          document.getElementById("carnet-foto-img").src = fotoDataUrlTemp;
+    function comprimirImagenAbase64(file, maxSize = 480, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else if (h >= w && h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
         };
-        tempImg.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    ["carnet-input-nombre", "carnet-input-promo", "carnet-input-instrumento", "carnet-input-foto-url"].forEach(function (id) {
-      document.getElementById(id).addEventListener("input", function () {
-        renderizarCarnet({
-          id: (perfilActual && perfilActual.id) || null,
-          nombre: document.getElementById("carnet-input-nombre").value.trim() || (perfilActual && perfilActual.nombre_completo),
-          promocion: document.getElementById("carnet-input-promo").value.trim(),
-          instrumento: document.getElementById("carnet-input-instrumento").value.trim(),
-          rol: (perfilActual && perfilActual.rol) || "socio",
-          foto: fotoDataUrlTemp || document.getElementById("carnet-input-foto-url").value.trim() || (perfilActual && perfilActual.foto_url) || "assets/logo-alianza.jpeg"
-        });
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
-    });
+    }
 
-    document.getElementById("form-carnet-datos").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const alertaSave = document.getElementById("alerta-carnet-save");
-      limpiarAlerta(alertaSave);
-
-      const nombre = document.getElementById("carnet-input-nombre").value.trim();
-      const promocion = document.getElementById("carnet-input-promo").value.trim();
-      const instrumento = document.getElementById("carnet-input-instrumento").value.trim();
-      const fotoUrlInput = document.getElementById("carnet-input-foto-url").value.trim();
-      const fotoFinal = fotoDataUrlTemp || fotoUrlInput || (perfilActual && perfilActual.foto_url) || "assets/logo-alianza.jpeg";
-
-      const keySuffix = (perfilActual && perfilActual.id) || "invitado";
-      guardarDatosLocalesCarnet(keySuffix, { nombre: nombre, promocion: promocion, instrumento: instrumento, foto: fotoFinal });
-
-      renderizarCarnet({
-        id: (perfilActual && perfilActual.id) || null,
-        nombre: nombre,
-        promocion: promocion,
-        instrumento: instrumento,
-        rol: (perfilActual && perfilActual.rol) || "socio",
-        foto: fotoFinal
-      });
-
-      if (perfilActual && perfilActual.id) {
-        const updatePayload = { promocion: promocion || null, instrumento: instrumento || null };
-        if (nombre) updatePayload.nombre_completo = nombre;
-        if (fotoFinal && fotoFinal.indexOf("assets/") !== 0) updatePayload.foto_url = fotoFinal;
-
-        const res = await sb.from("socios").update(updatePayload).eq("id", perfilActual.id);
-        if (res.error) {
-          mostrarAlerta(alertaSave, "ok", "Carnet guardado en el dispositivo.");
-          return;
-        }
-        mostrarAlerta(alertaSave, "ok", "Carnet Digital guardado y sincronizado.");
-      } else {
-        mostrarAlerta(alertaSave, "ok", "Vista previa del Carnet Digital actualizada.");
+    document.getElementById("select-socio-carnet").addEventListener("change", function () {
+      const elegido = carnetTodosSocios.find((s) => String(s.id) === String(this.value));
+      if (elegido) {
+        pintarCarnetYFormulario(elegido);
+        document.getElementById("carnet-alerta").className = "alert";
       }
     });
 
-    document.getElementById("btn-descargar-carnet").addEventListener("click", async function () {
-      const alertaAcc = document.getElementById("alerta-carnet-accion");
-      limpiarAlerta(alertaAcc);
-      if (!window.html2canvas) return;
-      const canvas = await html2canvas(document.getElementById("tarjeta-carnet-digital"), { scale: 2, useCORS: true, backgroundColor: null });
-      const link = document.createElement("a");
-      const nombreLimpio = (document.getElementById("carnet-nombre-txt").textContent || "socio").replace(/\s+/g, "_");
-      link.download = "Carnet_Alianza_" + nombreLimpio + ".png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-      mostrarAlerta(alertaAcc, "ok", "Imagen PNG del carnet descargada.");
-    });
-
-    document.getElementById("btn-copiar-link-carnet").addEventListener("click", async function () {
-      const alertaAcc = document.getElementById("alerta-carnet-accion");
-      limpiarAlerta(alertaAcc);
-      const url = construirUrlVerificacionCarnet({
-        id: (perfilActual && perfilActual.id) || null,
-        nombre: document.getElementById("carnet-nombre-txt").textContent,
-        promocion: document.getElementById("carnet-promo-txt").textContent,
-        instrumento: document.getElementById("carnet-instrumento-txt").textContent,
-        rol: (perfilActual && perfilActual.rol) || "socio"
-      });
+    document.getElementById("carnet-input-archivo").addEventListener("change", async function (e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
       try {
-        await navigator.clipboard.writeText(url);
-        mostrarAlerta(alertaAcc, "ok", "Enlace QR copiado.");
-      } catch (e) {
-        mostrarAlerta(alertaAcc, "ok", "Enlace QR: " + url);
+        const base64 = await comprimirImagenAbase64(file);
+        carnetFotoPendienteBase64 = base64;
+        document.getElementById("carnet-foto-img").src = base64;
+        document.getElementById("carnet-input-url").value = "";
+      } catch {
+        mostrarAlerta(document.getElementById("carnet-alerta"), "err", "No se pudo procesar la imagen.");
       }
     });
 
-    async function verificarModoEscaneoQR() {
-      const params = new URLSearchParams(window.location.search);
-      const carnetId = params.get("carnet");
-      const isPreview = params.get("carnet_preview");
-      if (!carnetId && !isPreview) return false;
-
-      activarVista("carnet");
-      document.getElementById("aviso-qr-escaneado").classList.remove("hidden");
-      document.getElementById("carnet-panel-edicion").classList.add("hidden");
-      document.getElementById("titulo-vista-carnet").textContent = "Verificación de Credencial Oficial";
-      document.getElementById("subtitulo-vista-carnet").textContent = "Documento digital validado por Alianza Prócer Juan de Salinas.";
-
-      const fallbackDatos = {
-        id: carnetId,
-        nombre: params.get("n") || "Integrante Alianza",
-        promocion: params.get("p") || "—",
-        instrumento: params.get("i") || "—",
-        rol: params.get("r") || "socio",
-        foto: "assets/logo-alianza.jpeg"
-      };
-
-      if (carnetId) {
-        const res = await sb.from("socios").select("*").eq("id", carnetId).eq("estado", "activo").single();
-        if (!res.error && res.data) {
-          renderizarCarnet({
-            id: res.data.id,
-            nombre: res.data.nombre_completo,
-            promocion: res.data.promocion || fallbackDatos.promocion,
-            instrumento: res.data.instrumento || fallbackDatos.instrumento,
-            rol: res.data.rol,
-            foto: res.data.foto_url || "assets/logo-alianza.jpeg"
-          });
-          return true;
-        }
+    document.getElementById("carnet-input-url").addEventListener("input", function () {
+      const val = this.value.trim();
+      if (val) {
+        carnetFotoPendienteBase64 = null;
+        document.getElementById("carnet-foto-img").src = val;
       }
-
-      renderizarCarnet(fallbackDatos);
-      return true;
-    }
-
-    async function enviarSolicitudIngreso(payload) {
-      const res = await sb.from("solicitudes_ingreso").insert([{
-        nombre_completo: payload.nombre_completo.trim(),
-        promocion: (payload.promocion && payload.promocion.trim()) || null,
-        telefono: (payload.telefono && payload.telefono.trim()) || null,
-        correo: (payload.correo && payload.correo.trim()) || null,
-        mensaje: (payload.mensaje && payload.mensaje.trim()) || null,
-        estado: "pendiente"
-      }]);
-      return res.error ? { ok: false, error: res.error.message } : { ok: true };
-    }
-
-    async function iniciarSesion(email, password) {
-      const res = await sb.auth.signInWithPassword({ email: email, password: password });
-      if (res.error) return { ok: false, error: res.error.message };
-
-      const resPerfil = await sb.from("socios").select("*").eq("user_id", res.data.user.id).single();
-      if (resPerfil.error || !resPerfil.data) {
-        return { ok: false, error: "Usuario autenticado sin perfil activo en socios." };
-      }
-      return { ok: true, user: res.data.user, perfil: resPerfil.data };
-    }
-
-    async function cerrarSesion() { await sb.auth.signOut(); }
-
-    async function cargarDirectorioSocios() {
-      const res = await sb.from("socios").select("*").eq("estado", "activo").order("nombre_completo", { ascending: true });
-      if (res.error) return { ok: false, error: res.error.message, socios: [] };
-      const adminView = esUsuarioAdmin();
-      const sociosFiltrados = (res.data || []).map(function (s) {
-        return Object.assign({}, s, {
-          telefono: (adminView || s.telefono_visible) ? s.telefono : null,
-          correo: (adminView || s.correo_visible) ? s.correo : null
-        });
-      });
-      return { ok: true, socios: sociosFiltrados };
-    }
-
-    async function listarSolicitudesPendientes() {
-      const res = await sb.from("solicitudes_ingreso").select("*").eq("estado", "pendiente").order("creado_en", { ascending: false });
-      return { ok: !res.error, solicitudes: res.data || [], error: (res.error && res.error.message) || null };
-    }
-
-    async function aprobarSolicitudComoSocio(solicitud) {
-      const ins = await sb.from("socios").insert([{
-        nombre_completo: solicitud.nombre_completo,
-        promocion: solicitud.promocion,
-        telefono: solicitud.telefono,
-        correo: solicitud.correo,
-        rol: "socio",
-        estado: "activo",
-        telefono_visible: true,
-        correo_visible: false
-      }]);
-      if (ins.error) return { ok: false, error: ins.error.message };
-      const upd = await sb.from("solicitudes_ingreso").update({ estado: "aprobado" }).eq("id", solicitud.id);
-      if (upd.error) return { ok: false, error: upd.error.message };
-      return { ok: true };
-    }
-
-    const estadoSesion = document.getElementById("estado-sesion");
-    const tabAccesoLabel = document.getElementById("tab-acceso-label");
-    const bloqueInvitado = document.getElementById("bloque-invitado");
-    const bloqueAutenticado = document.getElementById("bloque-autenticado");
-    const listaDirectorio = document.getElementById("lista-directorio");
-    const listaSolicitudes = document.getElementById("lista-solicitudes");
-    const contadorPendientes = document.getElementById("contador-pendientes");
-    const badgeCountSol = document.getElementById("badge-count-sol");
-    const cumpleSociosHoy = document.getElementById("cumpleanos-socios-hoy");
-    const buscarSocioInput = document.getElementById("buscar-socio");
-    const panelEditarUsrAdmin = document.getElementById("panel-editar-usuario-admin");
-
-    function poblarSelectorChecklist(socios) {
-      const sel = document.getElementById("select-usuario-permisos");
-      const valorPrevio = sel.value;
-      const opcionesUsuarios = (socios || [])
-        .filter(function (s) { return s.rol !== "admin"; })
-        .map(function (s) { return "<option value='usr:" + s.id + "'>Usuario: " + s.nombre_completo + " (" + s.rol + ")</option>"; })
-        .join("");
-      sel.innerHTML =
-        "<option value='rol:socio'>Rol base: Socio</option>" +
-        "<option value='rol:colaborador'>Rol base: Colaborador</option>" +
-        "<option value='rol:directiva'>Rol base: Directiva</option>" +
-        opcionesUsuarios;
-      if (Array.from(sel.options).some(function (o) { return o.value === valorPrevio; })) sel.value = valorPrevio;
-      reflejarChecklistSeleccionado();
-    }
-
-    function reflejarChecklistSeleccionado() {
-      const val = document.getElementById("select-usuario-permisos").value;
-      const cfg = cargarConfigPermisos();
-      let activos = [];
-      if (val.indexOf("rol:") === 0) {
-        const r = val.replace("rol:", "");
-        activos = cfg.roles[r] || [];
-      } else if (val.indexOf("usr:") === 0) {
-        const uid = val.replace("usr:", "");
-        activos = cfg.usuarios[uid] || cfg.roles.socio || [];
-      }
-      document.querySelectorAll("#checklist-editor-permisos input[type='checkbox']").forEach(function (cb) {
-        cb.checked = activos.includes(cb.dataset.perm);
-      });
-    }
-
-    document.getElementById("select-usuario-permisos").addEventListener("change", reflejarChecklistSeleccionado);
-
-    document.getElementById("btn-guardar-checklist").addEventListener("click", function () {
-      const alertaChk = document.getElementById("alerta-checklist");
-      limpiarAlerta(alertaChk);
-      const val = document.getElementById("select-usuario-permisos").value;
-      const marcados = Array.from(document.querySelectorAll("#checklist-editor-permisos input[type='checkbox']:checked"))
-        .map(function (cb) { return cb.dataset.perm; });
-      const cfg = cargarConfigPermisos();
-
-      if (val.indexOf("rol:") === 0) {
-        cfg.roles[val.replace("rol:", "")] = marcados;
-      } else if (val.indexOf("usr:") === 0) {
-        cfg.usuarios[val.replace("usr:", "")] = marcados;
-      }
-      guardarConfigPermisos(cfg);
-      aplicarVisibilidadPorRecursos();
-      mostrarAlerta(alertaChk, "ok", "Checklist de acceso guardado y aplicado.");
     });
 
-    document.getElementById("form-crear-usuario").addEventListener("submit", async function (e) {
+    document.getElementById("form-editar-carnet").addEventListener("submit", async function (e) {
       e.preventDefault();
-      const alertaNew = document.getElementById("alerta-crear-usuario");
-      limpiarAlerta(alertaNew);
-
-      const nombre = document.getElementById("new-usr-nombre").value.trim();
-      const correo = document.getElementById("new-usr-correo").value.trim();
-      const password = document.getElementById("new-usr-clave").value;
-      const rol = document.getElementById("new-usr-rol").value;
-      const promocion = document.getElementById("new-usr-promo").value.trim() || null;
-      const instrumento = document.getElementById("new-usr-instrumento").value.trim() || null;
-      const permisosElegidos = Array.from(document.querySelectorAll("#checklist-nuevo-usuario input[type='checkbox']:checked"))
-        .map(function (cb) { return cb.value; });
-
-      const sessRes = await sb.auth.getSession();
-      const accessToken = sessRes.data && sessRes.data.session && sessRes.data.session.access_token;
-      if (!accessToken) {
-        mostrarAlerta(alertaNew, "err", "Debes iniciar sesión como administrador para crear usuarios en Auth.");
+      const alerta = document.getElementById("carnet-alerta");
+      if (!carnetSocioSeleccionado?.id) {
+        mostrarAlerta(alerta, "err", "Inicia sesión para guardar cambios en el carnet.");
         return;
       }
 
-      const fnRes = await sb.functions.invoke("crear-usuario-admin", {
-        body: {
-          nombre_completo: nombre,
-          correo: correo,
-          password: password,
-          rol: rol,
-          promocion: promocion,
-          instrumento: instrumento
-        }
-      });
-
-      if (fnRes.error || !fnRes.data || !fnRes.data.ok) {
-        const msg = (fnRes.data && fnRes.data.error) || (fnRes.error && fnRes.error.message) || "No se pudo crear el usuario en Auth.";
-        mostrarAlerta(alertaNew, "err", "Error al crear usuario: " + msg);
-        return;
-      }
-
-      const socioCreado = fnRes.data.socio;
-      if (socioCreado && socioCreado.id && rol !== "admin") {
-        const cfg = cargarConfigPermisos();
-        cfg.usuarios[socioCreado.id] = permisosElegidos;
-        guardarConfigPermisos(cfg);
-      }
-
-      e.target.reset();
-      mostrarAlerta(
-        alertaNew,
-        "ok",
-        "Usuario " + nombre + " (" + correo + ") creado en Auth con contraseña inicial y vinculado al rol " + rol + "."
-      );
-      await renderDirectorio();
-    });
-
-    function abrirFormularioEdicionAdmin(socio) {
-      panelEditarUsrAdmin.classList.remove("hidden");
-      limpiarAlerta(document.getElementById("alerta-editar-usuario"));
-      document.getElementById("edit-usr-id").value = socio.id;
-      document.getElementById("edit-usr-nombre").value = socio.nombre_completo || "";
-      document.getElementById("edit-usr-correo").value = socio.correo || "";
-      document.getElementById("edit-usr-telefono").value = socio.telefono || "";
-      document.getElementById("edit-usr-rol").value = socio.rol || "socio";
-      document.getElementById("edit-usr-promo").value = socio.promocion || "";
-      document.getElementById("edit-usr-instrumento").value = socio.instrumento || "";
-      panelEditarUsrAdmin.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    document.getElementById("btn-cancelar-edicion-usr").addEventListener("click", function () {
-      panelEditarUsrAdmin.classList.add("hidden");
-      document.getElementById("form-editar-usuario-admin").reset();
-    });
-
-    document.getElementById("form-editar-usuario-admin").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      if (!esUsuarioAdmin()) return;
-
-      const alertaEdit = document.getElementById("alerta-editar-usuario");
-      limpiarAlerta(alertaEdit);
-
-      const idUsr = document.getElementById("edit-usr-id").value;
       const payload = {
-        nombre_completo: document.getElementById("edit-usr-nombre").value.trim(),
-        correo: document.getElementById("edit-usr-correo").value.trim() || null,
-        telefono: document.getElementById("edit-usr-telefono").value.trim() || null,
-        rol: document.getElementById("edit-usr-rol").value,
-        promocion: document.getElementById("edit-usr-promo").value.trim() || null,
-        instrumento: document.getElementById("edit-usr-instrumento").value.trim() || null
+        nombre_completo: document.getElementById("carnet-input-nombre").value.trim(),
+        promocion: document.getElementById("carnet-input-promo").value.trim() || null,
+        instrumento: document.getElementById("carnet-input-inst").value.trim() || null,
       };
 
-      const res = await sb.from("socios").update(payload).eq("id", idUsr).select().single();
-      if (res.error) {
-        mostrarAlerta(alertaEdit, "err", "No se pudo actualizar el usuario: " + res.error.message);
+      const urlInput = document.getElementById("carnet-input-url").value.trim();
+      if (carnetFotoPendienteBase64) {
+        payload.foto_url = carnetFotoPendienteBase64;
+      } else if (urlInput) {
+        payload.foto_url = urlInput;
+      }
+
+      const { data, error } = await sb
+        .from("socios")
+        .update(payload)
+        .eq("id", carnetSocioSeleccionado.id)
+        .select()
+        .single();
+
+      if (error) {
+        mostrarAlerta(alerta, "err", "Error al guardar carnet: " + error.message);
         return;
       }
 
-      if (perfilActual && perfilActual.id === idUsr) {
-        perfilActual = res.data;
-        await sincronizarEstadoAuth();
-      }
-
-      mostrarAlerta(alertaEdit, "ok", "Información de " + payload.nombre_completo + " actualizada.");
-      await renderDirectorio();
+      if (perfilActual && data.id === perfilActual.id) perfilActual = data;
+      carnetTodosSocios = carnetTodosSocios.map((s) => (s.id === data.id ? data : s));
+      pintarCarnetYFormulario(data);
+      renderDirectorio();
+      mostrarAlerta(alerta, "ok", "Carnet de " + data.nombre_completo + " actualizado correctamente.");
     });
 
-    function renderCumpleanosSocios(socios) {
-      const hoy = new Date();
-      const mesActual = hoy.getMonth() + 1;
-      const diaActual = hoy.getDate();
-      const cumpleHoy = (socios || []).filter(function (s) {
-        if (!s.fecha_nacimiento) return false;
-        const partes = String(s.fecha_nacimiento).split("-");
-        return partes.length >= 3 && Number(partes[1]) === mesActual && Number(partes[2]) === diaActual;
-      });
-      if (cumpleHoy.length) {
-        const nombres = cumpleHoy.map(function (s) {
-          return s.nombre_completo + (s.promocion ? " (Prom. " + s.promocion + ")" : "");
-        }).join(", ");
-        cumpleSociosHoy.innerHTML = "<strong>¡Hoy cumple años en la Alianza!</strong> " + nombres;
-      } else {
-        cumpleSociosHoy.textContent = "Hoy no hay otros cumpleaños registrados en el directorio de socios activos.";
-      }
-    }
+    document.getElementById("btn-descargar-carnet-png").addEventListener("click", async function () {
+      const area = document.getElementById("carnet-capture-area");
+      if (!area || typeof html2canvas !== "function") return;
+      const canvas = await html2canvas(area, { useCORS: true, scale: 2 });
+      const enlace = document.createElement("a");
+      const slug = (carnetSocioSeleccionado?.nombre_completo || "carnet")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-");
+      enlace.download = `carnet-${slug}.png`;
+      enlace.href = canvas.toDataURL("image/png");
+      enlace.click();
+    });
 
-    function pintarListaDirectorio(filtro) {
-      const q = (filtro || "").trim().toLowerCase();
-      const adminView = esUsuarioAdmin();
-      const filtrados = !q
-        ? sociosCache
-        : sociosCache.filter(function (s) {
-            return (s.nombre_completo || "").toLowerCase().indexOf(q) !== -1 ||
-              String(s.promocion || "").toLowerCase().indexOf(q) !== -1 ||
-              String(s.instrumento || "").toLowerCase().indexOf(q) !== -1 ||
-              String(s.rol || "").toLowerCase().indexOf(q) !== -1;
-          });
-      if (!filtrados.length) {
-        listaDirectorio.textContent = "No hay socios que coincidan con la búsqueda.";
+    // =========================================================================
+    // SESIÓN, DIRECTORIO, AGENDA Y CREACIÓN DE USUARIOS (ADMIN)
+    // =========================================================================
+    async function cargarAgendaPublica() {
+      const cont = document.getElementById("lista-agenda-publica");
+      const { data, error } = await sb
+        .from("agenda_eventos")
+        .select("*")
+        .order("creado_en", { ascending: false });
+
+      if (error || !data || !data.length) {
+        cont.textContent = "No hay eventos próximos registrados.";
         return;
       }
-      listaDirectorio.innerHTML = filtrados.map(function (s) {
-        const accionesAdmin = adminView
-          ? "<div class='actions-row' style='margin-top:0.55rem;'>" +
-            "<button type='button' class='btn btn-soft btn-sm btn-editar-socio' data-id='" + s.id + "'>Editar usuario</button>" +
-            "<button type='button' class='btn btn-danger-soft btn-sm btn-eliminar-socio' data-id='" + s.id + "' data-nombre='" + encodeURIComponent(s.nombre_completo || "") + "'>Eliminar</button>" +
-            "</div>"
-          : "";
 
-        return "<div class='item-card' data-socio-id='" + s.id + "'>" +
-          "<div class='item-top'><strong>" + s.nombre_completo + "</strong>" +
-          "<span class='rol-badge " + (s.rol === "admin" ? "admin" : "") + "'>" + s.rol + " · Prom. " + (s.promocion || "N/D") + "</span></div>" +
-          "<div class='muted'>" +
-          (s.instrumento ? "Instrumento: <strong>" + s.instrumento + "</strong> · " : "") +
-          (s.telefono ? "Tel: " + s.telefono : "Tel: privado") + " · " +
-          (s.correo ? "Correo: " + s.correo : "Correo: privado") +
-          "</div>" +
-          accionesAdmin +
-          "</div>";
-      }).join("");
-
-      if (adminView) {
-        document.querySelectorAll(".btn-editar-socio").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            const target = sociosCache.find(function (item) { return String(item.id) === String(btn.dataset.id); });
-            if (target) abrirFormularioEdicionAdmin(target);
-          });
-        });
-
-        document.querySelectorAll(".btn-eliminar-socio").forEach(function (btn) {
-          btn.addEventListener("click", async function () {
-            const alertaDir = document.getElementById("alerta-directorio-admin");
-            limpiarAlerta(alertaDir);
-            const idTarget = btn.dataset.id;
-            const nombreTarget = decodeURIComponent(btn.dataset.nombre || "este usuario");
-            const confirmar = window.confirm("¿Seguro que deseas eliminar a " + nombreTarget + " del directorio?");
-            if (!confirmar) return;
-
-            btn.disabled = true;
-            const res = await sb.from("socios").delete().eq("id", idTarget);
-            if (res.error) {
-              btn.disabled = false;
-              mostrarAlerta(alertaDir, "err", "No se pudo eliminar el usuario: " + res.error.message);
-              return;
-            }
-
-            if (document.getElementById("edit-usr-id").value === String(idTarget)) {
-              panelEditarUsrAdmin.classList.add("hidden");
-            }
-            mostrarAlerta(alertaDir, "ok", "Usuario " + nombreTarget + " eliminado.");
-            await renderDirectorio();
-          });
-        });
-      }
+      cont.innerHTML = data
+        .map(
+          (ev) => `
+        <div style="padding:10px 0; border-bottom:1px solid #e2e8f0;">
+          <strong>${ev.titulo}</strong><br/>
+          <small style="color:#64748b;">${ev.fecha_evento || ""} · ${ev.lugar || ""}</small>
+        </div>`
+        )
+        .join("");
     }
 
     async function renderDirectorio() {
-      const res = await cargarDirectorioSocios();
-      if (!res.ok) {
-        listaDirectorio.textContent = "No se pudo cargar el directorio: " + res.error;
+      const tbody = document.getElementById("tbody-directorio");
+      const colAcc = document.getElementById("col-acciones-admin");
+      if (!perfilActual || !tbody) return;
+
+      const esAdmin = perfilActual.rol === "admin" && perfilActual.estado === "activo";
+      if (colAcc) colAcc.style.display = esAdmin ? "table-cell" : "none";
+
+      const { data, error } = await sb
+        .from("socios")
+        .select("*")
+        .order("nombre_completo", { ascending: true });
+
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="6">Error al cargar directorio: ${error.message}</td></tr>`;
         return;
       }
-      sociosCache = res.socios;
-      renderCumpleanosSocios(sociosCache);
-      pintarListaDirectorio(buscarSocioInput.value);
-      poblarSelectorChecklist(sociosCache);
-    }
 
-    buscarSocioInput.addEventListener("input", function () { pintarListaDirectorio(buscarSocioInput.value); });
-
-    async function renderSolicitudesAdmin() {
-      const res = await listarSolicitudesPendientes();
-      if (!res.ok) {
-        listaSolicitudes.textContent = "No se pudieron cargar solicitudes: " + res.error;
-        return;
-      }
-      const total = res.solicitudes.length;
-      contadorPendientes.textContent = total + " pendiente" + (total === 1 ? "" : "s");
-      badgeCountSol.textContent = total;
-      if (!total) {
-        listaSolicitudes.textContent = "No hay solicitudes pendientes por revisar.";
-        return;
-      }
-      listaSolicitudes.innerHTML = res.solicitudes.map(function (sol) {
-        return "<div class='item-card' data-id='" + sol.id + "'>" +
-          "<div class='item-top'><strong>" + sol.nombre_completo + "</strong><span class='rol-badge'>Prom. " + (sol.promocion || "N/D") + "</span></div>" +
-          "<div class='muted'>Tel: " + (sol.telefono || "N/D") + " · Correo: " + (sol.correo || "N/D") + "</div>" +
-          (sol.mensaje ? "<p style='margin:0.45rem 0 0.65rem;font-size:0.88rem;'>" + sol.mensaje + "</p>" : "<div style='height:0.5rem;'></div>") +
-          "<button type='button' class='btn btn-approve btn-aprobar-sol' data-sol='" + encodeURIComponent(JSON.stringify(sol)) + "'>Aprobar como socio</button>" +
-          "</div>";
-      }).join("");
-
-      document.querySelectorAll(".btn-aprobar-sol").forEach(function (btn) {
-        btn.addEventListener("click", async function () {
-          const alertaAdmin = document.getElementById("alerta-admin");
-          limpiarAlerta(alertaAdmin);
-          const sol = JSON.parse(decodeURIComponent(btn.dataset.sol));
-          btn.disabled = true;
-          const r = await aprobarSolicitudComoSocio(sol);
-          if (!r.ok) {
-            btn.disabled = false;
-            mostrarAlerta(alertaAdmin, "err", "Error al aprobar: " + r.error);
-            return;
+      tbody.innerHTML = (data || [])
+        .map(
+          (s) => `
+        <tr>
+          <td>${s.nombre_completo || ""}</td>
+          <td>${s.promocion || "—"}</td>
+          <td>${s.instrumento || "—"}</td>
+          <td>${s.rol || "socio"}</td>
+          <td>${s.estado || "activo"}</td>
+          ${
+            esAdmin
+              ? `<td><button type="button" class="btn btn-outline" style="padding:6px 10px; min-height:auto;" onclick="abrirCarnetSocio('${s.id}')">Ver / Editar Carnet</button></td>`
+              : ""
           }
-          mostrarAlerta(alertaAdmin, "ok", "Solicitud de " + sol.nombre_completo + " aprobada.");
-          await Promise.all([renderSolicitudesAdmin(), renderDirectorio()]);
-        });
-      });
+        </tr>`
+        )
+        .join("");
     }
 
-    async function sincronizarEstadoAuth() {
-      const sessRes = await sb.auth.getSession();
-      const session = sessRes.data && sessRes.data.session;
+    window.abrirCarnetSocio = function (socioId) {
+      const elegido = carnetTodosSocios.find((s) => String(s.id) === String(socioId));
+      if (elegido) {
+        const select = document.getElementById("select-socio-carnet");
+        if (select) select.value = elegido.id;
+        pintarCarnetYFormulario(elegido);
+      }
+      cambiarVista("view-carnet");
+    };
 
-      if (!session || !session.user) {
-        perfilActual = null;
-        estadoSesion.innerHTML = "<span class='dot-live'></span><span>Invitado</span>";
-        tabAccesoLabel.textContent = "Acceder / Gestión";
-        bloqueInvitado.classList.remove("hidden");
-        bloqueAutenticado.classList.add("hidden");
-        document.getElementById("btn-subtab-publicar").classList.add("hidden");
-        document.getElementById("btn-subtab-usuarios").classList.add("hidden");
-        document.getElementById("btn-subtab-solicitudes").classList.add("hidden");
-        panelEditarUsrAdmin.classList.add("hidden");
-        document.getElementById("carnet-invitado-aviso").classList.remove("hidden");
-        cumpleSociosHoy.textContent = "Inicia sesión en el portal para consultar automáticamente los cumpleaños del día en el directorio de socios activos.";
+    function actualizarInterfazSesion() {
+      const pillName = document.getElementById("header-user-name");
+      const pillDot = document.getElementById("header-user-dot");
+      const bInv = document.getElementById("bloque-invitado");
+      const bAut = document.getElementById("bloque-autenticado");
+      const adminCard = document.getElementById("admin-crear-usuario-card");
+      const btnAcc = document.getElementById("nav-btn-acceso");
 
-        const localInv = obtenerDatosLocalesCarnet("invitado");
-        renderizarCarnet({
-          nombre: localInv.nombre || "Integrante Alianza",
-          promocion: localInv.promocion || "2014",
-          instrumento: localInv.instrumento || "Banda de Guerra",
-          rol: "socio",
-          foto: localInv.foto || "assets/logo-alianza.jpeg"
-        });
-        aplicarVisibilidadPorRecursos();
+      if (!perfilActual) {
+        pillName.textContent = "Invitado";
+        pillDot.style.background = "#94a3b8";
+        bInv.style.display = "grid";
+        bAut.style.display = "none";
+        adminCard.style.display = "none";
+        btnAcc.textContent = "Acceder / Admin";
+        inicializarModuloCarnet();
         return;
       }
 
-      const perfilRes = await sb.from("socios").select("*").eq("user_id", session.user.id).single();
-      perfilActual = perfilRes.data || null;
-      bloqueInvitado.classList.add("hidden");
-      bloqueAutenticado.classList.remove("hidden");
-      document.getElementById("carnet-invitado-aviso").classList.add("hidden");
+      const esAdmin = perfilActual.rol === "admin" && perfilActual.estado === "activo";
+      pillName.textContent = perfilActual.nombre_completo;
+      pillDot.style.background = "#22c55e";
+      bInv.style.display = "none";
+      bAut.style.display = "block";
+      adminCard.style.display = esAdmin ? "block" : "none";
+      btnAcc.textContent = esAdmin ? "Panel Admin" : "Mi Perfil";
 
-      if (perfilActual) {
-        const esAdmin = perfilActual.rol === "admin" && perfilActual.estado === "activo";
-        estadoSesion.innerHTML = "<span class='dot-live online'></span><span>" + perfilActual.nombre_completo + "</span>";
-        tabAccesoLabel.textContent = esAdmin ? "Panel Admin" : "Mi Espacio";
+      document.getElementById("panel-titulo").textContent = "Bienvenido, " + perfilActual.nombre_completo;
+      document.getElementById("panel-subtitulo").textContent = `Rol: ${perfilActual.rol} · Estado: ${perfilActual.estado}`;
 
-        document.getElementById("member-role-kicker").textContent = esAdmin ? "Rol: Administrador (Acceso Total)" : "Rol: " + perfilActual.rol;
-        document.getElementById("member-welcome-title").textContent = perfilActual.nombre_completo;
-        document.getElementById("member-welcome-sub").textContent = (perfilActual.correo || session.user.email) + " · Promoción " + (perfilActual.promocion || "N/D");
+      inicializarModuloCarnet();
+      renderDirectorio();
+    }
 
-        const localSocio = obtenerDatosLocalesCarnet(perfilActual.id);
-        const instrumentoFinal = perfilActual.instrumento || localSocio.instrumento || "";
-        const fotoFinal = perfilActual.foto_url || localSocio.foto || "assets/logo-alianza.jpeg";
-
-        document.getElementById("perfil-nombre").value = perfilActual.nombre_completo || "";
-        document.getElementById("perfil-telefono").value = perfilActual.telefono || "";
-        document.getElementById("perfil-promocion").value = perfilActual.promocion || "";
-        document.getElementById("perfil-instrumento").value = instrumentoFinal;
-        document.getElementById("perfil-nacimiento").value = perfilActual.fecha_nacimiento || "";
-        document.getElementById("perfil-tel-visible").checked = Boolean(perfilActual.telefono_visible);
-        document.getElementById("perfil-correo-visible").checked = Boolean(perfilActual.correo_visible);
-
-        document.getElementById("carnet-input-nombre").value = perfilActual.nombre_completo || "";
-        document.getElementById("carnet-input-promo").value = perfilActual.promocion || "";
-        document.getElementById("carnet-input-instrumento").value = instrumentoFinal;
-
-        renderizarCarnet({
-          id: perfilActual.id,
-          nombre: perfilActual.nombre_completo,
-          promocion: perfilActual.promocion,
-          instrumento: instrumentoFinal || "Banda / Bastoneras",
-          rol: perfilActual.rol,
-          foto: fotoFinal
-        });
-
-        if (esAdmin) {
-          document.getElementById("btn-subtab-publicar").classList.remove("hidden");
-          document.getElementById("btn-subtab-usuarios").classList.remove("hidden");
-          document.getElementById("btn-subtab-solicitudes").classList.remove("hidden");
-          await renderSolicitudesAdmin();
-        } else {
-          document.getElementById("btn-subtab-publicar").classList.add("hidden");
-          document.getElementById("btn-subtab-usuarios").classList.add("hidden");
-          document.getElementById("btn-subtab-solicitudes").classList.add("hidden");
-          panelEditarUsrAdmin.classList.add("hidden");
-        }
+    async function cargarPerfilPorUser(user) {
+      if (!user) {
+        perfilActual = null;
+        actualizarInterfazSesion();
+        return;
       }
+      const { data } = await sb
+        .from("socios")
+        .select("*")
+        .eq("user_id", user.id)
+        .maybeSingle();
 
-      aplicarVisibilidadPorRecursos();
-      await renderDirectorio();
+      perfilActual = data || null;
+      actualizarInterfazSesion();
     }
 
     document.getElementById("form-login").addEventListener("submit", async function (e) {
       e.preventDefault();
-      const alertaLogin = document.getElementById("alerta-login");
-      limpiarAlerta(alertaLogin);
-      const res = await iniciarSesion(document.getElementById("login-email").value.trim(), document.getElementById("login-password").value);
-      if (!res.ok) {
-        mostrarAlerta(alertaLogin, "err", res.error);
-        return;
-      }
-      await sincronizarEstadoAuth();
-    });
-
-    document.getElementById("btn-recuperar-clave").addEventListener("click", async function () {
-      const alertaLogin = document.getElementById("alerta-login");
-      limpiarAlerta(alertaLogin);
+      const alerta = document.getElementById("login-alerta");
       const email = document.getElementById("login-email").value.trim();
-      if (!email) {
-        mostrarAlerta(alertaLogin, "err", "Escribe primero tu correo electrónico para enviar el enlace de recuperación.");
+      const password = document.getElementById("login-password").value;
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        mostrarAlerta(alerta, "err", error.message);
         return;
       }
-      const res = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
-      if (res.error) mostrarAlerta(alertaLogin, "err", res.error.message);
-      else mostrarAlerta(alertaLogin, "ok", "Se envió un enlace de recuperación a tu correo.");
+      await cargarPerfilPorUser(data.user);
+      mostrarAlerta(alerta, "ok", "Sesión iniciada correctamente.");
     });
 
     document.getElementById("btn-logout").addEventListener("click", async function () {
-      await cerrarSesion();
-      await sincronizarEstadoAuth();
-    });
-
-    document.getElementById("btn-refrescar-datos").addEventListener("click", async function () {
-      await Promise.all([sincronizarEstadoAuth(), renderAgendaYComunicados()]);
+      await sb.auth.signOut();
+      perfilActual = null;
+      actualizarInterfazSesion();
     });
 
     document.getElementById("form-solicitud").addEventListener("submit", async function (e) {
       e.preventDefault();
-      const alertaSol = document.getElementById("alerta-solicitud");
-      limpiarAlerta(alertaSol);
-      if (!document.getElementById("sol-consentimiento").checked) {
-        mostrarAlerta(alertaSol, "err", "Debes aceptar la política de privacidad para enviar la solicitud.");
-        return;
-      }
-      const res = await enviarSolicitudIngreso({
-        nombre_completo: document.getElementById("sol-nombre").value,
-        promocion: document.getElementById("sol-promocion").value,
-        telefono: document.getElementById("sol-telefono").value,
-        correo: document.getElementById("sol-correo").value,
-        mensaje: document.getElementById("sol-mensaje").value
-      });
-      if (!res.ok) {
-        mostrarAlerta(alertaSol, "err", "No se pudo enviar: " + res.error);
+      const alerta = document.getElementById("sol-alerta");
+      const { error } = await sb.from("solicitudes_ingreso").insert([
+        {
+          nombre_completo: document.getElementById("sol-nombre").value.trim(),
+          promocion: document.getElementById("sol-promo").value.trim() || null,
+          telefono: document.getElementById("sol-tel").value.trim() || null,
+          correo: document.getElementById("sol-correo").value.trim() || null,
+          mensaje: document.getElementById("sol-msg").value.trim() || null,
+          estado: "pendiente",
+        },
+      ]);
+      if (error) {
+        mostrarAlerta(alerta, "err", error.message);
         return;
       }
       e.target.reset();
-      mostrarAlerta(alertaSol, "ok", "Solicitud enviada correctamente.");
-      if (perfilActual && perfilActual.rol === "admin") await renderSolicitudesAdmin();
+      mostrarAlerta(alerta, "ok", "Solicitud enviada correctamente.");
     });
 
-    document.getElementById("form-privacidad").addEventListener("submit", async function (e) {
+    document.getElementById("form-crear-usuario").addEventListener("submit", async function (e) {
       e.preventDefault();
-      const alertaPriv = document.getElementById("alerta-privacidad");
-      limpiarAlerta(alertaPriv);
-      if (!perfilActual || !perfilActual.id) return;
+      const alerta = document.getElementById("alerta-crear-usuario");
+      const { data, error } = await sb.functions.invoke("crear-usuario-admin", {
+        body: {
+          nombre_completo: document.getElementById("new-usr-nombre").value.trim(),
+          correo: document.getElementById("new-usr-correo").value.trim(),
+          password: document.getElementById("new-usr-clave").value,
+          rol: document.getElementById("new-usr-rol").value,
+          promocion: document.getElementById("new-usr-promo").value.trim() || null,
+          instrumento: document.getElementById("new-usr-instrumento").value.trim() || null,
+        },
+      });
 
-      const nombre_completo = document.getElementById("perfil-nombre").value.trim() || perfilActual.nombre_completo;
-      const telefono = document.getElementById("perfil-telefono").value.trim() || null;
-      const promocion = document.getElementById("perfil-promocion").value.trim() || null;
-      const instrumento = document.getElementById("perfil-instrumento").value.trim() || null;
-      const fecha_nacimiento = document.getElementById("perfil-nacimiento").value || null;
-      const telefono_visible = document.getElementById("perfil-tel-visible").checked;
-      const correo_visible = document.getElementById("perfil-correo-visible").checked;
-
-      guardarDatosLocalesCarnet(perfilActual.id, Object.assign({}, obtenerDatosLocalesCarnet(perfilActual.id), { nombre: nombre_completo, promocion: promocion, instrumento: instrumento }));
-
-      const res = await sb.from("socios").update({
-        nombre_completo: nombre_completo,
-        telefono: telefono,
-        promocion: promocion,
-        instrumento: instrumento,
-        fecha_nacimiento: fecha_nacimiento,
-        telefono_visible: telefono_visible,
-        correo_visible: correo_visible
-      }).eq("id", perfilActual.id).select().single();
-
-      if (res.error) {
-        mostrarAlerta(alertaPriv, "err", "Error al guardar: " + res.error.message);
+      if (error || !data || !data.ok) {
+        mostrarAlerta(alerta, "err", "Error al crear usuario: " + (data?.error || error?.message || "Desconocido"));
         return;
       }
-      perfilActual = res.data;
-      mostrarAlerta(alertaPriv, "ok", "Tus datos de perfil fueron actualizados.");
-      await sincronizarEstadoAuth();
+
+      e.target.reset();
+      mostrarAlerta(alerta, "ok", "Usuario creado en Auth y vinculado en socios.");
+      await inicializarModuloCarnet();
+      await renderDirectorio();
     });
 
-    sb.auth.onAuthStateChange(function () { sincronizarEstadoAuth(); });
-
-    (async function () {
-      await renderAgendaYComunicados();
-      const esQr = await verificarModoEscaneoQR();
-      if (!esQr) await sincronizarEstadoAuth();
+    // Inicialización al cargar la página
+    (async function init() {
+      await cargarAgendaPublica();
+      const { data } = await sb.auth.getSession();
+      if (data?.session?.user) {
+        await cargarPerfilPorUser(data.session.user);
+      } else {
+        actualizarInterfazSesion();
+      }
     })();
   </script>
 </body>
