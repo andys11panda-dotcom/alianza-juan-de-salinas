@@ -385,7 +385,7 @@
 
         <div class="grid-3">
           <div class="poster-card">
-            <img src="assets/afiche-quito-luz.jpg" alt="Afiche Desfile Quito Luz Americana" onerror="this.style.display='none'" />
+            <img src="assets/afiche-quito-luz.jpg" alt="Afiche Desfile Quito Luz Americana" data-fallbacks="assets/afiche-quito-luz.jpeg,assets/desfile-7.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" />
             <div class="poster-card-body">
               <h3>Desfile Quito, Luz Americana</h3>
               <p>Sábado 12/12/2026 a las 16h00 en el Centro Histórico, junto al Frente Cultural Quito Libertario.</p>
@@ -393,7 +393,7 @@
           </div>
 
           <div class="poster-card">
-            <img src="assets/afiche-ruminal.jpg" alt="Desde Rumiñahui a Quito" onerror="this.style.display='none'" />
+            <img src="assets/afiche-ruminal.jpg" alt="Desde Rumiñahui a Quito" data-fallbacks="assets/afiche-ruminal.jpeg,assets/desfile-1.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" />
             <div class="poster-card-body">
               <h3>De Rumiñahui a Quito</h3>
               <p>Llevando el orgullo salinense con nuestra Banda de Guerra y Bastoneras por las calles capitalinas.</p>
@@ -401,7 +401,7 @@
           </div>
 
           <div class="poster-card">
-            <img src="assets/ruta-desfile.jpg" alt="Ruta del Desfile" onerror="this.style.display='none'" />
+            <img src="assets/ruta-desfile.jpg" alt="Ruta del Desfile" data-fallbacks="assets/ruta-desfile.jpeg,assets/desfile-4.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" />
             <div class="poster-card-body">
               <h3>Ruta del Desfile</h3>
               <p>Concentración en Plaza Belmonte → Vicente León → Oriente → Vargas → Manabí → Venezuela → Sucre → García Moreno → Plaza 24 de Mayo.</p>
@@ -435,15 +435,15 @@
         </div>
 
         <div class="cumple-featured">
-          <img src="assets/cumple-andy.jpg" alt="Feliz Cumpleaños Andy Muñoz" onerror="this.src='assets/logo-alianza.jpg'" />
+          <img id="cumple-destacado-foto" src="assets/cumple-andy.jpg" alt="Feliz Cumpleaños Andy Muñoz" data-fallbacks="assets/cumple-andy.jpeg,assets/logo-alianza.jpeg,assets/logo-alianza.jpg" onerror="cargarConFallback(this)" />
           <div>
             <span class="badge-gold" style="margin-bottom:10px; display:inline-block;">Felicitación Destacada</span>
-            <h2 style="margin:6px 0 10px; font-size:1.65rem; color:#fde047;">¡Feliz Cumpleaños, Andy Muñoz!</h2>
-            <p style="color:#e2e8f0; margin:0 0 12px;">
+            <h2 id="cumple-destacado-nombre" style="margin:6px 0 10px; font-size:1.65rem; color:#fde047;">¡Feliz Cumpleaños, Andy Muñoz!</h2>
+            <p id="cumple-destacado-msg" style="color:#e2e8f0; margin:0 0 12px;">
               De parte de toda la familia de la <strong>Alianza Prócer Juan de Salinas</strong>, te deseamos salud, éxito y muchos años más compartiendo música, disciplina y tradición junto a la banda.
             </p>
-            <p style="font-size:0.84rem; color:#cbd5e1; margin:0;">
-              Integrante · Promoción 2012 · Tambor / Redoblante
+            <p id="cumple-destacado-meta" style="font-size:0.84rem; color:#cbd5e1; margin:0;">
+              Integrante · Promoción 2012 · Banda de Guerra (Tambor / Redoblante)
             </p>
           </div>
         </div>
@@ -465,13 +465,13 @@
           </div>
         </div>
         <div class="gallery-grid" id="galeria-grid">
-          <div class="gallery-item"><img src="assets/desfile-1.jpg" alt="Bastoneras en desfile" onerror="this.parentElement.style.display='none'" /></div>
-          <div class="gallery-item"><img src="assets/desfile-2.jpg" alt="Pancarta institucional Alianza" onerror="this.parentElement.style.display='none'" /></div>
-          <div class="gallery-item"><img src="assets/desfile-3.jpg" alt="Formación de bastoneras" onerror="this.parentElement.style.display='none'" /></div>
-          <div class="gallery-item"><img src="assets/desfile-4.jpg" alt="Banda de Guerra" onerror="this.parentElement.style.display='none'" /></div>
-          <div class="gallery-item"><img src="assets/desfile-5.jpg" alt="Retrato grupal nocturno" onerror="this.parentElement.style.display='none'" /></div>
-          <div class="gallery-item"><img src="assets/desfile-6.jpg" alt="Encabezado con percusión" onerror="this.parentElement.style.display='none'" /></div>
-          <div class="gallery-item"><img src="assets/desfile-7.jpg" alt="Desfile en el Centro Histórico" onerror="this.parentElement.style.display='none'" /></div>
+          <div class="gallery-item"><img src="assets/desfile-1.jpg" alt="Bastoneras en desfile" data-fallbacks="assets/desfile-1.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-2.jpg" alt="Pancarta institucional Alianza" data-fallbacks="assets/desfile-2.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-3.jpg" alt="Formación de bastoneras" data-fallbacks="assets/desfile-3.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-4.jpg" alt="Banda de Guerra" data-fallbacks="assets/desfile-4.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-5.jpg" alt="Retrato grupal nocturno" data-fallbacks="assets/desfile-5.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-6.jpg" alt="Encabezado con percusión" data-fallbacks="assets/desfile-6.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-7.jpg" alt="Desfile en el Centro Histórico" data-fallbacks="assets/desfile-7.jpeg" onerror="cargarConFallback(this)" /></div>
         </div>
       </div>
     </section>
@@ -534,14 +534,21 @@
                 <label for="carnet-input-nombre">Nombre y Apellido</label>
                 <input type="text" id="carnet-input-nombre" required placeholder="Nombre y Apellido" />
               </div>
-              <div class="field-row-2">
+              <div class="field-row-3">
                 <div class="field">
                   <label for="carnet-input-promo">Promoción</label>
                   <input type="text" id="carnet-input-promo" placeholder="Ej. 2012" />
                 </div>
                 <div class="field">
-                  <label for="carnet-input-inst">Instrumento / Sección</label>
-                  <input type="text" id="carnet-input-inst" placeholder="Ej. Tambor / Redoblante" />
+                  <label for="carnet-input-rama">Sección / Rama</label>
+                  <select id="carnet-input-rama">
+                    <option value="banda_guerra">Banda de Guerra</option>
+                    <option value="bastoneras">Bastoneras</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="carnet-input-inst">Instrumento / Cargo</label>
+                  <input type="text" id="carnet-input-inst" placeholder="Ej. Tambor / Bastonera" />
                 </div>
               </div>
               <div class="field">
@@ -574,7 +581,9 @@
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card"><small>Total Recaudado</small><strong id="kpi-aportes-pagado">$0.00</strong></div>
+          <div class="kpi-card"><small>Total Recaudado (General)</small><strong id="kpi-aportes-pagado">$0.00</strong></div>
+          <div class="kpi-card"><small>Banda de Guerra (Recaudado)</small><strong id="kpi-aportes-banda">$0.00</strong></div>
+          <div class="kpi-card"><small>Bastoneras (Recaudado)</small><strong id="kpi-aportes-bastoneras">$0.00</strong></div>
           <div class="kpi-card"><small>Total Pendiente</small><strong id="kpi-aportes-pendiente">$0.00</strong></div>
           <div class="kpi-card"><small>Registros</small><strong id="kpi-aportes-count">0</strong></div>
         </div>
@@ -684,7 +693,23 @@
           </form>
         </div>
 
-        <h3 style="margin:0 0 10px; color:var(--azul-oscuro);">Cuadro Estadístico por Socio</h3>
+        <div class="kpi-grid">
+          <div class="kpi-card"><small>Promedio General (Banda + Bastoneras)</small><strong id="kpi-asist-general">0%</strong></div>
+          <div class="kpi-card"><small>Promedio Banda de Guerra</small><strong id="kpi-asist-banda">0%</strong></div>
+          <div class="kpi-card"><small>Promedio Bastoneras</small><strong id="kpi-asist-bastoneras">0%</strong></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 10px;">
+          <h3 style="margin:0; color:var(--azul-oscuro);">Cuadro Estadístico por Socio</h3>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="filtro-rama-asistencia" style="font-size:0.84rem; font-weight:700;">Filtrar sección:</label>
+            <select id="filtro-rama-asistencia" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1;">
+              <option value="todas">Total (Banda y Bastoneras)</option>
+              <option value="banda_guerra">Solo Banda de Guerra</option>
+              <option value="bastoneras">Solo Bastoneras</option>
+            </select>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -796,14 +821,21 @@
                   </select>
                 </div>
               </div>
-              <div class="field-row-2">
+              <div class="field-row-3">
                 <div class="field">
                   <label for="new-usr-promo">Promoción</label>
                   <input type="text" id="new-usr-promo" placeholder="Ej. 2012" />
                 </div>
                 <div class="field">
-                  <label for="new-usr-instrumento">Instrumento / Sección</label>
-                  <input type="text" id="new-usr-instrumento" placeholder="Ej. Tambor" />
+                  <label for="new-usr-rama">Sección / Rama *</label>
+                  <select id="new-usr-rama">
+                    <option value="banda_guerra">Banda de Guerra</option>
+                    <option value="bastoneras">Bastoneras</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="new-usr-instrumento">Instrumento / Cargo</label>
+                  <input type="text" id="new-usr-instrumento" placeholder="Ej. Tambor / Bastonera" />
                 </div>
               </div>
               <button type="submit" class="btn btn-primary">Crear ficha y asignar permisos</button>
@@ -816,7 +848,15 @@
           <div class="section-header">
             <div>
               <h2>Directorio de Socios</h2>
-              <p>Listado actualizado desde Supabase.</p>
+              <p>Listado actualizado desde Supabase (Banda de Guerra y Bastoneras).</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="filtro-rama-directorio" style="font-size:0.84rem; font-weight:700;">Sección:</label>
+              <select id="filtro-rama-directorio" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1;">
+                <option value="todas">Total (Banda y Bastoneras)</option>
+                <option value="banda_guerra">Solo Banda de Guerra</option>
+                <option value="bastoneras">Solo Bastoneras</option>
+              </select>
             </div>
           </div>
           <div class="table-wrap">
@@ -879,6 +919,33 @@
     let carnetSocioSeleccionado = null;
     let carnetEsAdmin = false;
     let carnetFotoPendienteBase64 = null;
+
+
+    // Carga automática de imagen probando .jpg / .jpeg / respaldo sin dejar huecos rotos
+    window.cargarConFallback = function (img) {
+      const list = (img.dataset.fallbacks || "").split(",").map((s) => s.trim()).filter(Boolean);
+      let idx = Number(img.dataset.fbIdx || "0");
+      if (idx < list.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = list[idx];
+      } else {
+        img.onerror = null;
+        img.style.opacity = "0.25";
+      }
+    };
+
+    function detectarRamaSocio(socio) {
+      const r = String(socio?.rama || socio?.seccion || "").toLowerCase();
+      if (r.includes("baston")) return "bastoneras";
+      if (r.includes("banda") || r.includes("guerra")) return "banda_guerra";
+      const inst = String(socio?.instrumento || "").toLowerCase();
+      if (inst.includes("baston")) return "bastoneras";
+      return "banda_guerra";
+    }
+
+    function etiquetaRama(rama) {
+      return rama === "bastoneras" ? "Bastoneras" : "Banda de Guerra";
+    }
 
     function mostrarAlerta(el, tipo, texto) {
       if (!el) return;
@@ -949,10 +1016,14 @@
       carnetFotoPendienteBase64 = null;
 
       const nombre = socio?.nombre_completo || "Inicia sesión";
+      const rama = detectarRamaSocio(socio);
       document.getElementById("carnet-nombre-texto").textContent = nombre;
       document.getElementById("carnet-promo-texto").textContent = socio?.promocion || "—";
-      document.getElementById("carnet-inst-texto").textContent = socio?.instrumento || "—";
-      document.getElementById("carnet-rol-texto").textContent = (socio?.rol || "socio").toUpperCase();
+      document.getElementById("carnet-inst-texto").textContent = socio?.instrumento || etiquetaRama(rama);
+      document.getElementById("carnet-rol-texto").textContent = `${etiquetaRama(rama).toUpperCase()} · ${(socio?.rol || "socio").toUpperCase()}`;
+      if (document.getElementById("carnet-input-rama")) {
+        document.getElementById("carnet-input-rama").value = rama;
+      }
 
       const imgEl = document.getElementById("carnet-foto-img");
       imgEl.src = socio?.foto_url || "assets/logo-alianza.jpg";
@@ -1064,6 +1135,7 @@
       const payload = {
         nombre_completo: document.getElementById("carnet-input-nombre").value.trim(),
         promocion: document.getElementById("carnet-input-promo").value.trim() || null,
+        rama: document.getElementById("carnet-input-rama")?.value || "banda_guerra",
         instrumento: document.getElementById("carnet-input-inst").value.trim() || null,
       };
       const urlInput = document.getElementById("carnet-input-url").value.trim();
@@ -1111,15 +1183,35 @@
     function renderCumpleanosLista() {
       const cont = document.getElementById("lista-cumpleanos");
       if (!perfilActual || !cont) return;
+      const andy = carnetTodosSocios.find((s) => (s.nombre_completo || "").toLowerCase().includes("andy"));
+      if (andy) {
+        const fotoAndy = andy.foto_url || "assets/cumple-andy.jpg";
+        const imgAndy = document.getElementById("cumple-destacado-foto");
+        if (imgAndy) {
+          imgAndy.dataset.fallbacks = "assets/cumple-andy.jpeg,assets/logo-alianza.jpeg,assets/logo-alianza.jpg";
+          imgAndy.dataset.fbIdx = "0";
+          imgAndy.src = fotoAndy;
+        }
+        document.getElementById("cumple-destacado-meta").textContent =
+          `Integrante · Promoción ${andy.promocion || "2012"} · ${etiquetaRama(detectarRamaSocio(andy))} (${andy.instrumento || "Tambor / Redoblante"})`;
+      }
+
       const conFecha = carnetTodosSocios.filter((s) => s.fecha_nacimiento);
       if (!conFecha.length) {
         cont.innerHTML = "<p style='color:#64748b;margin:0;'>Aún no hay fechas de nacimiento adicionales registradas en el sistema.</p>";
         return;
       }
-      cont.innerHTML = conFecha.map((s) => `
-        <div style="padding:8px 0; border-bottom:1px solid #e2e8f0;">
-          <strong>${s.nombre_completo}</strong> (${s.promocion || "—"}) · Nacimiento: ${s.fecha_nacimiento}
-        </div>`).join("");
+      cont.innerHTML = conFecha.map((s) => {
+        const foto = s.foto_url || "assets/logo-alianza.jpg";
+        return `
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0;">
+            <img src="${foto}" alt="${s.nombre_completo}" data-fallbacks="assets/logo-alianza.jpeg,assets/logo-alianza.jpg" onerror="cargarConFallback(this)" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--dorado);" />
+            <div>
+              <strong>${s.nombre_completo}</strong> <span class="badge-gold">${etiquetaRama(detectarRamaSocio(s))}</span><br/>
+              <small style="color:#64748b;">Promoción ${s.promocion || "—"} · Nacimiento: ${s.fecha_nacimiento}</small>
+            </div>
+          </div>`;
+      }).join("");
     }
 
     async function renderDirectorio() {
@@ -1135,19 +1227,26 @@
       renderCumpleanosLista();
       poblarSelectoresAdminExtra();
 
-      tbody.innerHTML = carnetTodosSocios.map((s) => `
+      const filtroRamaDir = document.getElementById("filtro-rama-directorio")?.value || "todas";
+      const sociosFiltrados = carnetTodosSocios.filter((s) => filtroRamaDir === "todas" || detectarRamaSocio(s) === filtroRamaDir);
+
+      tbody.innerHTML = sociosFiltrados.map((s) => {
+        const r = detectarRamaSocio(s);
+        return `
         <tr>
           <td>${s.nombre_completo || ""}</td>
           <td>${s.promocion || "—"}</td>
-          <td>${s.instrumento || "—"}</td>
+          <td><span class="badge-gold">${etiquetaRama(r)}</span> ${s.instrumento ? `· ${s.instrumento}` : ""}</td>
           <td>${s.rol || "socio"}</td>
-          <td>${s.estado || "activo"}</td>
+          <td>${s.estado || "activo"}</td>`;
+      })
           ${esAdmin ? `
             <td style="white-space:nowrap;">
               <button type="button" class="btn btn-outline btn-sm" onclick="abrirCarnetSocio('${s.id}')">Ver / Editar Carnet</button>
               ${s.id !== perfilActual.id ? `<button type="button" class="btn btn-danger btn-sm" onclick="eliminarSocioAdmin('${s.id}', '${String(s.nombre_completo || '').replace(/'/g, '')}')">Eliminar</button>` : ""}
             </td>` : ""}
-        </tr>`).join("");
+        </tr>`;
+      }).join("");
     }
 
     window.abrirCarnetSocio = function (socioId) {
@@ -1221,13 +1320,22 @@
       }
 
       const lista = data || [];
-      let pagado = 0, pendiente = 0;
+      let pagado = 0, pendiente = 0, pagBanda = 0, pagBast = 0;
       lista.forEach((a) => {
         const m = Number(a.monto || 0);
-        if (a.estado === "pagado") pagado += m;
-        else pendiente += m;
+        const socioRef = carnetTodosSocios.find((x) => String(x.id) === String(a.socio_id));
+        const ramaAporte = detectarRamaSocio(socioRef || {});
+        if (a.estado === "pagado") {
+          pagado += m;
+          if (ramaAporte === "bastoneras") pagBast += m;
+          else pagBanda += m;
+        } else {
+          pendiente += m;
+        }
       });
       document.getElementById("kpi-aportes-pagado").textContent = `$${pagado.toFixed(2)}`;
+      if (document.getElementById("kpi-aportes-banda")) document.getElementById("kpi-aportes-banda").textContent = `$${pagBanda.toFixed(2)}`;
+      if (document.getElementById("kpi-aportes-bastoneras")) document.getElementById("kpi-aportes-bastoneras").textContent = `$${pagBast.toFixed(2)}`;
       document.getElementById("kpi-aportes-pendiente").textContent = `$${pendiente.toFixed(2)}`;
       document.getElementById("kpi-aportes-count").textContent = String(lista.length);
 
@@ -1293,24 +1401,34 @@
 
       const mapa = {};
       carnetTodosSocios.forEach((s) => {
-        mapa[s.id] = { nombre: s.nombre_completo, asistio: 0, justificado: 0, falta: 0 };
+        mapa[s.id] = { id: s.id, nombre: s.nombre_completo, rama: detectarRamaSocio(s), asistio: 0, justificado: 0, falta: 0 };
       });
       (data || []).forEach((r) => {
-        if (!mapa[r.socio_id]) mapa[r.socio_id] = { nombre: "Socio", asistio: 0, justificado: 0, falta: 0 };
+        if (!mapa[r.socio_id]) mapa[r.socio_id] = { id: r.socio_id, nombre: "Socio", rama: "banda_guerra", asistio: 0, justificado: 0, falta: 0 };
         if (r.estado === "asistio") mapa[r.socio_id].asistio++;
         else if (r.estado === "justificado") mapa[r.socio_id].justificado++;
         else mapa[r.socio_id].falta++;
       });
 
-      const filas = Object.values(mapa).map((x) => {
+      const todasFilas = Object.values(mapa).map((x) => {
         const total = x.asistio + x.justificado + x.falta;
         const pct = total > 0 ? Math.round((x.asistio / total) * 100) : 0;
         return { ...x, total, pct };
-      }).sort((a, b) => b.pct - a.pct || b.asistio - a.asistio);
+      });
+
+      const avg = (arr) => arr.length ? Math.round(arr.reduce((acc, item) => acc + item.pct, 0) / arr.length) : 0;
+      if (document.getElementById("kpi-asist-general")) document.getElementById("kpi-asist-general").textContent = `${avg(todasFilas)}%`;
+      if (document.getElementById("kpi-asist-banda")) document.getElementById("kpi-asist-banda").textContent = `${avg(todasFilas.filter((f) => f.rama === "banda_guerra"))}%`;
+      if (document.getElementById("kpi-asist-bastoneras")) document.getElementById("kpi-asist-bastoneras").textContent = `${avg(todasFilas.filter((f) => f.rama === "bastoneras"))}%`;
+
+      const filtroAsist = document.getElementById("filtro-rama-asistencia")?.value || "todas";
+      const filas = todasFilas
+        .filter((f) => filtroAsist === "todas" || f.rama === filtroAsist)
+        .sort((a, b) => b.pct - a.pct || b.asistio - a.asistio);
 
       tbody.innerHTML = filas.map((f) => `
         <tr>
-          <td><strong>${f.nombre}</strong></td>
+          <td><strong>${f.nombre}</strong> <span class="badge-gold">${etiquetaRama(f.rama)}</span></td>
           <td><span class="badge-ok">${f.asistio}</span></td>
           <td><span class="badge-warn">${f.justificado}</span></td>
           <td><span class="badge-err">${f.falta}</span></td>
@@ -1432,6 +1550,7 @@
           password: document.getElementById("new-usr-clave").value,
           rol: document.getElementById("new-usr-rol").value,
           promocion: document.getElementById("new-usr-promo").value.trim() || null,
+          rama: document.getElementById("new-usr-rama")?.value || "banda_guerra",
           instrumento: document.getElementById("new-usr-instrumento").value.trim() || null,
         },
       });
@@ -1501,6 +1620,10 @@
     }
     document.getElementById("bot-send-btn").addEventListener("click", enviarPreguntaBot);
     botInput.addEventListener("keydown", (e) => { if (e.key === "Enter") enviarPreguntaBot(); });
+
+
+    document.getElementById("filtro-rama-directorio")?.addEventListener("change", renderDirectorio);
+    document.getElementById("filtro-rama-asistencia")?.addEventListener("change", cargarEstadisticasAsistencia);
 
     // Inicialización
     (async function init() {
