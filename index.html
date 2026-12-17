@@ -7,6 +7,24 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    // Definido en <head> para que cualquier <img> que falle al cargar lo encuentre siempre
+    window.cargarConFallback = function (img) {
+      if (!img) return;
+      const list = (img.dataset.fallbacks || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      let idx = Number(img.dataset.fbIdx || "0");
+      if (idx < list.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = list[idx];
+      } else {
+        img.onerror = null;
+        img.style.opacity = "0.25";
+      }
+    };
+  </script>
   <style>
     :root {
       --azul-oscuro: #0b1936;
@@ -135,10 +153,10 @@
     .section-header h2 { margin: 0; font-size: 1.38rem; color: var(--azul-oscuro); }
     .section-header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
 
-    .badge-gold { background: #fef3c7; color: #92400e; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .badge-ok { background: #ecfdf5; color: #065f46; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
-    .badge-warn { background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
-    .badge-err { background: #fef2f2; color: #991b1b; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .badge-gold { background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; display: inline-block; }
+    .badge-ok { background: #ecfdf5; color: #065f46; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; display: inline-block; }
+    .badge-warn { background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; display: inline-block; }
+    .badge-err { background: #fef2f2; color: #991b1b; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; display: inline-block; }
 
     /* Botones y formularios */
     .btn {
@@ -229,20 +247,21 @@
       border: 2px solid var(--dorado);
       object-fit: cover;
       max-height: 360px;
+      background: #1e293b;
     }
 
     /* Galería */
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
     .gallery-item { border-radius: 14px; overflow: hidden; border: 1px solid var(--borde); background: #fff; cursor: pointer; }
-    .gallery-item img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .gallery-item img { width: 100%; height: 185px; object-fit: cover; display: block; background: #0f172a; }
 
     /* KPI Stats */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 18px; }
     .kpi-card {
       background: #f8fafc; border: 1px solid var(--borde); border-radius: 14px; padding: 14px 16px;
     }
-    .kpi-card small { display: block; font-size: 0.76rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .kpi-card strong { display: block; font-size: 1.45rem; color: var(--azul-oscuro); margin-top: 4px; }
+    .kpi-card small { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kpi-card strong { display: block; font-size: 1.42rem; color: var(--azul-oscuro); margin-top: 4px; }
 
     .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; min-width: 100px; }
     .progress-fill { height: 100%; background: var(--azul-oscuro); border-radius: 999px; transition: width 0.3s ease; }
@@ -342,7 +361,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img src="assets/logo-alianza.jpg" alt="Logo Alianza" onerror="this.src='assets/logo-alianza.jpeg'" />
+        <img src="assets/logo-alianza.jpg" alt="Logo Alianza" data-fallbacks="assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" />
         <span>Alianza Prócer Juan de Salinas</span>
       </div>
 
@@ -364,12 +383,10 @@
   </header>
 
   <main class="container">
-    <!-- =====================================
-         1. VISTA: PRESENTACIONES (CON DESFILE 12 DIC)
-         ===================================== -->
+    <!-- 1. VISTA: PRESENTACIONES -->
     <section id="view-presentaciones" class="view-section active">
       <div class="hero">
-        <img src="assets/logo-alianza.jpg" alt="Logo Alianza Prócer Juan de Salinas" onerror="this.src='assets/logo-alianza.jpeg'" />
+        <img src="assets/logo-alianza.jpg" alt="Logo Alianza Prócer Juan de Salinas" data-fallbacks="assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" />
         <h1>Alianza Prócer Juan de Salinas</h1>
         <p>Banda de Guerra y Bastoneras · Ex Integrantes · Disciplina, Lealtad, Unión y Tradición desde Rumiñahui.</p>
       </div>
@@ -421,9 +438,7 @@
       </div>
     </section>
 
-    <!-- =====================================
-         2. VISTA: CUMPLEAÑOS (CON TARJETA DESTACADA)
-         ===================================== -->
+    <!-- 2. VISTA: CUMPLEAÑOS -->
     <section id="view-cumpleanos" class="view-section">
       <div class="card">
         <div class="section-header">
@@ -437,7 +452,7 @@
         <div class="cumple-featured">
           <img id="cumple-destacado-foto" src="assets/cumple-andy.jpg" alt="Feliz Cumpleaños Andy Muñoz" data-fallbacks="assets/cumple-andy.jpeg,assets/logo-alianza.jpeg,assets/logo-alianza.jpg" onerror="cargarConFallback(this)" />
           <div>
-            <span class="badge-gold" style="margin-bottom:10px; display:inline-block;">Felicitación Destacada</span>
+            <span class="badge-gold" style="margin-bottom:10px;">Felicitación Destacada</span>
             <h2 id="cumple-destacado-nombre" style="margin:6px 0 10px; font-size:1.65rem; color:#fde047;">¡Feliz Cumpleaños, Andy Muñoz!</h2>
             <p id="cumple-destacado-msg" style="color:#e2e8f0; margin:0 0 12px;">
               De parte de toda la familia de la <strong>Alianza Prócer Juan de Salinas</strong>, te deseamos salud, éxito y muchos años más compartiendo música, disciplina y tradición junto a la banda.
@@ -453,9 +468,7 @@
       </div>
     </section>
 
-    <!-- =====================================
-         3. VISTA: GALERÍA
-         ===================================== -->
+    <!-- 3. VISTA: GALERÍA -->
     <section id="view-galeria" class="view-section">
       <div class="card">
         <div class="section-header">
@@ -465,20 +478,18 @@
           </div>
         </div>
         <div class="gallery-grid" id="galeria-grid">
-          <div class="gallery-item"><img src="assets/desfile-1.jpg" alt="Bastoneras en desfile" data-fallbacks="assets/desfile-1.jpeg" onerror="cargarConFallback(this)" /></div>
-          <div class="gallery-item"><img src="assets/desfile-2.jpg" alt="Pancarta institucional Alianza" data-fallbacks="assets/desfile-2.jpeg" onerror="cargarConFallback(this)" /></div>
-          <div class="gallery-item"><img src="assets/desfile-3.jpg" alt="Formación de bastoneras" data-fallbacks="assets/desfile-3.jpeg" onerror="cargarConFallback(this)" /></div>
-          <div class="gallery-item"><img src="assets/desfile-4.jpg" alt="Banda de Guerra" data-fallbacks="assets/desfile-4.jpeg" onerror="cargarConFallback(this)" /></div>
-          <div class="gallery-item"><img src="assets/desfile-5.jpg" alt="Retrato grupal nocturno" data-fallbacks="assets/desfile-5.jpeg" onerror="cargarConFallback(this)" /></div>
-          <div class="gallery-item"><img src="assets/desfile-6.jpg" alt="Encabezado con percusión" data-fallbacks="assets/desfile-6.jpeg" onerror="cargarConFallback(this)" /></div>
-          <div class="gallery-item"><img src="assets/desfile-7.jpg" alt="Desfile en el Centro Histórico" data-fallbacks="assets/desfile-7.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-1.jpg" alt="Bastoneras en desfile" data-fallbacks="assets/desfile-1.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-2.jpg" alt="Pancarta institucional Alianza" data-fallbacks="assets/desfile-2.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-3.jpg" alt="Formación de bastoneras" data-fallbacks="assets/desfile-3.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-4.jpg" alt="Banda de Guerra" data-fallbacks="assets/desfile-4.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-5.jpg" alt="Retrato grupal nocturno" data-fallbacks="assets/desfile-5.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-6.jpg" alt="Encabezado con percusión" data-fallbacks="assets/desfile-6.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" /></div>
+          <div class="gallery-item"><img src="assets/desfile-7.jpg" alt="Desfile en el Centro Histórico" data-fallbacks="assets/desfile-7.jpeg,assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" /></div>
         </div>
       </div>
     </section>
 
-    <!-- =====================================
-         4. VISTA: CARNET DIGITAL INSTITUCIONAL
-         ===================================== -->
+    <!-- 4. VISTA: CARNET DIGITAL INSTITUCIONAL -->
     <section id="view-carnet" class="view-section">
       <div class="card">
         <div class="section-header">
@@ -494,14 +505,14 @@
             <div id="carnet-capture-area" class="carnet-card-oficial">
               <div class="carnet-watermark-logo" aria-hidden="true"></div>
               <div class="carnet-top-brand">
-                <img id="carnet-logo-img" src="assets/logo-alianza.jpg" alt="Logo Alianza" crossorigin="anonymous" onerror="this.src='assets/logo-alianza.jpeg'" />
+                <img id="carnet-logo-img" src="assets/logo-alianza.jpg" alt="Logo Alianza" crossorigin="anonymous" data-fallbacks="assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" />
                 <div>
                   <div class="inst-title">Alianza Prócer Juan de Salinas</div>
                   <div class="inst-sub">Banda de Guerra y Bastoneras</div>
                 </div>
               </div>
               <div class="carnet-avatar-wrap">
-                <img id="carnet-foto-img" src="assets/logo-alianza.jpg" alt="Fotografía del socio" crossorigin="anonymous" />
+                <img id="carnet-foto-img" src="assets/logo-alianza.jpg" alt="Fotografía del socio" crossorigin="anonymous" data-fallbacks="assets/logo-alianza.jpeg" onerror="cargarConFallback(this)" />
               </div>
               <div id="carnet-rol-texto" class="carnet-rol-badge">SOCIO</div>
               <h3 id="carnet-nombre-texto" class="carnet-nombre">Inicia sesión</h3>
@@ -567,9 +578,7 @@
       </div>
     </section>
 
-    <!-- =====================================
-         5. VISTA: APORTES Y CUENTAS DE SOCIOS
-         ===================================== -->
+    <!-- 5. VISTA: APORTES Y CUENTAS DE SOCIOS -->
     <section id="view-aportes" class="view-section">
       <div class="card">
         <div class="section-header">
@@ -588,7 +597,6 @@
           <div class="kpi-card"><small>Registros</small><strong id="kpi-aportes-count">0</strong></div>
         </div>
 
-        <!-- Formulario solo visible para Admin -->
         <div id="admin-form-aportes-wrap" style="display:none; background:#f8fafc; border:1px solid var(--borde); border-radius:14px; padding:16px; margin-bottom:18px;">
           <h3 style="margin:0 0 12px;">Registrar Aporte / Contribución (Admin)</h3>
           <form id="form-registrar-aporte">
@@ -649,9 +657,7 @@
       </div>
     </section>
 
-    <!-- =====================================
-         6. VISTA: ASISTENCIAS A REPASOS Y ESTADÍSTICAS
-         ===================================== -->
+    <!-- 6. VISTA: ASISTENCIAS A REPASOS Y ESTADÍSTICAS -->
     <section id="view-asistencias" class="view-section">
       <div class="card">
         <div class="section-header">
@@ -662,7 +668,6 @@
           <span class="badge-gold">Control de Repasos</span>
         </div>
 
-        <!-- Formulario registro de repaso (solo Admin) -->
         <div id="admin-form-asistencia-wrap" style="display:none; background:#f8fafc; border:1px solid var(--borde); border-radius:14px; padding:16px; margin-bottom:20px;">
           <h3 style="margin:0 0 12px;">Registrar Asistencia de un Repaso (Admin)</h3>
           <form id="form-registrar-asistencia">
@@ -731,9 +736,7 @@
       </div>
     </section>
 
-    <!-- =====================================
-         7. VISTA: ACCEDER / PANEL ADMIN
-         ===================================== -->
+    <!-- 7. VISTA: ACCEDER / PANEL ADMIN -->
     <section id="view-acceso" class="view-section">
       <div id="bloque-invitado" class="grid-2">
         <div class="card">
@@ -920,20 +923,6 @@
     let carnetEsAdmin = false;
     let carnetFotoPendienteBase64 = null;
 
-
-    // Carga automática de imagen probando .jpg / .jpeg / respaldo sin dejar huecos rotos
-    window.cargarConFallback = function (img) {
-      const list = (img.dataset.fallbacks || "").split(",").map((s) => s.trim()).filter(Boolean);
-      let idx = Number(img.dataset.fbIdx || "0");
-      if (idx < list.length) {
-        img.dataset.fbIdx = String(idx + 1);
-        img.src = list[idx];
-      } else {
-        img.onerror = null;
-        img.style.opacity = "0.25";
-      }
-    };
-
     function detectarRamaSocio(socio) {
       const r = String(socio?.rama || socio?.seccion || "").toLowerCase();
       if (r.includes("baston")) return "bastoneras";
@@ -967,12 +956,12 @@
     });
 
     // =========================================================================
-    // CARNET DIGITAL + QR (CORREGIDO CONTRA CODE LENGTH OVERFLOW)
+    // CARNET DIGITAL + QR
     // =========================================================================
     function construirMensajeQRAlianza(socio) {
       const nombre = (socio?.nombre_completo || "Socio")
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[̀-ͯ]/g, "")
         .trim();
       const activo = String(socio?.estado || "activo").toLowerCase() === "activo";
       return activo
@@ -1026,8 +1015,9 @@
       }
 
       const imgEl = document.getElementById("carnet-foto-img");
+      imgEl.dataset.fbIdx = "0";
+      imgEl.dataset.fallbacks = "assets/logo-alianza.jpeg";
       imgEl.src = socio?.foto_url || "assets/logo-alianza.jpg";
-      imgEl.onerror = function () { this.onerror = null; this.src = "assets/logo-alianza.jpg"; };
 
       document.getElementById("carnet-input-nombre").value = socio?.nombre_completo || "";
       document.getElementById("carnet-input-promo").value = socio?.promocion || "";
@@ -1037,6 +1027,18 @@
         socio?.foto_url && /^https?:\/\//i.test(socio.foto_url) ? socio.foto_url : "";
 
       dibujarQRCarnet(socio || { nombre_completo: nombre, estado: "activo" });
+    }
+
+    async function cargarTodosLosSocios() {
+      if (!perfilActual) {
+        carnetTodosSocios = [];
+        return [];
+      }
+      const { data, error } = await sb.from("socios").select("*").order("nombre_completo", { ascending: true });
+      if (!error && Array.isArray(data)) {
+        carnetTodosSocios = data;
+      }
+      return carnetTodosSocios;
     }
 
     async function inicializarModuloCarnet() {
@@ -1050,8 +1052,7 @@
         return;
       }
 
-      const { data, error } = await sb.from("socios").select("*").order("nombre_completo", { ascending: true });
-      if (!error && data) carnetTodosSocios = data;
+      await cargarTodosLosSocios();
 
       if (!carnetEsAdmin) {
         if (wrapAdmin) wrapAdmin.style.display = "none";
@@ -1062,7 +1063,7 @@
       if (wrapAdmin) wrapAdmin.style.display = "block";
       if (selectAdmin) {
         selectAdmin.innerHTML = carnetTodosSocios
-          .map((s) => `<option value="${s.id}">${s.nombre_completo}${s.promocion ? ` (${s.promocion})` : ""} · ${s.rol || "socio"}</option>`)
+          .map((s) => `<option value="${s.id}">${s.nombre_completo}${s.promocion ? ` (${s.promocion})` : ""} · ${etiquetaRama(detectarRamaSocio(s))}</option>`)
           .join("");
         const inicial =
           (carnetSocioSeleccionado && carnetTodosSocios.find((x) => x.id === carnetSocioSeleccionado.id)) ||
@@ -1221,9 +1222,7 @@
       const esAdmin = perfilActual.rol === "admin" && perfilActual.estado === "activo";
       if (colAcc) colAcc.style.display = esAdmin ? "table-cell" : "none";
 
-      const { data, error } = await sb.from("socios").select("*").order("nombre_completo", { ascending: true });
-      if (error) { tbody.innerHTML = `<tr><td colspan="6">Error: ${error.message}</td></tr>`; return; }
-      carnetTodosSocios = data || [];
+      await cargarTodosLosSocios();
       renderCumpleanosLista();
       poblarSelectoresAdminExtra();
 
@@ -1233,19 +1232,18 @@
       tbody.innerHTML = sociosFiltrados.map((s) => {
         const r = detectarRamaSocio(s);
         return `
-        <tr>
-          <td>${s.nombre_completo || ""}</td>
-          <td>${s.promocion || "—"}</td>
-          <td><span class="badge-gold">${etiquetaRama(r)}</span> ${s.instrumento ? `· ${s.instrumento}` : ""}</td>
-          <td>${s.rol || "socio"}</td>
-          <td>${s.estado || "activo"}</td>`;
-      })
-          ${esAdmin ? `
-            <td style="white-space:nowrap;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="abrirCarnetSocio('${s.id}')">Ver / Editar Carnet</button>
-              ${s.id !== perfilActual.id ? `<button type="button" class="btn btn-danger btn-sm" onclick="eliminarSocioAdmin('${s.id}', '${String(s.nombre_completo || '').replace(/'/g, '')}')">Eliminar</button>` : ""}
-            </td>` : ""}
-        </tr>`;
+          <tr>
+            <td>${s.nombre_completo || ""}</td>
+            <td>${s.promocion || "—"}</td>
+            <td><span class="badge-gold">${etiquetaRama(r)}</span> ${s.instrumento ? `· ${s.instrumento}` : ""}</td>
+            <td>${s.rol || "socio"}</td>
+            <td>${s.estado || "activo"}</td>
+            ${esAdmin ? `
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="abrirCarnetSocio('${s.id}')">Ver / Editar Carnet</button>
+                ${s.id !== perfilActual.id ? `<button type="button" class="btn btn-danger btn-sm" onclick="eliminarSocioAdmin('${s.id}', '${String(s.nombre_completo || '').replace(/'/g, '')}')">Eliminar</button>` : ""}
+              </td>` : ""}
+          </tr>`;
       }).join("");
     }
 
@@ -1276,14 +1274,14 @@
       const selAporte = document.getElementById("aporte-socio-id");
       if (selAporte) {
         selAporte.innerHTML = carnetTodosSocios
-          .map((s) => `<option value="${s.id}">${s.nombre_completo}${s.promocion ? ` (${s.promocion})` : ""}</option>`)
+          .map((s) => `<option value="${s.id}">${s.nombre_completo}${s.promocion ? ` (${s.promocion})` : ""} · ${etiquetaRama(detectarRamaSocio(s))}</option>`)
           .join("");
       }
       const tbodyCheck = document.getElementById("tbody-checklist-asistencia");
       if (tbodyCheck) {
         tbodyCheck.innerHTML = carnetTodosSocios.map((s) => `
           <tr>
-            <td><strong>${s.nombre_completo}</strong></td>
+            <td><strong>${s.nombre_completo}</strong> <span class="badge-gold">${etiquetaRama(detectarRamaSocio(s))}</span></td>
             <td>${s.promocion || "—"}</td>
             <td>
               <select class="asist-estado-select" data-socio-id="${s.id}" style="padding:5px 8px;border-radius:8px;border:1px solid #cbd5e1;">
@@ -1309,13 +1307,15 @@
       wrapForm.style.display = esAdmin ? "block" : "none";
       colAcc.style.display = esAdmin ? "table-cell" : "none";
 
+      await cargarTodosLosSocios();
+
       const { data, error } = await sb
         .from("aportes_socios")
-        .select("*, socios(nombre_completo)")
+        .select("*, socios(nombre_completo, rama)")
         .order("fecha_aporte", { ascending: false });
 
       if (error) {
-        tbody.innerHTML = `<tr><td colspan="7">Crea la tabla <code>aportes_socios</code> en Supabase para activar este módulo (${error.message}).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7">No se pudieron cargar los aportes (${error.message}).</td></tr>`;
         return;
       }
 
@@ -1323,8 +1323,8 @@
       let pagado = 0, pendiente = 0, pagBanda = 0, pagBast = 0;
       lista.forEach((a) => {
         const m = Number(a.monto || 0);
-        const socioRef = carnetTodosSocios.find((x) => String(x.id) === String(a.socio_id));
-        const ramaAporte = detectarRamaSocio(socioRef || {});
+        const socioRef = carnetTodosSocios.find((x) => String(x.id) === String(a.socio_id)) || a.socios || {};
+        const ramaAporte = detectarRamaSocio(socioRef);
         if (a.estado === "pagado") {
           pagado += m;
           if (ramaAporte === "bastoneras") pagBast += m;
@@ -1334,8 +1334,8 @@
         }
       });
       document.getElementById("kpi-aportes-pagado").textContent = `$${pagado.toFixed(2)}`;
-      if (document.getElementById("kpi-aportes-banda")) document.getElementById("kpi-aportes-banda").textContent = `$${pagBanda.toFixed(2)}`;
-      if (document.getElementById("kpi-aportes-bastoneras")) document.getElementById("kpi-aportes-bastoneras").textContent = `$${pagBast.toFixed(2)}`;
+      document.getElementById("kpi-aportes-banda").textContent = `$${pagBanda.toFixed(2)}`;
+      document.getElementById("kpi-aportes-bastoneras").textContent = `$${pagBast.toFixed(2)}`;
       document.getElementById("kpi-aportes-pendiente").textContent = `$${pendiente.toFixed(2)}`;
       document.getElementById("kpi-aportes-count").textContent = String(lista.length);
 
@@ -1344,16 +1344,20 @@
         return;
       }
 
-      tbody.innerHTML = lista.map((a) => `
-        <tr>
-          <td>${a.fecha_aporte || "—"}</td>
-          <td>${a.socios?.nombre_completo || "Socio"}</td>
-          <td>${a.concepto || ""}</td>
-          <td><strong>$${Number(a.monto || 0).toFixed(2)}</strong></td>
-          <td><span class="${a.estado === "pagado" ? "badge-ok" : "badge-warn"}">${a.estado}</span></td>
-          <td>${a.notas || "—"}</td>
-          ${esAdmin ? `<td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarAporte('${a.id}')">Eliminar</button></td>` : ""}
-        </tr>`).join("");
+      tbody.innerHTML = lista.map((a) => {
+        const socioRef = carnetTodosSocios.find((x) => String(x.id) === String(a.socio_id)) || a.socios || {};
+        const ramaLabel = etiquetaRama(detectarRamaSocio(socioRef));
+        return `
+          <tr>
+            <td>${a.fecha_aporte || "—"}</td>
+            <td><strong>${a.socios?.nombre_completo || socioRef.nombre_completo || "Socio"}</strong> <span class="badge-gold">${ramaLabel}</span></td>
+            <td>${a.concepto || ""}</td>
+            <td><strong>$${Number(a.monto || 0).toFixed(2)}</strong></td>
+            <td><span class="${a.estado === "pagado" ? "badge-ok" : "badge-warn"}">${a.estado}</span></td>
+            <td>${a.notas || "—"}</td>
+            ${esAdmin ? `<td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarAporte('${a.id}')">Eliminar</button></td>` : ""}
+          </tr>`;
+      }).join("");
     }
 
     document.getElementById("form-registrar-aporte").addEventListener("submit", async function (e) {
@@ -1393,9 +1397,11 @@
       const esAdmin = perfilActual.rol === "admin" && perfilActual.estado === "activo";
       wrapForm.style.display = esAdmin ? "block" : "none";
 
+      await cargarTodosLosSocios();
+
       const { data, error } = await sb.from("asistencias_repasos").select("*");
       if (error) {
-        tbody.innerHTML = `<tr><td colspan="7">Crea la tabla <code>asistencias_repasos</code> en Supabase para activar este módulo (${error.message}).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7">No se pudieron cargar las asistencias (${error.message}).</td></tr>`;
         return;
       }
 
@@ -1417,9 +1423,9 @@
       });
 
       const avg = (arr) => arr.length ? Math.round(arr.reduce((acc, item) => acc + item.pct, 0) / arr.length) : 0;
-      if (document.getElementById("kpi-asist-general")) document.getElementById("kpi-asist-general").textContent = `${avg(todasFilas)}%`;
-      if (document.getElementById("kpi-asist-banda")) document.getElementById("kpi-asist-banda").textContent = `${avg(todasFilas.filter((f) => f.rama === "banda_guerra"))}%`;
-      if (document.getElementById("kpi-asist-bastoneras")) document.getElementById("kpi-asist-bastoneras").textContent = `${avg(todasFilas.filter((f) => f.rama === "bastoneras"))}%`;
+      document.getElementById("kpi-asist-general").textContent = `${avg(todasFilas)}%`;
+      document.getElementById("kpi-asist-banda").textContent = `${avg(todasFilas.filter((f) => f.rama === "banda_guerra"))}%`;
+      document.getElementById("kpi-asist-bastoneras").textContent = `${avg(todasFilas.filter((f) => f.rama === "bastoneras"))}%`;
 
       const filtroAsist = document.getElementById("filtro-rama-asistencia")?.value || "todas";
       const filas = todasFilas
@@ -1460,7 +1466,7 @@
     // =========================================================================
     // SESIÓN, LOGIN, SOLICITUD Y CREACIÓN DE USUARIOS
     // =========================================================================
-    function actualizarInterfazSesion() {
+    async function actualizarInterfazSesion() {
       const pillName = document.getElementById("header-user-name");
       const pillDot = document.getElementById("header-user-dot");
       const bInv = document.getElementById("bloque-invitado");
@@ -1475,9 +1481,9 @@
         bAut.style.display = "none";
         adminCard.style.display = "none";
         btnAcc.textContent = "Acceder / Admin";
-        inicializarModuloCarnet();
-        cargarAportes();
-        cargarEstadisticasAsistencia();
+        await inicializarModuloCarnet();
+        await cargarAportes();
+        await cargarEstadisticasAsistencia();
         return;
       }
 
@@ -1492,18 +1498,21 @@
       document.getElementById("panel-titulo").textContent = "Bienvenido, " + perfilActual.nombre_completo;
       document.getElementById("panel-subtitulo").textContent = `Rol: ${perfilActual.rol} · Estado: ${perfilActual.estado}`;
 
-      inicializarModuloCarnet().then(() => {
-        renderDirectorio();
-        cargarAportes();
-        cargarEstadisticasAsistencia();
-      });
+      await inicializarModuloCarnet();
+      await renderDirectorio();
+      await cargarAportes();
+      await cargarEstadisticasAsistencia();
     }
 
     async function cargarPerfilPorUser(user) {
-      if (!user) { perfilActual = null; actualizarInterfazSesion(); return; }
+      if (!user) {
+        perfilActual = null;
+        await actualizarInterfazSesion();
+        return;
+      }
       const { data } = await sb.from("socios").select("*").eq("user_id", user.id).maybeSingle();
       perfilActual = data || null;
-      actualizarInterfazSesion();
+      await actualizarInterfazSesion();
     }
 
     document.getElementById("form-login").addEventListener("submit", async function (e) {
@@ -1521,7 +1530,7 @@
     document.getElementById("btn-logout").addEventListener("click", async function () {
       await sb.auth.signOut();
       perfilActual = null;
-      actualizarInterfazSesion();
+      await actualizarInterfazSesion();
     });
 
     document.getElementById("form-solicitud").addEventListener("submit", async function (e) {
@@ -1562,6 +1571,8 @@
       mostrarAlerta(alerta, "ok", "Usuario creado en Auth y vinculado en socios.");
       await inicializarModuloCarnet();
       await renderDirectorio();
+      await cargarAportes();
+      await cargarEstadisticasAsistencia();
     });
 
     // =========================================================================
@@ -1621,7 +1632,6 @@
     document.getElementById("bot-send-btn").addEventListener("click", enviarPreguntaBot);
     botInput.addEventListener("keydown", (e) => { if (e.key === "Enter") enviarPreguntaBot(); });
 
-
     document.getElementById("filtro-rama-directorio")?.addEventListener("change", renderDirectorio);
     document.getElementById("filtro-rama-asistencia")?.addEventListener("change", cargarEstadisticasAsistencia);
 
@@ -1630,7 +1640,7 @@
       await cargarAgendaPublica();
       const { data } = await sb.auth.getSession();
       if (data?.session?.user) await cargarPerfilPorUser(data.session.user);
-      else actualizarInterfazSesion();
+      else await actualizarInterfazSesion();
     })();
   </script>
 </body>
