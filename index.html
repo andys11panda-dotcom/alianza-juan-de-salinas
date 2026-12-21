@@ -518,7 +518,8 @@
               <h3 id="carnet-nombre-texto" class="carnet-nombre">Inicia sesión</h3>
               <div class="carnet-meta-grid">
                 <div class="carnet-meta-box"><small>Promoción</small><strong id="carnet-promo-texto">—</strong></div>
-                <div class="carnet-meta-box"><small>Instrumento / Sección</small><strong id="carnet-inst-texto">—</strong></div>
+                <div class="carnet-meta-box"><small>Cédula</small><strong id="carnet-cedula-texto">—</strong></div>
+                <div class="carnet-meta-box" style="grid-column: span 2;"><small>Instrumento / Sección</small><strong id="carnet-inst-texto">—</strong></div>
               </div>
               <div class="carnet-qr-box">
                 <div id="carnet-qr-contenedor"></div>
@@ -541,9 +542,15 @@
               <select id="select-socio-carnet"></select>
             </div>
             <form id="form-editar-carnet">
-              <div class="field">
-                <label for="carnet-input-nombre">Nombre y Apellido</label>
-                <input type="text" id="carnet-input-nombre" required placeholder="Nombre y Apellido" />
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="carnet-input-nombre">Nombre y Apellido</label>
+                  <input type="text" id="carnet-input-nombre" required placeholder="Nombre y Apellido" />
+                </div>
+                <div class="field">
+                  <label for="carnet-input-cedula">Número de Cédula</label>
+                  <input type="text" id="carnet-input-cedula" placeholder="Ej. 1722520143" />
+                </div>
               </div>
               <div class="field-row-3">
                 <div class="field">
@@ -841,9 +848,32 @@
                   <input type="text" id="new-usr-instrumento" placeholder="Ej. Tambor / Bastonera" />
                 </div>
               </div>
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="new-usr-cedula">Número de Cédula (opcional)</label>
+                  <input type="text" id="new-usr-cedula" placeholder="Ej. 1722520143" />
+                </div>
+                <div class="field">
+                  <label for="new-usr-telefono">Teléfono (opcional)</label>
+                  <input type="text" id="new-usr-telefono" placeholder="Ej. 0983442534" />
+                </div>
+              </div>
               <button type="submit" class="btn btn-primary">Crear ficha y asignar permisos</button>
               <div id="alerta-crear-usuario" class="alert"></div>
             </form>
+
+            <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--borde);">
+              <h3 style="margin:0 0 6px;">Carga masiva inteligente de socios (CSV)</h3>
+              <p style="margin:0 0 12px; font-size:0.86rem; color:var(--muted);">
+                Sube un archivo <strong>.csv</strong> (UTF-8). El sistema valida por <strong>cédula, nombre o correo</strong> si el socio ya existe:
+                no duplica registros, crea únicamente a los nuevos y actualiza solo los datos nuevos o faltantes (sin borrar fotos ni información ya guardada).
+              </p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <input type="file" id="input-csv-socios" accept=".csv,text/csv" />
+                <button type="button" id="btn-cargar-csv-socios" class="btn btn-gold">Procesar y cargar CSV</button>
+              </div>
+              <div id="alerta-csv-socios" class="alert" role="alert"></div>
+            </div>
           </div>
         </div>
 
@@ -867,6 +897,7 @@
               <thead>
                 <tr>
                   <th>Nombre</th>
+                  <th>Cédula</th>
                   <th>Promoción</th>
                   <th>Instrumento</th>
                   <th>Rol</th>
@@ -1008,6 +1039,8 @@
       const rama = detectarRamaSocio(socio);
       document.getElementById("carnet-nombre-texto").textContent = nombre;
       document.getElementById("carnet-promo-texto").textContent = socio?.promocion || "—";
+      const cedEl = document.getElementById("carnet-cedula-texto");
+      if (cedEl) cedEl.textContent = socio?.cedula || "—";
       document.getElementById("carnet-inst-texto").textContent = socio?.instrumento || etiquetaRama(rama);
       document.getElementById("carnet-rol-texto").textContent = `${etiquetaRama(rama).toUpperCase()} · ${(socio?.rol || "socio").toUpperCase()}`;
       if (document.getElementById("carnet-input-rama")) {
@@ -1020,6 +1053,8 @@
       imgEl.src = socio?.foto_url || "assets/logo-alianza.jpg";
 
       document.getElementById("carnet-input-nombre").value = socio?.nombre_completo || "";
+      const cedInput = document.getElementById("carnet-input-cedula");
+      if (cedInput) cedInput.value = socio?.cedula || "";
       document.getElementById("carnet-input-promo").value = socio?.promocion || "";
       document.getElementById("carnet-input-inst").value = socio?.instrumento || "";
       document.getElementById("carnet-input-archivo").value = "";
@@ -1133,8 +1168,10 @@
         mostrarAlerta(alerta, "err", "Inicia sesión para guardar cambios en el carnet.");
         return;
       }
+      const rawCedCarnet = (document.getElementById("carnet-input-cedula")?.value || "").replace(/\*/g, "").replace(/-/g, "").replace(/[^0-9]/g, "");
       const payload = {
         nombre_completo: document.getElementById("carnet-input-nombre").value.trim(),
+        cedula: rawCedCarnet || null,
         promocion: document.getElementById("carnet-input-promo").value.trim() || null,
         rama: document.getElementById("carnet-input-rama")?.value || "banda_guerra",
         instrumento: document.getElementById("carnet-input-inst").value.trim() || null,
@@ -1234,6 +1271,7 @@
         return `
           <tr>
             <td>${s.nombre_completo || ""}</td>
+            <td>${s.cedula || "—"}</td>
             <td>${s.promocion || "—"}</td>
             <td><span class="badge-gold">${etiquetaRama(r)}</span> ${s.instrumento ? `· ${s.instrumento}` : ""}</td>
             <td>${s.rol || "socio"}</td>
@@ -1558,6 +1596,8 @@
           correo: document.getElementById("new-usr-correo").value.trim(),
           password: document.getElementById("new-usr-clave").value,
           rol: document.getElementById("new-usr-rol").value,
+          cedula: (document.getElementById("new-usr-cedula")?.value || "").replace(/\*/g, "").replace(/-/g, "").replace(/[^0-9]/g, "") || null,
+          telefono: document.getElementById("new-usr-telefono")?.value.trim() || null,
           promocion: document.getElementById("new-usr-promo").value.trim() || null,
           rama: document.getElementById("new-usr-rama")?.value || "banda_guerra",
           instrumento: document.getElementById("new-usr-instrumento").value.trim() || null,
@@ -1634,6 +1674,195 @@
 
     document.getElementById("filtro-rama-directorio")?.addEventListener("change", renderDirectorio);
     document.getElementById("filtro-rama-asistencia")?.addEventListener("change", cargarEstadisticasAsistencia);
+
+
+    // =========================================================================
+    // CARGA MASIVA INTELIGENTE DE SOCIOS DESDE CSV (SIN DUPLICADOS)
+    // =========================================================================
+    function limpiarValorCSV(v) {
+      return String(v || "").trim().replace(/^"|"$/g, "").trim();
+    }
+
+    function limpiarCedulaCSV(v) {
+      const raw = limpiarValorCSV(v).replace(/\*/g, "").replace(/-/g, "");
+      if (!raw || raw.toLowerCase() === "ilegible") return null;
+      return raw.replace(/[^0-9]/g, "") || null;
+    }
+
+    function normalizarTextoComparacion(txt) {
+      return String(txt || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function parsearLineaCSV(line) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          out.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur);
+      return out.map(limpiarValorCSV);
+    }
+
+    document.getElementById("btn-cargar-csv-socios")?.addEventListener("click", async function () {
+      const alerta = document.getElementById("alerta-csv-socios");
+      const fileInput = document.getElementById("input-csv-socios");
+      const file = fileInput?.files?.[0];
+
+      if (!perfilActual || perfilActual.rol !== "admin" || perfilActual.estado !== "activo") {
+        mostrarAlerta(alerta, "err", "Solo un administrador activo puede realizar la carga masiva.");
+        return;
+      }
+      if (!file) {
+        mostrarAlerta(alerta, "err", "Selecciona primero un archivo .csv.");
+        return;
+      }
+
+      const rawText = await file.text();
+      const text = rawText.replace(/^\uFEFF/, ""); // Quitar BOM UTF-8 si existe
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (lines.length < 2) {
+        mostrarAlerta(alerta, "err", "El archivo CSV no contiene filas de datos.");
+        return;
+      }
+
+      const headers = parsearLineaCSV(lines[0]).map((h) => h.toLowerCase());
+
+      // Traer la lista más reciente de socios desde Supabase para validar duplicados
+      const { data: existentesData, error: fetchErr } = await sb.from("socios").select("*");
+      if (fetchErr) {
+        mostrarAlerta(alerta, "err", "No se pudo consultar la lista actual de socios: " + fetchErr.message);
+        return;
+      }
+      const existentes = Array.isArray(existentesData) ? existentesData : [];
+
+      let creados = 0;
+      let actualizados = 0;
+      let sinCambios = 0;
+      const errores = [];
+
+      const camposOpcionales = ["cedula", "rama", "instrumento", "rol", "estado", "promocion", "correo", "telefono", "fecha_nacimiento", "foto_url"];
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parsearLineaCSV(lines[i]);
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = cols[idx] || ""; });
+
+        const nombre = (obj.nombre_completo || "").replace(/\*/g, "").trim();
+        if (!nombre) continue;
+
+        const cedula = limpiarCedulaCSV(obj.cedula);
+        const correo = (obj.correo || "").trim().toLowerCase() || null;
+        const inst = (obj.instrumento || "").trim() || null;
+        const ramaRaw = (obj.rama || "").toLowerCase();
+        const rama = ramaRaw.includes("baston") || (inst || "").toLowerCase().includes("baston")
+          ? "bastoneras"
+          : "banda_guerra";
+        const rolRaw = (obj.rol || "").toLowerCase().trim();
+        const rol = ["socio", "colaborador", "directiva", "admin"].includes(rolRaw) ? rolRaw : "socio";
+        const estadoRaw = (obj.estado || "").toLowerCase().trim();
+        const estado = estadoRaw === "inactivo" ? "inactivo" : "activo";
+
+        const filaLimpia = {
+          nombre_completo: nombre,
+          cedula,
+          rama,
+          instrumento: inst,
+          rol,
+          estado,
+          promocion: (obj.promocion || "").trim() || null,
+          correo,
+          telefono: (obj.telefono || "").trim() || null,
+          fecha_nacimiento: (obj.fecha_nacimiento || "").trim() || null,
+          foto_url: (obj.foto_url || "").trim() || null,
+        };
+
+        // Buscar si ya existe por: 1) cédula, 2) correo, 3) nombre completo normalizado
+        const nombreNorm = normalizarTextoComparacion(nombre);
+        const match = existentes.find((s) => {
+          if (cedula && s.cedula && limpiarCedulaCSV(s.cedula) === cedula) return true;
+          if (correo && s.correo && String(s.correo).trim().toLowerCase() === correo) return true;
+          if (nombreNorm && normalizarTextoComparacion(s.nombre_completo) === nombreNorm) return true;
+          return false;
+        });
+
+        if (match) {
+          // Ya existe: actualizar únicamente campos nuevos o diferentes que vengan CON DATO en el CSV
+          const cambios = {};
+          camposOpcionales.forEach((campo) => {
+            const valNuevo = filaLimpia[campo];
+            const valActual = match[campo];
+            if (valNuevo !== null && valNuevo !== "" && String(valActual ?? "").trim() !== String(valNuevo).trim()) {
+              // No degradar a un admin existente a 'socio' si el CSV solo trae 'socio' por defecto
+              if (campo === "rol" && match.rol === "admin" && valNuevo === "socio") return;
+              cambios[campo] = valNuevo;
+            }
+          });
+
+          if (Object.keys(cambios).length > 0) {
+            const { data: upd, error: updErr } = await sb
+              .from("socios")
+              .update(cambios)
+              .eq("id", match.id)
+              .select()
+              .single();
+            if (updErr) {
+              errores.push(`Actualizar ${nombre}: ${updErr.message}`);
+            } else {
+              actualizados++;
+              Object.assign(match, upd);
+            }
+          } else {
+            sinCambios++;
+          }
+        } else {
+          // No existe: insertar nuevo socio
+          const { data: ins, error: insErr } = await sb
+            .from("socios")
+            .insert([{
+              ...filaLimpia,
+              telefono_visible: true,
+              correo_visible: false,
+            }])
+            .select()
+            .single();
+          if (insErr) {
+            errores.push(`Crear ${nombre}: ${insErr.message}`);
+          } else {
+            creados++;
+            existentes.push(ins);
+          }
+        }
+      }
+
+      fileInput.value = "";
+      let resumen = `Proceso completado: ${creados} nuevos creados, ${actualizados} actualizados con datos faltantes/nuevos, ${sinCambios} ya estaban al día (sin duplicados).`;
+      if (errores.length > 0) {
+        resumen += ` Errores (${errores.length}): ${errores.slice(0, 3).join(" | ")}`;
+        mostrarAlerta(alerta, "err", resumen);
+      } else {
+        mostrarAlerta(alerta, "ok", resumen);
+      }
+
+      await inicializarModuloCarnet();
+      await renderDirectorio();
+      await cargarAportes();
+      await cargarEstadisticasAsistencia();
+    });
 
     // Inicialización
     (async function init() {
